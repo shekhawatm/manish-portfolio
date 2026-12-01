@@ -503,3 +503,158 @@ export const needsConfirmation = [
   "Offer acceptance 66% → 94% is from LinkedIn; the internal report says 56% → 90% offer-to-join",
   "Recommendation quotes are trimmed excerpts; check you're happy with each",
 ];
+
+/* ======================================================================
+ * REDESIGN (calm, product-style). The new home page reads from here.
+ * Older exports above stay until the subpages are rebuilt, then go.
+ * ====================================================================== */
+
+export const ui = {
+  skip: "Skip to content",
+  homeLabel: "Manish Shekhawat, home",
+  paletteLabel: "Search",
+  paletteTitle: "Jump to a page or section",
+  palettePlaceholder: "Jump to a page or section…",
+  paletteEmpty: "Nothing matches. Try “built” or “email”.",
+  paletteGroups: { pages: "Pages", sections: "On this page", actions: "Actions" },
+  paletteFooter: { move: "to move", open: "to open", close: "to close" },
+  themeToLight: "Switch to light theme",
+  themeToDark: "Switch to dark theme",
+  newTab: "(opens in a new tab)",
+  copied: "Copied",
+  copyEmail: "Copy email address",
+  illustrative: "Illustrative, no real data.",
+};
+
+/** Top bar, in order. `key` is the shortcut after pressing g. */
+export const navItems = [
+  { label: "Journey", href: "/journey", key: "j" },
+  { label: "Built", href: "/built", key: "b" },
+  { label: "Approach", href: "/approach", key: "a" },
+  { label: "Praise", href: "/praise", key: "p" },
+];
+export const navCta = { label: "Say hello", href: "/#contact" };
+
+/** Home sections, for the command menu. */
+export const homeSections = [
+  { id: "top", label: "Home", key: "h", hint: "Back to the top" },
+  { id: "proof", label: "Proof", key: "i", hint: "Three numbers, with sources" },
+  { id: "journey-preview", label: "Journey", key: "e", hint: "2020 to 2026, newest first" },
+  { id: "built-preview", label: "Built", key: "t", hint: "Tools my team runs on" },
+  { id: "kind-words", label: "Kind words", key: "k", hint: "From people I've hired" },
+  { id: "contact", label: "Say hello", key: "c", hint: "Email, LinkedIn, GitHub" },
+];
+
+export const homeHero = {
+  status: "Open to a chat",
+  timeSuffix: "in India",
+  headline: ["I build", "hiring engines."],
+  sub: "Head of Recruiting & Culture at Fireflies.ai. 10+ years building lean, global teams from the first hire.",
+  primary: { label: "Email me" },
+  secondary: { label: "See the journey", href: "/journey" },
+  illustrationLabel: "A hiring pipeline: candidates moving from sourced to joined",
+};
+
+/** Three numbers, each with where it comes from. */
+export const proof = {
+  label: "Proof",
+  title: "Measured, not claimed.",
+  lead: "Three rates from Fireflies.ai, each with its source.",
+  items: [
+    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far, up from 66% in 2021. Source: LinkedIn." },
+    { value: 98, suffix: "%", label: "Candidates rating us 4.5+/5", note: "Candidate experience survey, out of 5." },
+    { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end." },
+  ],
+};
+
+export const journeyPreview = {
+  label: "Journey",
+  title: "Six years, one people function.",
+  lead: "From first recruiter to head of recruiting and culture at Fireflies.ai.",
+  rows: [
+    { year: "2026", title: "Offer acceptance reaches 94%", org: "Fireflies.ai" },
+    { year: "2025", title: "Head of Recruiting & Culture", org: "Fireflies.ai" },
+    { year: "2023", title: "Global Lead, Talent, People Ops & Culture", org: "Fireflies.ai" },
+    { year: "2022", title: "Recruiting & HR Manager", org: "Fireflies.ai" },
+    { year: "2021", title: "Lead Talent, Engineering & GTM", org: "Fireflies.ai" },
+    { year: "2020", title: "Founding Recruiter, first people hire", org: "Fireflies.ai" },
+  ],
+  link: { label: "See the full journey", href: "/journey" },
+  illustrationLabel: "Connected dots across a world map: hiring across continents",
+  illustrationCaption: "Hired across LATAM, Southeast Asia, South Asia, Africa and beyond.",
+};
+
+export const builtPreview = {
+  label: "Built",
+  title: "Tools my team runs on.",
+  lead: "Built with Claude and AI agents, so we add tools before headcount.",
+  board: {
+    title: "Candidate board",
+    columns: ["Sourced", "Screened", "Interview", "Offer", "Joined"],
+    /** Initials only, all made up. */
+    cards: [["AK", "RM", "JS", "TL"], ["PN", "DV"], ["SO", "EB"], ["HW"], ["MC"]],
+    role: "Senior Backend Engineer",
+    countLabel: "people",
+    activityLabel: "Recent activity",
+    activity: [
+      { who: "MC", text: "moved to Joined", when: "2m" },
+      { who: "HW", text: "moved to Offer", when: "1h" },
+      { who: "EB", text: "moved to Interview", when: "3h" },
+    ],
+  },
+  tools: [
+    { title: "Search-string builder", text: "A job description in, search strings out.", icon: "search" },
+    { title: "Live payroll tracker", text: "Flags issues before payday.", icon: "wallet" },
+    { title: "Daily screening report", text: "Posted automatically every morning.", icon: "file" },
+  ],
+  link: { label: "See everything I've built", href: "/built" },
+};
+
+export const kindWords = {
+  label: "Kind words",
+  title: "From people I've hired.",
+  lead: "Recommendations on LinkedIn, in their words.",
+  /** Text exactly as on the current site. */
+  items: [
+    { text: "If your profile is being handled by Manish, you know you're in good hands.", name: "Rakshit Garg", role: "Analytics Leader, Blinkit" },
+    { text: "A matured head on young shoulders: exactly what senior leadership hiring needs.", name: "Nagendra Prasad K S", role: "VP of Engineering, American Express" },
+    { text: "One of those rare HR professionals who go beyond the basics.", name: "Disha Venkataraman", role: "Hiring for creative roles, Country Delight" },
+  ],
+  link: { label: "More on the praise page", href: "/praise" },
+};
+
+export const closing = {
+  title: "Let's talk.",
+  text: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation.",
+  email: "shekhawatm57@gmail.com",
+  links: [
+    { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/manishshekhawatradar/" },
+    { id: "github", label: "GitHub", href: "https://github.com/shekhawatm" },
+  ],
+  illustrationLabel: "A small desk with a laptop and a mug",
+};
+
+export const footer = {
+  copyright: "Manish Shekhawat",
+  links: [
+    { label: "Journey", href: "/journey" },
+    { label: "Built", href: "/built" },
+    { label: "Approach", href: "/approach" },
+    { label: "Praise", href: "/praise" },
+  ],
+};
+
+export const paletteActions = [
+  { id: "email", label: "Email me", hint: "shekhawatm57@gmail.com" },
+  { id: "copy", label: "Copy email address", hint: "To your clipboard" },
+  { id: "linkedin", label: "Open LinkedIn", hint: "manishshekhawatradar" },
+  { id: "github", label: "Open GitHub", hint: "shekhawatm" },
+  { id: "theme", label: "Switch theme", hint: "Dark or light" },
+];
+
+export const seo = {
+  title: "Manish Shekhawat · Head of Recruiting & Culture, Fireflies.ai",
+  description:
+    "Manish Shekhawat builds hiring engines. Head of Recruiting & Culture at Fireflies.ai: 94% offer acceptance in 2026, 98% of candidates rating the experience 4.5+/5, 33% faster time-to-hire.",
+  ogTagline: "I build hiring engines.",
+};
