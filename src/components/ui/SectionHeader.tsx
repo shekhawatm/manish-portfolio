@@ -1,26 +1,26 @@
-/** Mono label, one headline, one short line. Left-aligned everywhere except hero and closing. */
+/**
+ * Two-tone section heading: the title in full colour, the line after it muted,
+ * read as one sentence. Left-aligned everywhere except hero and closing.
+ * `label` stays in the content for the command menu; it is not shown here.
+ */
 export function SectionHeader({
   id,
-  label,
   title,
   lead,
   aside,
 }: {
   id: string;
-  label: string;
+  label?: string;
   title: string;
   lead?: string;
   aside?: React.ReactNode;
 }) {
   return (
-    <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div className="measure">
-        <p className="t-label">{label}</p>
-        <h2 id={`${id}-title`} className="t-h2 mt-4">
-          {title}
-        </h2>
-        {lead && <p className="mt-4 text-muted">{lead}</p>}
-      </div>
+    <div className="reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <h2 id={`${id}-title`} className="max-w-[34ch] text-[22px] font-semibold leading-[1.3] tracking-[-0.02em] md:text-[28px]">
+        {title}
+        {lead && <span className="font-normal text-muted"> {lead}</span>}
+      </h2>
       {aside}
     </div>
   );

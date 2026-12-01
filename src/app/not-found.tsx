@@ -7,7 +7,7 @@ export default function NotFound() {
     <main id="main" tabIndex={-1} className="outline-none">
       <PageHeader crumb={nf.crumb} title={nf.title} lead={nf.lead} />
       <div className="container-x pb-24">
-        <Link href="/" className="inline-flex h-12 items-center rounded-xl bg-ember px-6 font-semibold text-on-ember">
+        <Link href="/" className="btn-gloss h-12 px-6 text-[15px]">
           {nf.cta}
         </Link>
       </div>

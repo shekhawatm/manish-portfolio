@@ -34,10 +34,10 @@ export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: 
 export function BlockTitle({ id, title, lead }: { id?: string; title: string; lead?: string }) {
   return (
     <div className="reveal">
-      <h2 id={id} className="t-card">
+      <h2 id={id} className="max-w-[40ch] text-[20px] font-semibold leading-[1.35] tracking-[-0.015em]">
         {title}
+        {lead && <span className="font-normal text-muted"> {lead}</span>}
       </h2>
-      {lead && <p className="mt-2 t-small text-muted">{lead}</p>}
     </div>
   );
 }
