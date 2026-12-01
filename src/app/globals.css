@@ -22,8 +22,8 @@
   --key-top: #1c1d20;
   --key-bottom: #131416;
   --key-shine: rgb(255 255 255 / 0.08);
-  --fan-a: rgb(255 138 61 / 0.55);
-  --fan-b: rgb(255 120 40 / 0.35);
+  --fan-a: rgb(140 118 255 / 0.5);
+  --fan-b: rgb(90 110 255 / 0.32);
   --fan-opacity: 1;
   --surface: #121214;
   --sunk: #0e0e10;
@@ -32,13 +32,13 @@
   --text: #ededee;
   --muted: #9a9aa1;
   --faint: #66666d; /* hairline-level only: never used for text, it is below AA */
-  /* one accent: ember, the same orange as my trial tracker */
-  --ember: #ff8a3d;
-  --on-ember: #1a0d04;
-  --ember-soft: rgb(255 138 61 / 0.12);
-  --ember-ring: rgb(255 138 61 / 0.45);
+  /* one accent: violet (the token keeps its old name, ember) */
+  --ember: #a594ff;
+  --on-ember: #0d0a24;
+  --ember-soft: rgb(165 148 255 / 0.12);
+  --ember-ring: rgb(165 148 255 / 0.5);
   /* illustration-only colours (never UI chrome) */
-  --ill-ember: #ff8a3d;
+  --ill-ember: #9b8cff;
   --ill-teal: #5fbfb1;
   --ill-gold: #e6b450;
   --ill-line: rgb(255 255 255 / 0.22);
@@ -68,8 +68,8 @@
     --key-top: #ffffff;
     --key-bottom: #f1f1ee;
     --key-shine: #ffffff;
-    --fan-a: rgb(232 103 15 / 0.32);
-    --fan-b: rgb(232 103 15 / 0.16);
+    --fan-a: rgb(124 108 240 / 0.3);
+    --fan-b: rgb(90 110 255 / 0.14);
     --fan-opacity: 0.9;
     --surface: #ffffff;
     --sunk: #f3f3f0;
@@ -78,11 +78,11 @@
     --text: #131315;
     --muted: #5f5f66;
     --faint: #a1a1a8;
-    --ember: #ad4b09; /* darker ember so text and buttons pass AA on white */
+    --ember: #5b46d6; /* darker ember so text and buttons pass AA on white */
     --on-ember: #ffffff;
-    --ember-soft: rgb(232 103 15 / 0.08);
-    --ember-ring: rgb(173 75 9 / 0.45);
-    --ill-ember: #e8670f;
+    --ember-soft: rgb(91 70 214 / 0.08);
+    --ember-ring: rgb(91 70 214 / 0.45);
+    --ill-ember: #7c6cf0;
     --ill-teal: #2f8f83;
     --ill-gold: #c7922c;
     --ill-line: rgb(0 0 0 / 0.2);
@@ -103,8 +103,8 @@
   --key-top: #ffffff;
   --key-bottom: #f1f1ee;
   --key-shine: #ffffff;
-  --fan-a: rgb(232 103 15 / 0.32);
-  --fan-b: rgb(232 103 15 / 0.16);
+  --fan-a: rgb(124 108 240 / 0.3);
+  --fan-b: rgb(90 110 255 / 0.14);
   --fan-opacity: 0.9;
   --surface: #ffffff;
   --sunk: #f3f3f0;
@@ -113,11 +113,11 @@
   --text: #131315;
   --muted: #5f5f66;
   --faint: #a1a1a8;
-  --ember: #ad4b09;
+  --ember: #5b46d6;
   --on-ember: #ffffff;
-  --ember-soft: rgb(232 103 15 / 0.08);
-  --ember-ring: rgb(173 75 9 / 0.45);
-  --ill-ember: #e8670f;
+  --ember-soft: rgb(91 70 214 / 0.08);
+  --ember-ring: rgb(91 70 214 / 0.45);
+  --ill-ember: #7c6cf0;
   --ill-teal: #2f8f83;
   --ill-gold: #c7922c;
   --ill-line: rgb(0 0 0 / 0.2);
@@ -152,9 +152,9 @@
   --color-gold: var(--ill-gold);
   --color-butter: var(--ill-gold);
   --color-butter-soft: var(--sunk);
-  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -456,10 +456,10 @@ p {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(50% 45% at 50% 30%, rgb(255 138 61 / 0.1), transparent 70%);
+  background: radial-gradient(50% 45% at 50% 30%, rgb(150 130 255 / 0.1), transparent 70%);
 }
 :root.light .ember-glow {
-  background: radial-gradient(50% 45% at 50% 30%, rgb(232 103 15 / 0.07), transparent 70%);
+  background: radial-gradient(50% 45% at 50% 30%, rgb(110 90 230 / 0.07), transparent 70%);
 }
 
 /* ---------- Motion (all off with reduced motion) ---------- */
@@ -478,15 +478,6 @@ p {
   /* Product panels also scale up slightly as they fade in. */
   html.js .reveal.panel-in:not(.in) {
     transform: translateY(12px) scale(0.98);
-  }
-  /* Illustration lines draw in once (strokes use pathLength="1"). */
-  html.js .draw [pathLength] {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1200ms var(--ease);
-  }
-  html.js .draw.in [pathLength] {
-    stroke-dashoffset: 0;
   }
   /* Hero headline: line by line. Movement only, never hidden, so it paints at once. */
   .line-in {
@@ -618,5 +609,137 @@ p {
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+/* Ollie pops a little each time its mood changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .owl-pop {
+    animation: owl-pop 420ms var(--ease) both;
+    transform-origin: 50% 90%;
+  }
+  @keyframes owl-pop {
+    0% {
+      transform: scale(0.9, 1.08);
+    }
+    45% {
+      transform: scale(1.06, 0.95) translateY(-3px);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  .bubble-in {
+    animation: bubble-in var(--dur-base) var(--ease) both;
+    transform-origin: 100% 100%;
+  }
+  @keyframes bubble-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ---------- Illustrations that play on hover or click ---------- */
+.play-art [class^="a-"],
+.play-art [class*=" a-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.play-art .a-rocket,
+.play-art .a-sway {
+  transform-origin: 50% 100%;
+}
+.play-art .a-flame {
+  transform-origin: 50% 0%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .play-art:is(:hover, .playing) .a-spin {
+    animation: a-spin 1.6s var(--ease);
+  }
+  .play-art:is(:hover, .playing) .a-glow path {
+    animation: a-glow 1.6s var(--ease);
+  }
+  .play-art:is(:hover, .playing) .a-pulse,
+  .play-art:is(:hover, .playing) .a-pop,
+  .play-art:is(:hover, .playing) .a-card {
+    animation: a-pop 700ms var(--ease) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .play-art:is(:hover, .playing) .a-ping {
+    animation: a-ping 1.2s var(--ease);
+  }
+  .play-art:is(:hover, .playing) .a-rocket {
+    animation: a-rocket 1.6s var(--ease);
+  }
+  .play-art:is(:hover, .playing) .a-flame {
+    animation: a-flame 160ms ease-in-out 10 alternate;
+  }
+  .play-art:is(:hover, .playing) .a-twinkle {
+    animation: a-pop 600ms var(--ease) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .play-art:is(:hover, .playing) .a-steam {
+    animation: a-steam 1.6s var(--ease);
+  }
+  .play-art:is(:hover, .playing) .a-sway {
+    animation: a-sway 1.4s var(--ease);
+  }
+  .play-art:is(:hover, .playing) .a-beam {
+    animation: a-beam 1.4s var(--ease);
+  }
+  @keyframes a-spin {
+    0% { transform: scaleX(1); }
+    50% { transform: scaleX(-1); }
+    100% { transform: scaleX(1); }
+  }
+  @keyframes a-glow {
+    50% { stroke-opacity: 1; stroke-width: 2.5; }
+  }
+  @keyframes a-pop {
+    0% { transform: scale(0.4); opacity: 0.3; }
+    60% { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  @keyframes a-ping {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  @keyframes a-rocket {
+    0% { transform: translateY(0); }
+    45% { transform: translateY(-34px) rotate(-2deg); }
+    70% { transform: translateY(-28px) rotate(1deg); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes a-flame {
+    from { transform: scaleY(0.8); }
+    to { transform: scaleY(1.35); }
+  }
+  @keyframes a-steam {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-14px); opacity: 0; }
+  }
+  @keyframes a-sway {
+    25% { transform: rotate(-8deg); }
+    60% { transform: rotate(6deg); }
+    100% { transform: rotate(0); }
+  }
+  @keyframes a-beam {
+    50% { opacity: 0.22; }
+  }
+}
+
+/* Company tiles: a slow, endless row that pauses on hover. Still with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
   }
 }

@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { Enhancements } from "@/components/ui/Enhancements";
 import { Footer } from "@/components/ui/Footer";
 import { Nav } from "@/components/ui/Nav";
+import { OllieCompanion } from "@/components/ui/OllieCompanion";
 import { closing, journey, seo, site, ui } from "@/content";
 import { themeScript } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", weight: ["400"] });
 
 export const metadata: Metadata = {
@@ -48,7 +49,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         {children}
         <Footer />
+        <OllieCompanion />
         <CommandPalette />
         <Enhancements />
       </body>
