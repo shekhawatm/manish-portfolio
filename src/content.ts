@@ -320,6 +320,8 @@ export const journeyPreview = {
   ],
   link: { label: "See the full journey", href: "/journey" },
   caption: "Hired across LATAM, Southeast Asia, South Asia, Africa and beyond.",
+  reachLabel: "Hiring reach",
+  regions: ["LATAM", "Southeast Asia", "South Asia", "Africa"],
 };
 
 export const builtPreview = {
@@ -678,13 +680,6 @@ export const ollie = {
   /** Ollie's mood in each spot on the site; the emoji badge comes from moodEmoji. */
   spots: {
     hero: "happy",
-    journeyPreview: "curious",
-    closing: "love",
-    journey: "proud",
-    approach: "thinking",
-    built: "cool",
-    praise: "excited",
-    hello: "wink",
   } as const,
   reactions: [
     { mood: "happy", line: "Hoo-hoo!" },

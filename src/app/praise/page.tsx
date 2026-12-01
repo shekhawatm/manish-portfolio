@@ -1,15 +1,14 @@
 import { ArrowUpRight, Award, BadgeCheck } from "lucide-react";
 import type { Metadata } from "next";
-import { OllieSpot } from "@/components/ui/OllieSpot";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
-import { ollie, praisePage as pp, recognition, recommendations, ui } from "@/content";
+import { praisePage as pp, recognition, recommendations, ui } from "@/content";
 
 export const metadata: Metadata = { title: pp.crumb, description: pp.lead, alternates: { canonical: "/praise" } };
 
 export default function PraisePage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
-      <PageHeader crumb={pp.crumb} title={pp.title} lead={pp.lead} art={<OllieSpot mood={ollie.spots.praise} className="w-[130px] md:w-[150px]" />} />
+    <main id="main" tabIndex={-1} data-mood="amber" className="outline-none">
+      <PageHeader crumb={pp.crumb} title={pp.title} lead={pp.lead} />
 
       <section aria-labelledby="awards" className="container-x pb-12 md:pb-16">
         <BlockTitle id="awards" title={pp.awardsTitle} />

@@ -13,7 +13,8 @@ The site was rebuilt to be quiet, confident and consistent, with one idea per sc
 - **One spacing system.** An 8px scale, a 1120px page width, and the same section rhythm on every page.
 - **One type system.** Geist for words, Geist Mono for numbers, dates and keycaps.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **One mascot: Ollie the owl.** Ollie appears once per spot, each time with a different emotion and a matching emoji badge, plus a corner companion that reacts as you scroll and click. More in [Mascots](#mascots) below.
+- **A colour for every page and section.** Each subpage and each home section has its own colour, in both dark and light mode. It tints links, numbers and cards, so the site shifts colour as you move through it. More in [Colours](#colours) below.
+- **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. More in [Mascots](#mascots) below.
 - **Real company logos.** The home company wall and the Journey company tabs show each company's official logo on a white app tile. More in [Company logos](#company-logos) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
 - **Motion.** Gentle and once only: content fades up, numbers count up, and pages fade in 200ms. All of it switches off when you turn on "reduce motion".
@@ -32,31 +33,50 @@ The site was rebuilt to be quiet, confident and consistent, with one idea per sc
 
 `/impact` now redirects to the proof section on the home page. Earlier designs are kept on branches `archive/v1-single-page` and `archive/v2-pages`.
 
+## Colours
+
+The violet accent is the base. On top of it, each page and each home section has its own colour, called its mood. The mood tints:
+
+- links, key numbers and focus rings
+- a soft glow that rises from the top of each home section
+- cards, which are lit from the top in that colour
+- the header band on each subpage, with diagonal light streaks
+
+Dark mode uses rich tints. Light mode uses soft pastels with deeper text colours, so every colour passes AA contrast.
+
+| Where | Mood |
+|---|---|
+| Home: Proof | Blue |
+| Home: Journey | Teal |
+| Home: Built | Green |
+| Home: Ask | Violet |
+| Home: Kind words | Plum |
+| Home: Contact | Amber |
+| `/journey` | Blue |
+| `/built` | Green |
+| `/approach` | Plum |
+| `/praise` | Amber |
+| `/hello` | Violet |
+
+**To change it:** set `data-mood` on the section or the page's `<main>` to violet, blue, teal, green, plum or amber. The colours themselves are under "Colour moods" in `src/app/globals.css`.
+
 ## Mascots
 
-The site has one mascot, **Ollie the owl**, and never more than one Ollie in the same spot, so it stays calm. Ollie has 12 moods. Each spot shows a different mood with a small emoji badge, so the emotion reads at a glance. The badge pops in, and wiggles when you hover.
+The site has one mascot, **Ollie the owl**. It only appears where it does a job, so the pages stay calm:
 
-| Where | Ollie's mood |
+| Where | What Ollie does |
 |---|---|
-| Home hero (on top of the command window; its eyes follow your cursor) | 😊 happy |
-| Home Ask chat | Changes with each question: 😊 happy, 😮 shocked, 😎 cool, 🤔 thinking, 😉 wink |
-| Home Journey | 🧐 curious |
-| Home Contact | 😍 love |
-| `/journey` | 🥳 proud |
-| `/approach` | 🤔 thinking |
-| `/built` | 😎 cool |
-| `/praise` | 🤩 excited |
-| `/hello` | 😉 wink |
-
-Ollie is also the **corner companion**. It reacts to the section in view or the page you're on, and each click gives a new reaction. Every speech bubble starts with the emoji for its mood.
+| Home hero | Sits on top of the command window. Its eyes follow your cursor, and it shows a 😊 badge |
+| Home Ask chat | Shown in the chat header. Its mood changes with each question: 😊 happy, 😮 shocked, 😎 cool, 🤔 thinking, 😉 wink |
+| Corner companion | Appears once the hero scrolls away. It reacts to the section in view or the page you're on, and each click gives a new reaction. Every speech bubble starts with the emoji for its mood |
 
 All 12 moods: 😊 happy, 🤩 excited, 😉 wink, 😍 love, 😮 shocked, 😴 sleepy, 🤔 thinking, 🥳 proud, 😵‍💫 dizzy, 🧐 curious, 😂 laughing, 😎 cool.
 
-Every Ollie floats gently and lifts on hover. All mascot motion stops when "reduce motion" is on.
+All mascot motion stops when "reduce motion" is on.
 
 **To change it:**
 
-- **Mood in each spot:** `ollie.spots` in `src/content.ts`.
+- **Hero mood:** `ollie.spots` in `src/content.ts`.
 - **Mood for each Ask question:** `mood` on each question in `ask.threads`.
 - **Emoji for each mood:** `moodEmoji`.
 - **Lines and click reactions:** `ollie`.

@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { OllieSpot } from "@/components/ui/OllieSpot";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
-import { approachPage as ap, ollie } from "@/content";
+import { approachPage as ap } from "@/content";
 
 export const metadata: Metadata = { title: ap.crumb, description: ap.lead, alternates: { canonical: "/approach" } };
 
 export default function ApproachPage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} data-mood="plum" className="outline-none">
       <PageHeader
         crumb={ap.crumb}
         title={ap.title}
         lead={ap.lead}
-        art={<OllieSpot mood={ollie.spots.approach} className="w-[150px] md:w-[180px]" />}
       />
 
       <section aria-label={ap.title} className="container-x pb-12 md:pb-16">

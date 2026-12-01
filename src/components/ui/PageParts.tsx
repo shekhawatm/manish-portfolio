@@ -2,11 +2,12 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { crumbs, upNext } from "@/content";
 
-/** Every subpage opens the same way: mono breadcrumb, one headline, one line, optional Ollie. */
+/** Every subpage opens the same way: mono breadcrumb, one headline, one line, optional art, on a lit band in the page's colour. */
 export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: string; lead: string; art?: React.ReactNode }) {
   return (
-    <header className="container-x pb-8 pt-12 md:pb-12 md:pt-16">
-      <div className={art ? "grid items-center gap-8 md:grid-cols-12" : ""}>
+    <header className="container-x pb-8 pt-8 md:pb-12 md:pt-12">
+      <div className={`page-band ${art ? "grid items-center gap-8 md:grid-cols-12" : ""}`}>
+        <span className="page-band-streaks" aria-hidden="true" />
         <div className={art ? "md:col-span-8" : ""}>
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 t-label">

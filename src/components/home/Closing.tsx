@@ -1,19 +1,15 @@
 import { ArrowUpRight, Mail } from "lucide-react";
-import { closing, ollie, ui } from "@/content";
+import { closing, ui } from "@/content";
 import { mailto } from "@/lib/site";
 import { CopyEmail } from "../ui/CopyEmail";
-import { OllieSpot } from "../ui/OllieSpot";
 
 export function Closing() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section relative overflow-hidden border-t border-hairline">
+    <section id="contact" data-mood="amber" aria-labelledby="contact-title" className="section mood-wash relative overflow-hidden border-t border-hairline">
       <div className="light-fan !top-auto !bottom-[-30%] !h-[700px] !opacity-70" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <div className="container-x relative text-center">
-        <div className="reveal">
-          <OllieSpot mood={ollie.spots.closing} className="w-[120px] md:w-[140px]" />
-        </div>
-        <h2 id="contact-title" className="reveal t-h2 mt-12">
+        <h2 id="contact-title" className="reveal t-h2">
           {closing.title}
         </h2>
         <p className="reveal measure mx-auto mt-4 text-muted">{closing.text}</p>
