@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Changelog, CompanyTabs } from "@/components/pages/JourneyParts";
-import { OllieSpot } from "@/components/ui/OllieSpot";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
-import { engine, journey, journeyPage as jp, ollie } from "@/content";
+import { engine, journey, journeyPage as jp } from "@/content";
 
 export const metadata: Metadata = { title: jp.crumb, description: jp.lead, alternates: { canonical: "/journey" } };
 
 export default function JourneyPage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} data-mood="blue" className="outline-none">
       <PageHeader crumb={jp.crumb} title={jp.title} lead={jp.lead} />
 
       <section aria-labelledby="companies" className="container-x pb-12 md:pb-16">
@@ -42,8 +41,8 @@ export default function JourneyPage() {
       </section>
 
       <section aria-labelledby="teams" className="container-x border-t border-hairline py-12 md:py-16">
-        <div className="grid items-center gap-8 md:grid-cols-12">
-          <div className="md:col-span-8">
+        <div>
+          <div>
             <BlockTitle id="teams" title={jp.teamsTitle} lead={jp.teamsLead} />
             <ul className="reveal mt-6 flex flex-wrap gap-2">
               {jp.teams.map((t) => (
@@ -58,9 +57,6 @@ export default function JourneyPage() {
                 <li key={c}>{c}</li>
               ))}
             </ul>
-          </div>
-          <div className="reveal mx-auto w-full max-w-[280px] md:col-span-4">
-            <OllieSpot mood={ollie.spots.journey} className="w-[150px] md:w-[170px]" />
           </div>
         </div>
       </section>

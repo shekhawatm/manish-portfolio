@@ -421,6 +421,113 @@ p {
   padding: 16%;
 }
 
+/* ---------- Colour moods ----------
+   A section or page sets data-mood. It tints the accent (links, numbers, rings), washes
+   the section in its colour, and lights the cards from the top. Ink colours are picked to
+   pass AA: light inks on the dark canvas, deep inks on the light one. */
+[data-mood] {
+  --ember: var(--mood-ink);
+  --ember-soft: rgb(var(--mood-rgb) / 0.12);
+  --ember-ring: rgb(var(--mood-rgb) / 0.5);
+  --wash: 0.26;
+  --tint: 0.22;
+}
+[data-mood="violet"] { --mood-rgb: 140 118 255; --mood-ink: #a594ff; }
+[data-mood="blue"] { --mood-rgb: 64 128 255; --mood-ink: #82b2ff; }
+[data-mood="teal"] { --mood-rgb: 32 184 196; --mood-ink: #5fd2da; }
+[data-mood="green"] { --mood-rgb: 36 186 116; --mood-ink: #5fd39a; }
+[data-mood="plum"] { --mood-rgb: 214 76 140; --mood-ink: #f38fbc; }
+[data-mood="amber"] { --mood-rgb: 236 164 48; --mood-ink: #f5c56b; }
+:root.light [data-mood] { --wash: 0.2; --tint: 0.12; }
+:root.light [data-mood="violet"] { --mood-ink: #5b46d6; }
+:root.light [data-mood="blue"] { --mood-ink: #1d58c4; }
+:root.light [data-mood="teal"] { --mood-ink: #0b6b75; }
+:root.light [data-mood="green"] { --mood-ink: #0f7244; }
+:root.light [data-mood="plum"] { --mood-ink: #a3285f; }
+:root.light [data-mood="amber"] { --mood-ink: #855300; }
+
+/* a soft glow of the section's colour, rising from its top edge */
+.mood-wash {
+  position: relative;
+  isolation: isolate;
+}
+.mood-wash::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(720px, 100%);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgb(var(--mood-rgb) / var(--wash)), transparent 72%),
+    linear-gradient(180deg, rgb(var(--mood-rgb) / calc(var(--wash) * 0.35)), transparent 60%);
+}
+
+/* cards inside a mood are lit in its colour, like an extension card */
+[data-mood] .card {
+  border-color: rgb(var(--mood-rgb) / 0.2);
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgb(var(--mood-rgb) / var(--tint)), transparent 62%),
+    var(--card-bg);
+}
+[data-mood] .card:hover {
+  border-color: rgb(var(--mood-rgb) / 0.38);
+}
+.mood-card {
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgb(var(--mood-rgb) / calc(var(--tint) * 1.8)), transparent 60%),
+    radial-gradient(80% 60% at 0% 100%, rgb(var(--mood-rgb) / var(--tint)), transparent 70%),
+    var(--card-bg) !important;
+}
+.mood-chip {
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--mood-rgb) / 0.3);
+  background: rgb(var(--mood-rgb) / 0.1);
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+}
+[data-mood] .icon-chip {
+  color: var(--ember);
+  border-color: rgb(var(--mood-rgb) / 0.3);
+  background: rgb(var(--mood-rgb) / 0.1);
+}
+
+/* subpage header: a rounded band in the page's colour, with diagonal light streaks */
+.page-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgb(var(--mood-rgb, 140 118 255) / 0.22);
+  padding: 32px 24px;
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgb(var(--mood-rgb, 140 118 255) / 0.45), transparent 62%),
+    linear-gradient(135deg, rgb(var(--mood-rgb, 140 118 255) / 0.2), rgb(var(--mood-rgb, 140 118 255) / 0.03) 70%),
+    var(--surface);
+}
+@media (min-width: 768px) {
+  .page-band {
+    padding: 48px 40px;
+  }
+}
+:root.light .page-band {
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgb(var(--mood-rgb, 140 118 255) / 0.2), transparent 60%),
+    linear-gradient(135deg, rgb(var(--mood-rgb, 140 118 255) / 0.1), rgb(var(--mood-rgb, 140 118 255) / 0.02) 70%),
+    var(--surface);
+}
+.page-band-streaks {
+  position: absolute;
+  inset: 0 0 0 45%;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(115deg, transparent 0 46px, rgb(var(--mood-rgb, 140 118 255) / 0.24) 46px 52px, transparent 52px 110px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+
 /* Product-panel window frame. */
 .window {
   border-radius: 16px;

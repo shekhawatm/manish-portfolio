@@ -5,7 +5,7 @@ import { SectionHeader } from "../ui/SectionHeader";
 
 export function KindWords() {
   return (
-    <section id="kind-words" aria-labelledby="kind-words-title" className="section border-t border-hairline">
+    <section id="kind-words" data-mood="plum" aria-labelledby="kind-words-title" className="section mood-wash border-t border-hairline">
       <div className="container-x">
         <SectionHeader id="kind-words" label={k.label} title={k.title} lead={k.lead} />
         <ul className="mt-8 grid gap-6 md:grid-cols-3">

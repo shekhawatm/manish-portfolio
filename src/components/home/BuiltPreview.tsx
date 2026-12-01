@@ -8,7 +8,7 @@ const icons = { search: Search, wallet: Wallet, file: FileText } as const;
 
 export function BuiltPreview() {
   return (
-    <section id="built-preview" aria-labelledby="built-preview-title" className="section border-t border-hairline">
+    <section id="built-preview" data-mood="green" aria-labelledby="built-preview-title" className="section mood-wash border-t border-hairline">
       <div className="container-x">
         <SectionHeader id="built-preview" label={b.label} title={b.title} lead={b.lead} />
         <div className="mt-8 grid gap-6 lg:grid-cols-12">

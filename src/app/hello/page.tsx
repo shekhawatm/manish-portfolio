@@ -1,16 +1,15 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { BigEmail } from "@/components/pages/HelloParts";
-import { OllieSpot } from "@/components/ui/OllieSpot";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
-import { closing, helloPage as hp, life, ollie, ui } from "@/content";
+import { closing, helloPage as hp, life, ui } from "@/content";
 
 export const metadata: Metadata = { title: hp.crumb, description: hp.lead, alternates: { canonical: "/hello" } };
 
 export default function HelloPage() {
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
-      <PageHeader crumb={hp.crumb} title={hp.title} lead={hp.lead} art={<OllieSpot mood={ollie.spots.hello} className="w-[130px] md:w-[150px]" />} />
+    <main id="main" tabIndex={-1} data-mood="violet" className="outline-none">
+      <PageHeader crumb={hp.crumb} title={hp.title} lead={hp.lead} />
 
       <section aria-label={hp.crumb} className="container-x pb-12 md:pb-16">
         <div className="reveal">
