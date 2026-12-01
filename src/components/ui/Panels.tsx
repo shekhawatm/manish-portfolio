@@ -1,4 +1,4 @@
-import { builtPreview } from "@/content";
+import { builtPreview, panels } from "@/content";
 
 /**
  * Product panels: HTML/CSS mock-ups of tools, in a window frame with three dots,
@@ -62,6 +62,74 @@ export function CandidateBoard() {
           ))}
         </ul>
       </div>
+    </Window>
+  );
+}
+
+/** 2. Search-string builder: a job description goes in, strings come out. */
+export function SourcingPanel() {
+  const s = panels.sourcing;
+  return (
+    <Window title={s.title} className="h-full">
+      <div className="grid flex-1 items-start gap-3 p-4 md:grid-cols-2" aria-hidden="true">
+        <div className="rounded-lg border border-hairline bg-surface p-3">
+          <p className="pb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{s.inLabel}</p>
+          <p className="text-[13px] leading-relaxed text-text">{s.jd}</p>
+        </div>
+        <div className="space-y-2">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{s.outLabel}</p>
+          {s.strings.map((x) => (
+            <div key={x.network} className="rounded-lg border border-hairline bg-surface p-3">
+              <p className="text-[12px] text-ember">{x.network}</p>
+              <p className="mt-1 break-words font-mono text-[11px] leading-relaxed text-muted">{x.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Window>
+  );
+}
+
+/** 3. Trial tracker: generic "Trial day N of 60" rows with progress bars. */
+export function TrialPanel() {
+  const t = panels.trial;
+  return (
+    <Window title={t.title} className="h-full">
+      <ul className="flex-1 divide-y divide-hairline" aria-hidden="true">
+        {t.rows.map((r) => (
+          <li key={r.who} className="flex items-center gap-3 px-4 py-3">
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface font-mono text-[10px] text-text">{r.who}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] text-text">
+                {t.dayLabel} <span className="font-mono tnum">{r.day}</span> {t.ofLabel} <span className="font-mono tnum">{r.total}</span>
+              </span>
+              <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-hairline-strong">
+                <span className="block h-full rounded-full bg-ember" style={{ width: `${(r.day / r.total) * 100}%` }} />
+              </span>
+            </span>
+            <span className="shrink-0 text-[12px] text-muted">{r.status}</span>
+          </li>
+        ))}
+      </ul>
+    </Window>
+  );
+}
+
+/** 4. Payroll checks: a checklist flagged green or amber. No amounts. */
+export function PayrollPanel() {
+  const p = panels.payroll;
+  return (
+    <Window title={p.title} className="h-full">
+      <p className="border-b border-hairline px-4 py-3 t-small text-muted">{p.caption}</p>
+      <ul className="flex-1 divide-y divide-hairline" aria-hidden="true">
+        {p.items.map((i) => (
+          <li key={i.text} className="flex items-center gap-3 px-4 py-3 text-[13px]">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: i.ok ? "var(--ill-teal)" : "var(--ill-gold)" }} />
+            <span className="flex-1 text-text">{i.text}</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{i.ok ? p.okLabel : p.flagLabel}</span>
+          </li>
+        ))}
+      </ul>
     </Window>
   );
 }

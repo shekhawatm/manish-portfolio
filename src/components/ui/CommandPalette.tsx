@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Copy, CornerDownLeft, FileText, Github, Hash, Linkedin, Mail, Search, SunMoon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { closing, homeSections, navItems, paletteActions, ui } from "@/content";
+import { closing, homeSections, navCta, navItems, paletteActions, ui } from "@/content";
 import { currentTheme, linkFor, setTheme } from "@/lib/site";
 
 type Group = keyof typeof ui.paletteGroups;
@@ -39,7 +39,7 @@ export function CommandPalette() {
 
   const items = useMemo<Item[]>(() => {
     const list: Item[] = [];
-    navItems.forEach((n) => list.push({ id: `p-${n.href}`, group: "pages", label: n.label, hint: n.href, keys: `g ${n.key}`, icon: FileText, run: () => router.push(n.href) }));
+    [...navItems, navCta].forEach((n) => list.push({ id: `p-${n.href}`, group: "pages", label: n.label, hint: n.href, keys: `g ${n.key}`, icon: FileText, run: () => router.push(n.href) }));
     homeSections.forEach((s) => list.push({ id: `s-${s.id}`, group: "sections", label: s.label, hint: s.hint, keys: `g ${s.key}`, icon: Hash, run: () => goSection(s.id) }));
     paletteActions.forEach((a) =>
       list.push({
@@ -95,7 +95,7 @@ export function CommandPalette() {
       }
       if (gAt && Date.now() - gAt < 1200) {
         gAt = 0;
-        const page = navItems.find((n) => n.key === key);
+        const page = [...navItems, navCta].find((n) => n.key === key);
         const sec = homeSections.find((s) => s.key === key);
         if (page) {
           e.preventDefault();
