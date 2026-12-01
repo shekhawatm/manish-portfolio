@@ -594,3 +594,22 @@ export const notFoundPage = {
   lead: "The link may be old. Everything lives on the main pages now.",
   cta: "Go to the home page",
 };
+
+/** The command window under the hero: real links, laid out like a launcher. */
+export const heroWindow = {
+  search: "Search Manish's work…",
+  openHint: "Open the command menu",
+  group: "Suggestions",
+  items: [
+    { title: "Journey", sub: "2016 to now, newest first", type: "Page", href: "/journey", icon: "route", tint: "var(--ill-ember)" },
+    { title: "Built", sub: "Tools my team runs on", type: "Page", href: "/built", icon: "blocks", tint: "var(--ill-teal)" },
+    { title: "Approach", sub: "Five rules I hire by", type: "Page", href: "/approach", icon: "compass", tint: "var(--ill-gold)" },
+    { title: "Praise", sub: "Awards and recommendations", type: "Page", href: "/praise", icon: "award", tint: "#7c6cf0" },
+    { title: "Email Manish", sub: "shekhawatm57@gmail.com", type: "Action", href: "mailto:shekhawatm57@gmail.com", icon: "mail", tint: "#4f8cf0" },
+  ],
+  footerLeft: "Manish Shekhawat",
+  footerOpen: "Open",
+  footerActions: "Actions",
+  caption: "or press",
+  captionAfter: "to search",
+};

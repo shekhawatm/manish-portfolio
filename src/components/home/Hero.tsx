@@ -1,16 +1,20 @@
 import { ArrowRight, Mail } from "lucide-react";
 import Link from "next/link";
-import { builtPreview, homeHero } from "@/content";
+import { heroWindow, homeHero } from "@/content";
 import { mailto } from "@/lib/site";
-import { PipelineArt } from "../ui/Illustrations";
 import { LocalTime } from "../ui/LocalTime";
+import { HeroWindow } from "./HeroWindow";
 
+/** Centred hero on a lit stage, with the command window as its product shot. */
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="ember-glow" aria-hidden="true" />
-      <div className="container-x relative pb-12 pt-12 text-center md:pb-16 md:pt-20">
-        <p className="inline-flex min-h-8 items-center gap-2 rounded-full border border-hairline bg-surface px-3 t-small text-muted">
+    <section id="top" aria-labelledby="hero-title" className="relative -mt-20 overflow-hidden md:-mt-24">
+      <div className="light-fan" aria-hidden="true" />
+      <div className="light-core" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
+
+      <div className="container-x relative pb-16 pt-36 text-center md:pb-24 md:pt-48">
+        <p className="inline-flex min-h-8 items-center gap-2 rounded-full border border-hairline bg-canvas/60 px-3 t-small text-muted backdrop-blur">
           <span className="h-2 w-2 rounded-full bg-ember" aria-hidden="true" />
           <span className="text-text">{homeHero.status}</span>
           <span aria-hidden="true">·</span>
@@ -24,27 +28,28 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <p className="measure mx-auto mt-6 text-muted">{homeHero.sub}</p>
+        <p className="measure mx-auto mt-6 text-[17px] text-text/80 md:text-[18px]">{homeHero.sub}</p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={mailto}
-            className="inline-flex h-12 items-center gap-2 rounded-xl bg-ember px-6 font-semibold text-on-ember transition-[filter] duration-200 hover:brightness-110"
-          >
+          <a href={mailto} className="btn-gloss h-11 px-5 text-[15px]">
             <Mail className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             {homeHero.primary.label}
           </a>
           <Link
             href={homeHero.secondary.href}
-            className="group inline-flex h-12 items-center gap-2 rounded-xl border border-hairline-strong bg-surface px-6 text-text transition-colors duration-200 hover:border-ember"
+            className="group inline-flex h-11 items-center gap-2 rounded-[10px] px-4 text-[15px] text-text transition-colors duration-200 hover:text-ember"
           >
             {homeHero.secondary.label}
-            <ArrowRight className="h-4 w-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
+        <p className="mt-4 hidden items-center justify-center gap-2 t-small text-muted sm:flex" aria-hidden="true">
+          {heroWindow.caption} <kbd className="keycap">⌘</kbd>
+          <kbd className="keycap">K</kbd> {heroWindow.captionAfter}
+        </p>
 
-        <div className="reveal mx-auto mt-12 max-w-[960px] md:mt-16">
-          <PipelineArt label={homeHero.illustrationLabel} stages={builtPreview.board.columns} />
+        <div className="reveal panel-in relative mt-16 md:mt-24">
+          <HeroWindow />
         </div>
       </div>
     </section>
