@@ -264,6 +264,7 @@ export const ui = {
   copied: "Copied",
   copyEmail: "Copy email address",
   illustrative: "Illustrative, no real data.",
+  playArt: "Play the animation:",
 };
 
 /** Top bar, in order. `key` is the shortcut after pressing g. */
@@ -605,7 +606,7 @@ export const heroWindow = {
     { title: "Journey", sub: "2016 to now, newest first", type: "Page", href: "/journey", icon: "route", tint: "var(--ill-ember)" },
     { title: "Built", sub: "Tools my team runs on", type: "Page", href: "/built", icon: "blocks", tint: "var(--ill-teal)" },
     { title: "Approach", sub: "Five rules I hire by", type: "Page", href: "/approach", icon: "compass", tint: "var(--ill-gold)" },
-    { title: "Praise", sub: "Awards and recommendations", type: "Page", href: "/praise", icon: "award", tint: "#7c6cf0" },
+    { title: "Praise", sub: "Awards and recommendations", type: "Page", href: "/praise", icon: "award", tint: "#e0699b" },
     { title: "Email Manish", sub: "shekhawatm57@gmail.com", type: "Action", href: "mailto:shekhawatm57@gmail.com", icon: "mail", tint: "#4f8cf0" },
   ],
   footerLeft: "Manish Shekhawat",
@@ -655,5 +656,39 @@ export const ask = {
       a: "Email is best: shekhawatm57@gmail.com. He's also on LinkedIn and GitHub.",
       link: { label: "Say hello", href: "/hello" },
     },
+  ],
+};
+
+/** Ollie, the owl: what it says and how it feels in each part of the site. */
+export const ollie = {
+  buttonLabel: "Ollie the owl. Click for a reaction",
+  sections: {
+    proof: { mood: "shocked", line: "94% say yes. Hoo!" },
+    "journey-preview": { mood: "proud", line: "Six years, one people function." },
+    "built-preview": { mood: "excited", line: "All built with Claude." },
+    ask: { mood: "thinking", line: "Go on, pick a question." },
+    "kind-words": { mood: "love", line: "People like working with him." },
+    contact: { mood: "wink", line: "Email is the quickest way." },
+  } as Record<string, { mood: string; line: string }>,
+  pages: {
+    "/journey": { mood: "curious", line: "Filter by year. I'll wait." },
+    "/built": { mood: "cool", line: "Every preview uses made-up data." },
+    "/approach": { mood: "thinking", line: "Five rules. No shortcuts." },
+    "/praise": { mood: "proud", line: "Quite the trophy shelf." },
+    "/hello": { mood: "happy", line: "Press C and the email is yours." },
+  } as Record<string, { mood: string; line: string }>,
+  reactions: [
+    { mood: "happy", line: "Hoo-hoo!" },
+    { mood: "excited", line: "Ooh, a click!" },
+    { mood: "wink", line: "Psst… try ⌘K." },
+    { mood: "love", line: "Aww, thank you." },
+    { mood: "shocked", line: "Whoa!" },
+    { mood: "sleepy", line: "Five more minutes…" },
+    { mood: "thinking", line: "Who should we hire next?" },
+    { mood: "proud", line: "Proud owl moment." },
+    { mood: "dizzy", line: "Wheee… I'm dizzy." },
+    { mood: "curious", line: "What are you looking for?" },
+    { mood: "laughing", line: "Ha! Again?" },
+    { mood: "cool", line: "Too cool for agencies." },
   ],
 };

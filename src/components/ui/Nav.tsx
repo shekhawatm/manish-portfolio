@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -31,7 +32,11 @@ export function Nav() {
         className={`float-nav mx-auto flex h-16 max-w-[1168px] items-center gap-2 pl-3 pr-3 transition-shadow duration-[320ms] md:pl-4 ${scrolled ? "" : "!shadow-[var(--card-shadow)]"}`}
       >
         <Link href="/" aria-label={ui.homeLabel} className="mr-auto inline-flex min-h-11 items-center gap-3 rounded-lg pr-2">
-          <LogoMark className="h-8 w-8" />
+          {/* avatar with the site mark as a small badge */}
+          <span className="relative inline-flex h-9 w-9 shrink-0">
+            <Image src="/avatar-face.jpg" alt="" width={36} height={36} priority className="h-9 w-9 rounded-full object-cover ring-1 ring-hairline-strong" />
+            <LogoMark className="absolute -bottom-1 -right-1 h-4 w-4 drop-shadow" />
+          </span>
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">{site.name}</span>
         </Link>
 

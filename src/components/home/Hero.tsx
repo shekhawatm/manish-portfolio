@@ -3,7 +3,8 @@ import Link from "next/link";
 import { heroWindow, homeHero } from "@/content";
 import { mailto } from "@/lib/site";
 import { LocalTime } from "../ui/LocalTime";
-import { Owl } from "../ui/Owl";
+import { CompanyWall } from "./CompanyWall";
+import { HeroOwl } from "./HeroOwl";
 import { HeroWindow } from "./HeroWindow";
 
 /** Centred hero on a lit stage, with the command window as its product shot. */
@@ -51,9 +52,11 @@ export function Hero() {
 
         <div className="reveal panel-in relative mx-auto mt-20 max-w-[760px] md:mt-28">
           {/* Ollie perches on the window's top edge */}
-          <Owl className="absolute -top-[64px] right-6 z-10 h-[76px] w-[76px] md:right-10" />
+          <HeroOwl className="absolute -top-[64px] right-6 z-10 block h-[76px] w-[76px] md:right-10" />
           <HeroWindow />
         </div>
+
+        <CompanyWall />
       </div>
     </section>
   );

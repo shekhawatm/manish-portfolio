@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BuiltBrowser } from "@/components/pages/BuiltParts";
-import { RocketArt } from "@/components/ui/Illustrations";
+import { PlayArt, RocketArt } from "@/components/ui/Illustrations";
 import { PageHeader, UpNext } from "@/components/ui/PageParts";
 import { builtPage as bp } from "@/content";
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: bp.crumb, description: bp.lead, alter
 export default function BuiltPage() {
   return (
     <main id="main" tabIndex={-1} className="outline-none">
-      <PageHeader crumb={bp.crumb} title={bp.title} lead={bp.lead} art={<RocketArt label={bp.rocketLabel} />} />
+      <PageHeader crumb={bp.crumb} title={bp.title} lead={bp.lead} art={<PlayArt label={bp.rocketLabel}><RocketArt label={bp.rocketLabel} /></PlayArt>} />
       <div className="container-x pb-12 md:pb-16">
         <BuiltBrowser />
       </div>

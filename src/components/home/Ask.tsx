@@ -58,7 +58,7 @@ export function Ask() {
 
             <div className="flex min-h-[380px] min-w-0 flex-col">
               <div className="flex h-14 items-center gap-3 border-b border-hairline px-4">
-                <Owl className="h-8 w-8" follow={false} />
+                <Owl className="h-8 w-8" follow={false} mood={(["happy", "proud", "excited", "thinking", "wink"] as const)[i % 5]} />
                 <div className="min-w-0">
                   <p className="t-small text-text">{ask.windowTitle}</p>
                   <p className="truncate text-[12px] text-muted">{ask.windowSub}</p>
