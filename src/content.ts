@@ -640,6 +640,7 @@ export const ask = {
     },
     {
       q: "What has he built?",
+      guide: "fred",
       steps: ["Opening Built", "Listing featured tools"],
       a: "Tools his team runs on, built with Claude and AI agents: a live candidate board, a search-string builder, a trial tracker and a live payroll tracker, plus nine more.",
       link: { label: "Open Built", href: "/built" },
@@ -665,14 +666,12 @@ export const ollie = {
   sections: {
     proof: { mood: "shocked", line: "94% say yes. Hoo!" },
     "journey-preview": { mood: "proud", line: "Six years, one people function." },
-    "built-preview": { mood: "excited", line: "All built with Claude." },
     ask: { mood: "thinking", line: "Go on, pick a question." },
     "kind-words": { mood: "love", line: "People like working with him." },
     contact: { mood: "wink", line: "Email is the quickest way." },
   } as Record<string, { mood: string; line: string }>,
   pages: {
     "/journey": { mood: "curious", line: "Filter by year. I'll wait." },
-    "/built": { mood: "cool", line: "Every preview uses made-up data." },
     "/approach": { mood: "thinking", line: "Five rules. No shortcuts." },
     "/praise": { mood: "proud", line: "Quite the trophy shelf." },
     "/hello": { mood: "happy", line: "Press C and the email is yours." },
@@ -690,5 +689,33 @@ export const ollie = {
     { mood: "curious", line: "What are you looking for?" },
     { mood: "laughing", line: "Ha! Again?" },
     { mood: "cool", line: "Too cool for agencies." },
+  ],
+};
+
+/** Fred, the Sourcing Hub's mascot: he takes over from Ollie around the tools. */
+export const fred = {
+  name: "Fred",
+  buttonLabel: "Fred, the Sourcing Hub mascot. Click for a reaction",
+  askTitle: "Fred joins in",
+  askSub: "He looks after the sourcing tools",
+  poseAlt: "Fred, the Sourcing Hub mascot, typing on a laptop",
+  sections: {
+    "built-preview": { mood: "excited", line: "I'm Fred! I look after the sourcing tools." },
+  } as Record<string, { mood: string; line: string }>,
+  pages: {
+    "/built": { mood: "happy", line: "Hi, I'm Fred. Every preview here uses made-up data." },
+  } as Record<string, { mood: string; line: string }>,
+  reactions: [
+    { mood: "happy", line: "Hi, I'm Fred!" },
+    { mood: "excited", line: "A job description in, search strings out." },
+    { mood: "thinking", line: "Let me find that candidate…" },
+    { mood: "love", line: "I love a good shortlist." },
+    { mood: "surprised", line: "So many networks to search!" },
+    { mood: "wink", line: "Ollie's my neighbour." },
+    { mood: "laughing", line: "Ha! Boolean jokes." },
+    { mood: "cool", line: "Sourcing, not outsourcing." },
+    { mood: "sleepy", line: "Searching all night…" },
+    { mood: "worried", line: "Is that search too wide?" },
+    { mood: "sad", line: "Agencies? No thanks." },
   ],
 };
