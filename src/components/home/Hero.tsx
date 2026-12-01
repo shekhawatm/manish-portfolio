@@ -1,11 +1,10 @@
 import { ArrowRight, Mail } from "lucide-react";
 import Link from "next/link";
-import { heroWindow, homeHero } from "@/content";
+import { fred, heroWindow, homeHero } from "@/content";
 import { mailto } from "@/lib/site";
 import { LocalTime } from "../ui/LocalTime";
 import { FredPose } from "../ui/FredPose";
 import { CompanyWall } from "./CompanyWall";
-import { HeroOwl } from "./HeroOwl";
 import { HeroWindow } from "./HeroWindow";
 
 /** Centred hero on a lit stage, with the command window as its product shot. */
@@ -52,11 +51,9 @@ export function Hero() {
         </p>
 
         <div className="reveal panel-in relative mx-auto mt-20 max-w-[760px] md:mt-28">
-          {/* Ollie perches on the window's top edge */}
-          <HeroOwl className="absolute -top-[64px] right-6 z-10 block h-[76px] w-[76px] md:right-10" />
+          {/* Fred perches on the window's top edge, calendar ready for a chat */}
+          <FredPose pose="cal" fit="height" emoji={fred.badges.hero} className="!absolute -top-[92px] right-4 z-10 h-[104px] md:right-10" />
           <HeroWindow />
-          {/* Fred leans on the window's other corner, calendar ready for a chat */}
-          <FredPose pose="cal" fit="height" className="!absolute -bottom-6 -left-24 z-10 hidden h-[150px] lg:block" />
         </div>
 
         <CompanyWall />
