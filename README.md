@@ -14,6 +14,7 @@ The site was rebuilt to be quiet, confident and consistent, with one idea per sc
 - **One type system.** Geist for words, Geist Mono for numbers, dates and keycaps.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - **One mascot: Ollie the owl.** Ollie appears once per spot, each time with a different emotion and a matching emoji badge, plus a corner companion that reacts as you scroll and click. More in [Mascots](#mascots) below.
+- **Real company logos.** The home company wall and the Journey company tabs show each company's official logo on a white app tile. More in [Company logos](#company-logos) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
 - **Motion.** Gentle and once only: content fades up, numbers count up, and pages fade in 200ms. All of it switches off when you turn on "reduce motion".
 - **Accessibility and SEO.** On the live site, Lighthouse scores 98–100 for performance and 100 for accessibility, best practices and SEO.
@@ -22,8 +23,8 @@ The site was rebuilt to be quiet, confident and consistent, with one idea per sc
 
 | Page | What's on it |
 |---|---|
-| Home | Hero, three proof numbers, journey preview, built preview, an Ask chat, kind words, and a closing call to action |
-| `/journey` | Company tabs, a changelog by year with a year filter, off-sites, teams built from scratch, and education |
+| Home | Hero, a company logo wall, three proof numbers, journey preview, built preview, an Ask chat, kind words, and a closing call to action |
+| `/journey` | Company tabs with logos, a changelog by year with a year filter, off-sites, teams built from scratch, and education |
 | `/built` | Filter chips, four featured tools with product previews, and everything else |
 | `/approach` | Five rules I hire by, and how I work |
 | `/praise` | Awards, recommendations and certifications |
@@ -60,6 +61,34 @@ Every Ollie floats gently and lifts on hover. All mascot motion stops when "redu
 - **Emoji for each mood:** `moodEmoji`.
 - **Lines and click reactions:** `ollie`.
 - **The drawing:** `src/components/ui/Owl.tsx`.
+
+## Company logos
+
+Each company is shown as an app-style tile with its official logo. If a company has no logo file, it gets a tile with its first letter instead. Nothing is made up.
+
+| Company | Where it shows | Logo source |
+|---|---|---|
+| Fireflies.ai | Home wall, Journey tabs | fireflies.ai |
+| Pesto Tech | Home wall, Journey tabs | pesto.tech |
+| OYO | Home wall, Journey tabs | oyorooms.com |
+| Amazon | Home wall | Wikimedia Commons |
+| Flipkart | Home wall | flipkart.com |
+| Uber | Home wall | uber.com |
+| Swiggy | Home wall | Simple Icons |
+| Walmart Labs | Home wall | Walmart Global Tech (tech.walmart.com) |
+| Myntra | Home wall | myntra.com |
+| Visa | Home wall | Simple Icons |
+| EdTech (stealth), Anzy Careers, Astra HR Services | Journey tabs | Letter tile (no official logo found) |
+
+**To add or change a logo:**
+
+1. Put the file in `public/logos/`: a square PNG at 112×112, or an SVG.
+2. Add a line to `companyLogos` in `src/content.ts`, keyed by the company name exactly as the site writes it:
+   ```ts
+   Target: { src: "/logos/target.svg" },
+   ```
+   Add `full: true` if the logo is already a full app icon, so it fills the tile edge to edge. Leave it out for a plain mark, which gets white space around it.
+3. To show a new company on the home wall, add its name to `journey.companies` too.
 
 ## Change the words
 
