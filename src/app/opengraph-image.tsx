@@ -1,11 +1,12 @@
 import { ImageResponse } from "next/og";
-import { hero, site } from "@/content";
+import { proof, seo, site } from "@/content";
 
 export const dynamic = "force-static";
-export const alt = `${site.name}, ${site.role} at ${site.company}`;
+export const alt = seo.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+/** Share card: dark canvas, one faint ember glow, the headline and the three proof numbers. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -16,22 +17,28 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 80,
-          background: "#fdf8ea",
-          color: "#1c1917",
-          fontFamily: "Georgia, serif",
+          padding: 72,
+          background: "#0b0b0c",
+          backgroundImage: "radial-gradient(ellipse 55% 50% at 50% 0%, rgba(255,138,61,0.16), transparent 70%)",
+          color: "#ededee",
+          fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, color: "#5f574f" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 999, background: "#b4492a" }} />
-          {site.role} · {site.company}
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26, color: "#9a9aa1" }}>
+          <div style={{ width: 12, height: 12, borderRadius: 999, background: "#ff8a3d" }} />
+          {`${site.name} · ${site.role}, ${site.company}`}
         </div>
-        <div style={{ display: "flex", fontSize: 64, lineHeight: 1.1, maxWidth: 1000, letterSpacing: -1.5 }}>
-          {hero.headline}
-        </div>
-        <div style={{ display: "flex", fontSize: 36, fontWeight: 700 }}>
-          {site.name}
-          <span style={{ color: "#b4492a" }}>.</span>
+        <div style={{ display: "flex", fontSize: 96, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.02 }}>{seo.ogTagline}</div>
+        <div style={{ display: "flex", gap: 20 }}>
+          {proof.items.map((p) => (
+            <div
+              key={p.label}
+              style={{ display: "flex", flexDirection: "column", padding: "20px 24px", borderRadius: 16, border: "1px solid rgba(255,255,255,0.1)", background: "#121214", minWidth: 330 }}
+            >
+              <div style={{ fontSize: 48, fontWeight: 700, color: "#ff8a3d" }}>{`${p.value}${p.suffix}`}</div>
+              <div style={{ fontSize: 22, color: "#9a9aa1" }}>{p.label}</div>
+            </div>
+          ))}
         </div>
       </div>
     ),
