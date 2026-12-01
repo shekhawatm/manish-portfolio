@@ -3,6 +3,7 @@ import Link from "next/link";
 import { heroWindow, homeHero } from "@/content";
 import { mailto } from "@/lib/site";
 import { LocalTime } from "../ui/LocalTime";
+import { Owl } from "../ui/Owl";
 import { HeroWindow } from "./HeroWindow";
 
 /** Centred hero on a lit stage, with the command window as its product shot. */
@@ -48,7 +49,9 @@ export function Hero() {
           <kbd className="keycap">K</kbd> {heroWindow.captionAfter}
         </p>
 
-        <div className="reveal panel-in relative mt-16 md:mt-24">
+        <div className="reveal panel-in relative mx-auto mt-20 max-w-[760px] md:mt-28">
+          {/* Ollie perches on the window's top edge */}
+          <Owl className="absolute -top-[64px] right-6 z-10 h-[76px] w-[76px] md:right-10" />
           <HeroWindow />
         </div>
       </div>
