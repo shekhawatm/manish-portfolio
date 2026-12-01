@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { fred, journeyPreview as j } from "@/content";
-import { FredPose } from "../ui/FredPose";
+import { journeyPreview as j, ollie } from "@/content";
+import { OllieSpot } from "../ui/OllieSpot";
 import { SectionHeader } from "../ui/SectionHeader";
 
 export function JourneyPreview() {
@@ -30,7 +30,7 @@ export function JourneyPreview() {
             </Link>
           </div>
           <figure className="reveal lg:col-span-5 lg:pt-6" style={{ "--i": 2 } as React.CSSProperties}>
-            <FredPose pose="brief" emoji={fred.badges.journeyPreview} className="w-[190px] md:w-[230px]" />
+            <OllieSpot mood={ollie.spots.journeyPreview} className="w-[170px] md:w-[210px]" />
             <figcaption className="mt-6 text-center t-small text-muted">{j.caption}</figcaption>
           </figure>
         </div>

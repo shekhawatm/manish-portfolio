@@ -13,7 +13,7 @@ The site was rebuilt to be quiet, confident and consistent, with one idea per sc
 - **One spacing system.** An 8px scale, a 1120px page width, and the same section rhythm on every page.
 - **One type system.** Geist for words, Geist Mono for numbers, dates and keycaps.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **Two mascots, one per spot.** Fred, a 3D purple character, appears in each section with a pose that fits it and an emoji badge that names his mood. Ollie the owl is the corner companion. More in [Mascots](#mascots) below.
+- **One mascot: Ollie the owl.** Ollie appears once per spot, each time with a different emotion and a matching emoji badge, plus a corner companion that reacts as you scroll and click. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
 - **Motion.** Gentle and once only: content fades up, numbers count up, and pages fade in 200ms. All of it switches off when you turn on "reduce motion".
 - **Accessibility and SEO.** On the live site, Lighthouse scores 98–100 for performance and 100 for accessibility, best practices and SEO.
@@ -33,33 +33,33 @@ The site was rebuilt to be quiet, confident and consistent, with one idea per sc
 
 ## Mascots
 
-The site has two mascots, and never more than one in the same spot, so it stays calm.
+The site has one mascot, **Ollie the owl**, and never more than one Ollie in the same spot, so it stays calm. Ollie has 12 moods. Each spot shows a different mood with a small emoji badge, so the emotion reads at a glance. The badge pops in, and wiggles when you hover.
 
-**Fred** is a 3D purple character. Each section has its own Fred pose and a small emoji badge, so his mood reads at a glance. The badge pops in, and wiggles when you hover.
+| Where | Ollie's mood |
+|---|---|
+| Home hero (on top of the command window; its eyes follow your cursor) | 😊 happy |
+| Home Ask chat | Changes with each question: 😊 happy, 😮 shocked, 😎 cool, 🤔 thinking, 😉 wink |
+| Home Journey | 🧐 curious |
+| Home Contact | 😍 love |
+| `/journey` | 🥳 proud |
+| `/approach` | 🤔 thinking |
+| `/built` | 😎 cool |
+| `/praise` | 🤩 excited |
+| `/hello` | 😉 wink |
 
-| Where | Fred's pose | Badge |
-|---|---|---|
-| Home hero | Holding a calendar, on top of the command window | 👋 |
-| Home Ask chat | Changes with each question | 👋 🤩 🛠️ 🤔 💌 |
-| Home Journey | Holding a sunny checklist | 🌍 |
-| Home Contact | Winking with an envelope | 💌 |
-| `/journey` | Ticking off a task list | ✅ |
-| `/approach` | Sitting and writing notes | 🤔 |
-| `/built` | Typing on a laptop | 🛠️ |
-| `/praise` | Standing proud, hands on hips | 🏆 |
-| `/hello` | Smiling at a phone | 😊 |
+Ollie is also the **corner companion**. It reacts to the section in view or the page you're on, and each click gives a new reaction. Every speech bubble starts with the emoji for its mood.
 
-**Ollie** the owl is the corner companion. It reacts to the section in view or the page you're on, and each click gives a new reaction. On the Built section and page, Fred takes over the corner. Every speech bubble starts with an emoji for the mood, such as 😊 😮 🤔 😴 😎.
+All 12 moods: 😊 happy, 🤩 excited, 😉 wink, 😍 love, 😮 shocked, 😴 sleepy, 🤔 thinking, 🥳 proud, 😵‍💫 dizzy, 🧐 curious, 😂 laughing, 😎 cool.
 
-Every Fred floats gently and lifts on hover. All mascot motion stops when "reduce motion" is on.
+Every Ollie floats gently and lifts on hover. All mascot motion stops when "reduce motion" is on.
 
-**To change them:**
+**To change it:**
 
-- **Badges:** `fred.badges` in `src/content.ts`.
-- **Ask poses and emojis:** `pose` and `emoji` on each question in `ask.threads`.
-- **Mood emojis in the speech bubbles:** `moodEmoji`.
-- **Lines and reactions:** `ollie` and `fred`.
-- **Pose images:** `public/fred/`. Alt text is in `fred.poses`.
+- **Mood in each spot:** `ollie.spots` in `src/content.ts`.
+- **Mood for each Ask question:** `mood` on each question in `ask.threads`.
+- **Emoji for each mood:** `moodEmoji`.
+- **Lines and click reactions:** `ollie`.
+- **The drawing:** `src/components/ui/Owl.tsx`.
 
 ## Change the words
 

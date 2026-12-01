@@ -621,41 +621,35 @@ export const ask = {
   threads: [
     {
       q: "What does Manish do?",
-      pose: "call",
-      emoji: "👋",
+      mood: "happy",
       steps: ["Reading Journey", "Checking current role"],
       a: "He's Head of Recruiting & Culture at Fireflies.ai. He joined in 2020 as the first people hire and now runs recruiting, people ops and culture for a fully remote team.",
       link: { label: "Open Journey", href: "/journey" },
     },
     {
       q: "What impact has he had?",
-      pose: "rec",
-      emoji: "🤩",
+      mood: "shocked",
       steps: ["Reading Proof"],
       a: "Offer acceptance reached 94% in 2026, up from 66% in 2021. 98% of candidates rate the experience 4.5 or higher out of 5, and time-to-hire is 33% faster after he rebuilt the process.",
       link: { label: "See the numbers", href: "/#proof" },
     },
     {
       q: "What has he built?",
-      pose: "capture",
-      emoji: "🛠️",
-      guide: "fred",
+      mood: "cool",
       steps: ["Opening Built", "Listing featured tools"],
       a: "Tools his team runs on, built with Claude and AI agents: a live candidate board, a search-string builder, a trial tracker and a live payroll tracker, plus nine more.",
       link: { label: "Open Built", href: "/built" },
     },
     {
       q: "How does he hire?",
-      pose: "tasks",
-      emoji: "🤔",
+      mood: "thinking",
       steps: ["Reading Approach"],
       a: "Five rules: source, don't outsource. Close without the founders. Automate before adding headcount. Feedback to every candidate, even the no. The process flexes, the bar doesn't.",
       link: { label: "Open Approach", href: "/approach" },
     },
     {
       q: "How do I reach him?",
-      pose: "email",
-      emoji: "💌",
+      mood: "wink",
       steps: ["Finding contact details"],
       a: "Email is best: shekhawatm57@gmail.com. He's also on LinkedIn and GitHub.",
       link: { label: "Say hello", href: "/hello" },
@@ -669,16 +663,29 @@ export const ollie = {
   sections: {
     proof: { mood: "shocked", line: "94% say yes. Hoo!" },
     "journey-preview": { mood: "proud", line: "Six years, one people function." },
+    "built-preview": { mood: "excited", line: "All built with Claude." },
     ask: { mood: "thinking", line: "Go on, pick a question." },
     "kind-words": { mood: "love", line: "People like working with him." },
     contact: { mood: "wink", line: "Email is the quickest way." },
   } as Record<string, { mood: string; line: string }>,
   pages: {
     "/journey": { mood: "curious", line: "Filter by year. I'll wait." },
+    "/built": { mood: "cool", line: "Have a look around the tools." },
     "/approach": { mood: "thinking", line: "Five rules. No shortcuts." },
     "/praise": { mood: "proud", line: "Quite the trophy shelf." },
     "/hello": { mood: "happy", line: "Press C and the email is yours." },
   } as Record<string, { mood: string; line: string }>,
+  /** Ollie's mood in each spot on the site; the emoji badge comes from moodEmoji. */
+  spots: {
+    hero: "happy",
+    journeyPreview: "curious",
+    closing: "love",
+    journey: "proud",
+    approach: "thinking",
+    built: "cool",
+    praise: "excited",
+    hello: "wink",
+  } as const,
   reactions: [
     { mood: "happy", line: "Hoo-hoo!" },
     { mood: "excited", line: "Ooh, a click!" },
@@ -695,56 +702,6 @@ export const ollie = {
   ],
 };
 
-/** Fred, the Sourcing Hub's mascot: he takes over from Ollie around the tools. */
-export const fred = {
-  name: "Fred",
-  buttonLabel: "Fred, the Sourcing Hub mascot. Click for a reaction",
-  askTitle: "Fred joins in",
-  askSub: "He looks after the sourcing tools",
-  /** The emoji badge Fred wears in each spot: one glance tells you the mood. */
-  badges: {
-    hero: "👋",
-    journeyPreview: "🌍",
-    closing: "💌",
-    journey: "✅",
-    approach: "🤔",
-    built: "🛠️",
-    praise: "🏆",
-    hello: "😊",
-  },
-  poses: {
-    laptop: "Fred, the purple mascot, typing on a laptop",
-    brief: "Fred, the purple mascot, holding up a sunny checklist",
-    email: "Fred, the purple mascot, winking with an envelope",
-    tasks: "Fred, the purple mascot, ticking off a checklist",
-    notes: "Fred, the purple mascot, sitting and writing notes",
-    hips: "Fred, the purple mascot, standing proud with hands on hips",
-    phone: "Fred, the purple mascot, smiling at a phone",
-    cal: "Fred, the purple mascot, holding a calendar with a day ticked",
-    call: "Fred, the purple mascot, on a call with a headset and laptop",
-    capture: "Fred, the purple mascot, sitting with a laptop",
-    rec: "Fred, the purple mascot, holding up a video player",
-  },
-  sections: {
-    "built-preview": { mood: "excited", line: "I'm Fred! I look after the sourcing tools." },
-  } as Record<string, { mood: string; line: string }>,
-  pages: {
-    "/built": { mood: "happy", line: "Hi, I'm Fred. Have a look around my tools." },
-  } as Record<string, { mood: string; line: string }>,
-  reactions: [
-    { mood: "happy", line: "Hi, I'm Fred!" },
-    { mood: "excited", line: "A job description in, search strings out." },
-    { mood: "thinking", line: "Let me find that candidate…" },
-    { mood: "love", line: "I love a good shortlist." },
-    { mood: "surprised", line: "So many networks to search!" },
-    { mood: "wink", line: "Ollie's my neighbour." },
-    { mood: "laughing", line: "Ha! Boolean jokes." },
-    { mood: "cool", line: "Sourcing, not outsourcing." },
-    { mood: "sleepy", line: "Searching all night…" },
-    { mood: "worried", line: "Is that search too wide?" },
-    { mood: "sad", line: "Agencies? No thanks." },
-  ],
-};
 
 /** One emoji per mood, shown in the corner companion's speech bubble. */
 export const moodEmoji: Record<string, string> = {
@@ -753,7 +710,6 @@ export const moodEmoji: Record<string, string> = {
   wink: "😉",
   love: "😍",
   shocked: "😮",
-  surprised: "😮",
   sleepy: "😴",
   thinking: "🤔",
   proud: "🥳",
@@ -761,6 +717,4 @@ export const moodEmoji: Record<string, string> = {
   curious: "🧐",
   laughing: "😂",
   cool: "😎",
-  worried: "😟",
-  sad: "😢",
 };
