@@ -743,3 +743,68 @@ p {
     animation-play-state: paused;
   }
 }
+
+/* ---------- Fred: small idle touches from his original stylesheet ---------- */
+.fred-wrap svg {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fred .f-spark {
+    animation: f-spark 1.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .fred .f-z {
+    animation: f-z 2.4s ease-in-out infinite;
+  }
+  .fred .f-float {
+    animation: f-float 2.2s ease-in-out infinite;
+  }
+  .fred .f-d2 {
+    animation-delay: 0.7s;
+  }
+  .fred-wrap:hover .f-arm-r {
+    animation: f-wave 700ms ease-in-out 2;
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+  }
+  @keyframes f-spark {
+    50% {
+      transform: scale(0.5) rotate(20deg);
+      opacity: 0.5;
+    }
+  }
+  @keyframes f-z {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+  }
+  @keyframes f-float {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes f-wave {
+    50% {
+      transform: rotate(-40deg);
+    }
+  }
+}
+
+/* Fred's 3D pose on the Built page bobs gently on hover. */
+@media (prefers-reduced-motion: no-preference) {
+  .fred-pose {
+    transition: transform var(--dur-base) var(--ease);
+  }
+  .fred-pose:hover {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+}

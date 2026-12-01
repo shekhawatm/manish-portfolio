@@ -4,6 +4,8 @@ import { ArrowRight, Check, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { ask } from "@/content";
+import { fred } from "@/content";
+import { Fred } from "../ui/Fred";
 import { Owl } from "../ui/Owl";
 import { SectionHeader } from "../ui/SectionHeader";
 
@@ -58,10 +60,14 @@ export function Ask() {
 
             <div className="flex min-h-[380px] min-w-0 flex-col">
               <div className="flex h-14 items-center gap-3 border-b border-hairline px-4">
-                <Owl className="h-8 w-8" follow={false} mood={(["happy", "proud", "excited", "thinking", "wink"] as const)[i % 5]} />
+                {t.guide === "fred" ? (
+                  <Fred mood="excited" className="h-8 w-8" />
+                ) : (
+                  <Owl className="h-8 w-8" follow={false} mood={(["happy", "proud", "excited", "thinking", "wink"] as const)[i % 5]} />
+                )}
                 <div className="min-w-0">
-                  <p className="t-small text-text">{ask.windowTitle}</p>
-                  <p className="truncate text-[12px] text-muted">{ask.windowSub}</p>
+                  <p className="t-small text-text">{t.guide === "fred" ? fred.askTitle : ask.windowTitle}</p>
+                  <p className="truncate text-[12px] text-muted">{t.guide === "fred" ? fred.askSub : ask.windowSub}</p>
                 </div>
               </div>
 

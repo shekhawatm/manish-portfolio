@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
+import { PlayArt, RocketArt } from "@/components/ui/Illustrations";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
-import { approachPage as ap } from "@/content";
+import { approachPage as ap, builtPage } from "@/content";
 
 export const metadata: Metadata = { title: ap.crumb, description: ap.lead, alternates: { canonical: "/approach" } };
 
 export default function ApproachPage() {
   return (
     <main id="main" tabIndex={-1} className="outline-none">
-      <PageHeader crumb={ap.crumb} title={ap.title} lead={ap.lead} />
+      <PageHeader
+        crumb={ap.crumb}
+        title={ap.title}
+        lead={ap.lead}
+        art={
+          <PlayArt label={builtPage.rocketLabel}>
+            <RocketArt label={builtPage.rocketLabel} />
+          </PlayArt>
+        }
+      />
 
       <section aria-label={ap.title} className="container-x pb-12 md:pb-16">
         <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
