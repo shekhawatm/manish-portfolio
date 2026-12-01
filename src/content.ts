@@ -20,108 +20,6 @@ export const site = {
     "Manish Shekhawat is a talent and people leader with 10+ years of experience. He built the people function at Fireflies.ai from its first hire and now leads recruiting, People Ops and culture for its fully remote team.",
 };
 
-/** Manish's illustrated avatar (images live in /public). */
-export const avatar = {
-  face: "/avatar-face.jpg",
-  full: "/avatar-full.jpg",
-  alt: "Illustrated portrait of Manish Shekhawat, smiling with arms wide open in a doorway",
-  tooltip: "That's me! 👋",
-  caption: "Come on in, the door's always open.",
-  stickers: ["10+ yrs in talent", "Say hi 👋"],
-};
-
-/** The mascot's name and the lines it says as you scroll past each section. */
-export const mascot = {
-  name: "Ollie",
-  hello: "Hi! I'm Ollie the owl. I spot great people for Manish. Click me for a rocket!",
-  lines: {
-    explore: "Pick a page, any page 👇",
-    top: "Hoo! I'm Ollie 🦉",
-    numbers: "Whoa, look at those numbers! 😲",
-    impact: "Those bars only go up 🚀",
-    journey: "A decade-plus, one craft.",
-    bring: "Here's the good stuff 😊",
-    lifecycle: "First hello to fifth anniversary.",
-    how: "Wise owl rules 😉",
-    built: "All made with Claude!",
-    focus: "Here's what's next.",
-    recognition: "No chill. Literally.",
-    recommendations: "People like him. A lot.",
-    life: "Marathons… then naps 😴",
-    contact: "Go on, say hi! (or click me 🚀)",
-  } as Record<string, string>,
-  /** Ollie's mood in each section of the page */
-  moods: {
-    explore: "wink",
-    top: "happy",
-    numbers: "shocked",
-    impact: "excited",
-    journey: "proud",
-    bring: "happy",
-    lifecycle: "thinking",
-    how: "wink",
-    built: "excited",
-    focus: "thinking",
-    recognition: "shocked",
-    recommendations: "love",
-    life: "sleepy",
-    contact: "happy",
-  } as Record<string, string>,
-  /** What Ollie does on each click, in order (then it loops) */
-  reactions: [
-    { mood: "shocked", text: "Whoa! 😲" },
-    { mood: "excited", text: "Yay, let's go! 🎉", rocket: true },
-    { mood: "love", text: "Aww, thank you 💛" },
-    { mood: "dizzy", text: "Wheee, I'm dizzy 🌀" },
-    { mood: "wink", text: "Psst… say hi to Manish 😉" },
-    { mood: "sleepy", text: "Five more minutes… 😴" },
-    { mood: "thinking", text: "Hmm, who should we hire? 🤔" },
-    { mood: "proud", text: "Proud owl moment ✨" },
-    { mood: "happy", text: "Hoo-hoo! 🦉", rocket: true },
-  ] as { mood: "happy" | "excited" | "shocked" | "love" | "wink" | "sleepy" | "thinking" | "proud" | "dizzy"; text: string; rocket?: boolean }[],
-};
-
-export const hero = {
-  eyebrow: `${site.role} · ${site.company}`,
-  /** The small pill above the headline cycles through these */
-  roles: [site.role, "10+ years in talent", "Builder of hiring engines", "People Ops lead", "AI-agent tinkerer", "Culture keeper"],
-  greeting: "Hi, I'm Manish",
-  headline: "I build hiring engines for fast-scaling remote teams.",
-  /** The hero reads as short lines with little logo pills (names must match the `chips` list). */
-  lines: {
-    lead: "I build hiring engines",
-    from: "“we need someone”",
-    to: "a signed offer",
-    now: ["Fireflies.ai"],
-    before: ["OYO", "Pesto Tech"],
-    next: "your team?",
-  },
-  /** Two-tone intro: the first sentence is dark, the rest is soft grey. */
-  introLead: "10+ years in talent acquisition and people ops.",
-  intro:
-    "I built the people function at Fireflies.ai from its very first hire, and today lead recruiting, People Ops and culture for a fully remote team. I build my own tools with Claude.",
-  primaryCta: { label: "See my journey", href: "/journey" },
-  secondaryCta: { label: "Get in touch", href: "#contact" },
-  card: {
-    title: "Offer acceptance",
-    from: 66,
-    to: 94,
-    caption: "Fireflies.ai · 2021 → 2026 YTD",
-    chips: ["10+ years in hiring", "No agencies, no vendors", "Hiring across continents"],
-  },
-};
-
-/**
- * Little logo chips shown inline wherever these names appear in the intro.
- * `mark` is the letter on the chip; colours are simple brand-neutral tints.
- */
-export const chips: Record<string, { mark: string; color: string; href?: string }> = {
-  "Fireflies.ai": { mark: "F", color: "#7c3aed", href: "https://fireflies.ai" },
-  OYO: { mark: "O", color: "#e11d48" },
-  "Pesto Tech": { mark: "P", color: "#0f766e" },
-  Claude: { mark: "✳", color: "#c2410c", href: "https://claude.ai" },
-};
-
 /** Compact "Work" list (newest first), shown above the detailed timeline. */
 export const work = [
   { org: "Fireflies.ai", role: "Head of Recruiting & Culture", years: "2020 – Now", mark: "F", color: "#7c3aed" },
@@ -132,68 +30,8 @@ export const work = [
   { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", mark: "A", color: "#475569" },
 ];
 
-/**
- * The site's pages. Home links to each one with an icon tile; the top bar and
- * the bottom dock use the same list. `icon` names an icon in components/Icons.tsx.
- */
-export const pages = [
-  { slug: "impact", href: "/impact", label: "Impact", icon: "impact", tint: "accent",
-    title: "Impact, in percentages", lead: "Offer acceptance, speed and candidate experience, year by year.",
-    blurb: "66% → 94% offer acceptance, and the engine behind it." },
-  { slug: "journey", href: "/journey", label: "Journey", icon: "journey", tint: "teal",
-    title: "A decade-plus, one craft", lead: "From technical recruiter to head of recruiting and culture, plus life off the clock.",
-    blurb: "2016 to now: OYO, Pesto Tech, Fireflies.ai and more." },
-  { slug: "approach", href: "/approach", label: "Approach", icon: "approach", tint: "gold",
-    title: "How I hire and build culture", lead: "What I bring, the full hiring lifecycle, and the principles behind it.",
-    blurb: "The lifecycle, my principles and what I'm focused on now." },
-  { slug: "built", href: "/built", label: "Built", icon: "built", tint: "accent",
-    title: "Things I've built", lead: "Tools and playbooks my team runs on, mostly built with AI agents and Claude.",
-    blurb: "Twelve tools and playbooks, shown with made-up data." },
-  { slug: "praise", href: "/praise", label: "Praise", icon: "praise", tint: "teal",
-    title: "Awards and kind words", lead: "Awards, certifications and recommendations from people I've hired.",
-    blurb: "Five Fireflies.ai awards and twelve recommendations." },
-] as const;
-
-export type PageInfo = (typeof pages)[number];
-
-/** Kept for older imports: the same pages as plain links. */
-export const nav = pages.map((p) => ({ label: p.label, href: p.href }));
-
-/** Animated counters. Percentages only for Fireflies.ai. */
-export const numbers = {
-  title: "By the numbers",
-  lead: "A decade-plus of hiring, told in rates rather than headcounts.",
-  items: [
-    { value: 10, suffix: "+ yrs", label: "in recruiting and people, from agency desks to building a function from scratch" },
-    { value: 94, suffix: "%", label: "offer acceptance in 2026 so far, up from 66% in 2021" },
-    { value: 98, suffix: "%", label: "of candidates rated their hiring experience 4.5 or higher out of 5" },
-    { value: 66, suffix: "%", label: "of today's active team rated A or A+ by their leads" },
-    { value: 91, suffix: "%", label: "people engagement score across a fully remote team" },
-    { value: 33, suffix: "%", label: "faster time-to-hire after rebuilding the hiring process" },
-  ],
-};
-
-/** The impact section: a year-by-year chart plus highlight rates. */
+/** Countries I have hired in (shown on the journey page). */
 export const engine = {
-  title: "A hiring engine that keeps getting better",
-  lead: "Offer acceptance at Fireflies.ai, year by year. More people say yes, and stay.",
-  chartLabel: "Offer acceptance",
-  chartNote: "% of offers accepted",
-  trend: [
-    { year: "2021", rate: 66 },
-    { year: "2022", rate: 83 },
-    { year: "2023", rate: 95 },
-    { year: "2024", rate: 83 },
-    { year: "2025", rate: 87 },
-    { year: "2026", rate: 94, note: "YTD" },
-  ],
-  highlights: [
-    { value: "100%", label: "offer-to-join in non-tech roles, and in most teams" },
-    { value: "1 in 2", label: "hires rated A or A+, a consistently high bar" },
-    { value: "80%", label: "less coaching needed after launching a self-serve HR playbook" },
-    { value: "50%+", label: "accept rate on targeted outreach, vs under 1% from volume screening" },
-  ],
-  countriesTitle: "Hired across",
   countries: [
     "India", "Brazil", "Philippines", "Nigeria", "Pakistan", "United States", "Indonesia",
     "Portugal", "Singapore", "Canada", "France", "Turkey", "Vietnam", "South Africa",
@@ -278,96 +116,6 @@ export const journey = {
   ],
   logoRowTitle: "Hired for and alongside teams at",
   companies: ["Fireflies.ai", "OYO", "Pesto Tech", "Amazon", "Flipkart", "Uber", "Swiggy", "Walmart Labs", "Myntra", "Visa"],
-};
-
-export const bring = {
-  title: "What I bring",
-  lead: "Three levels, one habit: make the next step obvious for everyone involved.",
-  columns: [
-    {
-      label: "For the company",
-      points: [
-        "Hires who join, ship and stay.",
-        "Less founder time on hiring: I run senior and technical closes myself.",
-        "A fully in-house hiring engine, so budget goes to people, not agencies.",
-      ],
-    },
-    {
-      label: "For the team",
-      points: [
-        "People unblocked fast, before small issues grow.",
-        "A clear hiring bar, with written feedback.",
-        "A warm start for every new joiner.",
-      ],
-    },
-    {
-      label: "For the organisation",
-      points: [
-        "Systems that outlive any one person.",
-        "Automation that takes admin off people, so time goes to conversations.",
-        "Predictable people operations: payroll, policy, reviews and offsites on a calendar.",
-      ],
-    },
-  ],
-};
-
-export const lifecycle = {
-  title: "The whole people lifecycle, end to end",
-  lead: "A lean team that owns everything from the first message to the fifth work anniversary.",
-  steps: [
-    { verb: "Attract", text: "Sourcing, outbound and repeatable channels" },
-    { verb: "Hire", text: "Screening, interviews, assignments and closing" },
-    { verb: "Operate", text: "Payroll, HR ops, policies and documentation" },
-    { verb: "Develop", text: "1:1s, appraisals and performance calibration" },
-    { verb: "Engage", text: "Culture, offsites, happy hours and co-working" },
-    { verb: "Automate", text: "Dashboards, agents and connected tools" },
-  ],
-};
-
-export const principles = {
-  title: "How I work",
-  items: [
-    { n: "01", text: "Source, don't outsource.", sub: "GitHub, X-ray, niche communities and outbound." },
-    { n: "02", text: "Close without the founders.", sub: "Leadership stays on product; candidates still get a real conversation." },
-    { n: "03", text: "Automate before you add headcount.", sub: "Offsites, reimbursements and data run on systems, not people." },
-    { n: "04", text: "Build systems, not dependencies.", sub: "Designed once, documented, handed over." },
-    { n: "05", text: "Feedback to every candidate, even the no.", sub: "An open role costs less than a bad hire, and less than a bad reputation." },
-    { n: "06", text: "The process flexes. The bar doesn't.", sub: "Every market brings different norms; the standard stays the same." },
-  ],
-};
-
-/** `mock` picks which small illustration (built from fake data) appears on the card. */
-export const built = {
-  title: "What I've built",
-  lead: "Tools my team runs on, built with Claude and AI agents. The previews are illustrations with made-up data.",
-  items: [
-    { mock: "payroll", featured: false, tags: ["People Ops","Live"], title: "Live payroll tracker", outcome: "", text: "One view of pay, contracts and invoices that flags issues before payday." },
-    { mock: "review", featured: false, tags: ["Performance","No spreadsheets"], title: "Performance and bonus tool", outcome: "", text: "Enter appraisals and bonuses directly, no spreadsheet reconciling." },
-    { mock: "pipeline", featured: true, tags: ["Recruiting","Built with Claude"], title: "Hiring pipeline tracker", outcome: "From scattered sheets to one live view of every role", text: "Every role, every candidate and the next step, in one place." },
-    { mock: "report", featured: false, tags: ["Automation","Daily"], title: "Daily screening report", outcome: "", text: "Posted automatically every morning." },
-    { mock: "playbook", featured: false, tags: ["Claude","Templates"], title: "Playbooks in minutes", outcome: "", text: "Role kits and hiring guides generated with Claude." },
-    { mock: "sourcing", featured: false, tags: ["Sourcing","Self-serve"], title: "Sourcing hub and calculator", outcome: "", text: "A sourcing hub, plus a compensation calculator anyone can use, no tech skills needed." },
-    { mock: "candidates", featured: true, tags: ["Hiring managers","Real-time"], title: "Live candidate board", outcome: "From status pings to a board managers just check", text: "A real-time board hiring managers check instead of asking for updates." },
-    { mock: "boolean", featured: true, tags: ["Sourcing","AI agent"], title: "Search-string builder", outcome: "From a job description to search strings in seconds", text: "Turns a job description into ready-to-use search strings for every network, explained in plain English." },
-    { mock: "outreach", featured: false, tags: ["Outreach","AI agent"], title: "Personal outreach at scale", outcome: "", text: "Notes written from each person's own work, with automatic reminders on quiet threads." },
-    { mock: "handover", featured: false, tags: ["Ops","Playbook"], title: "Handover playbook", outcome: "", text: "Everything the team needs to keep hiring and payroll moving while I'm away." },
-    { mock: "orgchart", featured: false, tags: ["People Ops","Auto-sync"], title: "Self-updating org chart", outcome: "", text: "Joiners, leavers and managers kept in sync from one master sheet." },
-    { mock: "onboarding", featured: false, tags: ["Onboarding","Culture"], title: "Warm-start onboarding kit", outcome: "", text: "Welcome messages before day one, then check-ins at week one and month one." },
-  ],
-} as const;
-
-export const focus = {
-  title: "What I'm focused on next",
-  lead: "A living plan. Every item has a clear outcome.",
-  items: [
-    { title: "Hire better people", text: "A higher bar with faster execution, and funnel data the whole team understands and acts on." },
-    { title: "Unblock teams early", text: "Standing 1:1s with function leads, so blockers surface before they become problems." },
-    { title: "Grow a hands-on people team", text: "Bring the full hiring funnel in-house, with trained owners and less dependency on any one person." },
-    { title: "Raise the performance bar", text: "A clear bar, early feedback and consistent calibration with leads." },
-    { title: "Keep people ops current", text: "Strong basics and fast answers: payroll, policies, assets and everyday questions." },
-    { title: "Automate the repetitive", text: "Agents for screening, sourcing and playbooks, and HR tools that talk to each other." },
-    { title: "Get closer to the product", text: "Test what we ship, give direct feedback, and understand the customer, not just the org chart." },
-  ],
 };
 
 /** Honours & awards from LinkedIn, newest first. `featured` ones sit on the trophy shelf. */
@@ -489,17 +237,360 @@ export const life = {
   languages: "Hindi (native) · English (full professional)",
 };
 
-export const contact = {
-  title: "Let's talk",
-  text: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation about remote hiring, global compensation or building a people function from scratch.",
-  email: "shekhawatm57@gmail.com",
-  linkedin: "https://www.linkedin.com/in/manishshekhawatradar/",
-  github: "https://github.com/shekhawatm",
-};
-
 /** Items still to confirm. `npm run privacy` prints these as reminders. */
 export const needsConfirmation = [
   "Fireflies.ai percentages: confirm they can be public (most are already on LinkedIn)",
   "Offer acceptance 66% → 94% is from LinkedIn; the internal report says 56% → 90% offer-to-join",
   "Recommendation quotes are trimmed excerpts; check you're happy with each",
 ];
+
+/* ======================================================================
+ * REDESIGN (calm, product-style). The new home page reads from here.
+ * Older exports above stay until the subpages are rebuilt, then go.
+ * ====================================================================== */
+
+export const ui = {
+  skip: "Skip to content",
+  homeLabel: "Manish Shekhawat, home",
+  paletteLabel: "Search",
+  paletteTitle: "Jump to a page or section",
+  palettePlaceholder: "Jump to a page or section…",
+  paletteEmpty: "Nothing matches. Try “built” or “email”.",
+  paletteGroups: { pages: "Pages", sections: "On this page", actions: "Actions" },
+  paletteFooter: { move: "to move", open: "to open", close: "to close" },
+  themeToLight: "Switch to light theme",
+  themeToDark: "Switch to dark theme",
+  newTab: "(opens in a new tab)",
+  copied: "Copied",
+  copyEmail: "Copy email address",
+  illustrative: "Illustrative, no real data.",
+};
+
+/** Top bar, in order. `key` is the shortcut after pressing g. */
+export const navItems = [
+  { label: "Journey", href: "/journey", key: "j" },
+  { label: "Built", href: "/built", key: "b" },
+  { label: "Approach", href: "/approach", key: "a" },
+  { label: "Praise", href: "/praise", key: "p" },
+];
+export const navCta = { label: "Say hello", href: "/hello", key: "s" };
+
+/** Home sections, for the command menu. */
+export const homeSections = [
+  { id: "top", label: "Home", key: "h", hint: "Back to the top" },
+  { id: "proof", label: "Proof", key: "i", hint: "Three numbers, with sources" },
+  { id: "journey-preview", label: "Journey", key: "e", hint: "2020 to 2026, newest first" },
+  { id: "built-preview", label: "Built", key: "t", hint: "Tools my team runs on" },
+  { id: "kind-words", label: "Kind words", key: "k", hint: "From people I've hired" },
+  { id: "contact", label: "Say hello", key: "c", hint: "Email, LinkedIn, GitHub" },
+];
+
+export const homeHero = {
+  status: "Open to a chat",
+  timeSuffix: "in India",
+  headline: ["I build", "hiring engines."],
+  sub: "Head of Recruiting & Culture at Fireflies.ai. 10+ years building lean, global teams from the first hire.",
+  primary: { label: "Email me" },
+  secondary: { label: "See the journey", href: "/journey" },
+  illustrationLabel: "A hiring pipeline: candidates moving from sourced to joined",
+};
+
+/** Three numbers, each with where it comes from. */
+export const proof = {
+  label: "Proof",
+  title: "Measured, not claimed.",
+  lead: "Three rates from Fireflies.ai, each with its source.",
+  items: [
+    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far, up from 66% in 2021. Source: LinkedIn." },
+    { value: 98, suffix: "%", label: "Candidates rating us 4.5+/5", note: "Candidate experience survey, out of 5." },
+    { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end." },
+  ],
+};
+
+export const journeyPreview = {
+  label: "Journey",
+  title: "Six years, one people function.",
+  lead: "From first recruiter to head of recruiting and culture at Fireflies.ai.",
+  rows: [
+    { year: "2026", title: "Offer acceptance reaches 94%", org: "Fireflies.ai" },
+    { year: "2025", title: "Head of Recruiting & Culture", org: "Fireflies.ai" },
+    { year: "2023", title: "Global Lead, Talent, People Ops & Culture", org: "Fireflies.ai" },
+    { year: "2022", title: "Recruiting & HR Manager", org: "Fireflies.ai" },
+    { year: "2021", title: "Lead Talent, Engineering & GTM", org: "Fireflies.ai" },
+    { year: "2020", title: "Founding Recruiter, first people hire", org: "Fireflies.ai" },
+  ],
+  link: { label: "See the full journey", href: "/journey" },
+  illustrationLabel: "Connected dots across a world map: hiring across continents",
+  illustrationCaption: "Hired across LATAM, Southeast Asia, South Asia, Africa and beyond.",
+};
+
+export const builtPreview = {
+  label: "Built",
+  title: "Tools my team runs on.",
+  lead: "Built with Claude and AI agents, so we add tools before headcount.",
+  board: {
+    title: "Candidate board",
+    columns: ["Sourced", "Screened", "Interview", "Offer", "Joined"],
+    /** Initials only, all made up. */
+    cards: [["AK", "RM", "JS", "TL"], ["PN", "DV"], ["SO", "EB"], ["HW"], ["MC"]],
+    role: "Senior Backend Engineer",
+    countLabel: "people",
+    activityLabel: "Recent activity",
+    activity: [
+      { who: "MC", text: "moved to Joined", when: "2m" },
+      { who: "HW", text: "moved to Offer", when: "1h" },
+      { who: "EB", text: "moved to Interview", when: "3h" },
+    ],
+  },
+  tools: [
+    { title: "Search-string builder", text: "A job description in, search strings out.", icon: "search" },
+    { title: "Live payroll tracker", text: "Flags issues before payday.", icon: "wallet" },
+    { title: "Daily screening report", text: "Posted automatically every morning.", icon: "file" },
+  ],
+  link: { label: "See everything I've built", href: "/built" },
+};
+
+export const kindWords = {
+  label: "Kind words",
+  title: "From people I've hired.",
+  lead: "Recommendations on LinkedIn, in their words.",
+  /** Text exactly as on the current site. */
+  items: [
+    { text: "If your profile is being handled by Manish, you know you're in good hands.", name: "Rakshit Garg", role: "Analytics Leader, Blinkit" },
+    { text: "A matured head on young shoulders: exactly what senior leadership hiring needs.", name: "Nagendra Prasad K S", role: "VP of Engineering, American Express" },
+    { text: "One of those rare HR professionals who go beyond the basics.", name: "Disha Venkataraman", role: "Hiring for creative roles, Country Delight" },
+  ],
+  link: { label: "More on the praise page", href: "/praise" },
+};
+
+export const closing = {
+  title: "Let's talk.",
+  text: "Building a lean, global team, or rethinking how you hire? I'm always up for a conversation.",
+  email: "shekhawatm57@gmail.com",
+  links: [
+    { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/manishshekhawatradar/" },
+    { id: "github", label: "GitHub", href: "https://github.com/shekhawatm" },
+  ],
+  illustrationLabel: "A small desk with a laptop and a mug",
+};
+
+export const footer = {
+  copyright: "Manish Shekhawat",
+  links: [
+    { label: "Journey", href: "/journey" },
+    { label: "Built", href: "/built" },
+    { label: "Approach", href: "/approach" },
+    { label: "Praise", href: "/praise" },
+    { label: "Say hello", href: "/hello" },
+  ],
+};
+
+export const paletteActions = [
+  { id: "email", label: "Email me", hint: "shekhawatm57@gmail.com" },
+  { id: "copy", label: "Copy email address", hint: "To your clipboard" },
+  { id: "linkedin", label: "Open LinkedIn", hint: "manishshekhawatradar" },
+  { id: "github", label: "Open GitHub", hint: "shekhawatm" },
+  { id: "theme", label: "Switch theme", hint: "Dark or light" },
+];
+
+export const seo = {
+  title: "Manish Shekhawat · Head of Recruiting & Culture, Fireflies.ai",
+  description:
+    "Manish Shekhawat builds hiring engines. Head of Recruiting & Culture at Fireflies.ai: 94% offer acceptance in 2026, 98% of candidates rating the experience 4.5+/5, 33% faster time-to-hire.",
+  ogTagline: "I build hiring engines.",
+};
+
+/* ---------- Subpages (redesign) ---------- */
+
+/** Each subpage ends with one "Up next" card. */
+export const upNext = {
+  label: "Up next",
+  map: {
+    "/journey": { href: "/built", title: "Built", text: "Tools my team runs on, with product previews." },
+    "/built": { href: "/approach", title: "Approach", text: "Five rules I hire by, and how I work." },
+    "/approach": { href: "/praise", title: "Praise", text: "Awards, certifications and recommendations." },
+    "/praise": { href: "/hello", title: "Say hello", text: "Email, LinkedIn and GitHub." },
+    "/hello": { href: "/journey", title: "Journey", text: "2016 to now, newest first." },
+  } as Record<string, { href: string; title: string; text: string }>,
+};
+
+export const crumbs = { home: "Home" };
+
+export type JourneyKind = "role" | "win" | "hire" | "tool" | "ops" | "event";
+
+export const journeyPage = {
+  crumb: "Journey",
+  title: "A decade of hiring, one craft.",
+  lead: "From technical recruiter to head of recruiting and culture, newest first.",
+  companiesTitle: "Where I've worked",
+  timelineTitle: "Changelog",
+  timelineLead: "Roles, wins and launches, filtered by year.",
+  filterLabel: "Filter by year",
+  allYears: "All",
+  kindLabels: { role: "Role", win: "Win", hire: "Hire", tool: "Tool", ops: "Ops", event: "Event" } as Record<JourneyKind, string>,
+  entries: [
+    { year: "2026", kind: "win", title: "94% offer acceptance, year to date", org: "Fireflies.ai", text: "Up from 66% in 2021." },
+    { year: "2026", kind: "tool", title: "Hiring tools built with Claude", org: "Fireflies.ai", text: "Search strings, live dashboards and a trial tracker replace manual sheets." },
+    { year: "2026", kind: "event", title: "Off-site in Chiang Mai, Thailand", org: "Fireflies.ai", text: "Planned in-house, with a design hackathon." },
+    { year: "2025", kind: "role", title: "Head of Recruiting & Culture", org: "Fireflies.ai", text: "Own hiring end to end for a fully remote, global team, holding the bar at A and A+. Oversee People & HR Ops: global payroll, equity education, onboarding, policy and governance." },
+    { year: "2025", kind: "win", title: "87% offer acceptance", org: "Fireflies.ai", text: "Share of offers accepted that year." },
+    { year: "2025", kind: "event", title: "Off-site in Mauritius", org: "Fireflies.ai", text: "With a hackathon and a feedback round." },
+    { year: "2024", kind: "win", title: "83% offer acceptance", org: "Fireflies.ai", text: "Share of offers accepted that year." },
+    { year: "2024", kind: "ops", title: "First-day onboarding program", org: "Fireflies.ai", text: "A welcome call and a first-day plan for every new hire." },
+    { year: "2024", kind: "event", title: "Off-site in Dalat, Vietnam", org: "Fireflies.ai", text: "Visas sorted for a team spread across continents." },
+    { year: "2023", kind: "role", title: "Global Lead, Talent, People Ops & Culture", org: "Fireflies.ai", text: "Scaled the people function 0→1 with no external recruiters. Ran a company offsite in Southeast Asia, fully in-house. 95% offer-to-join in 2023; 98% of candidates rated the experience 4.5+/5." },
+    { year: "2023", kind: "event", title: "Off-site in Kuala Lumpur, Malaysia", org: "Fireflies.ai", text: "The first company-wide in-person retreat." },
+    { year: "2022", kind: "role", title: "Recruiting & HR Manager", org: "Fireflies.ai", text: "Cut time-to-hire by a third, launched an HR playbook that cut coaching needs by 80%, and started async all-hands and happy hours across time zones." },
+    { year: "2022", kind: "hire", title: "The first hiring team", org: "Fireflies.ai", text: "Grew recruiting from one person to a coordinator, a technical sourcer and recruiters." },
+    { year: "2022", kind: "win", title: "83% offer acceptance", org: "Fireflies.ai", text: "Share of offers accepted that year." },
+    { year: "2021", kind: "role", title: "Lead Talent, Engineering & GTM", org: "Fireflies.ai", text: "Led a small talent team through a growth phase in which the company more than tripled. Automated the recruiting cycle and introduced fair pay mapping and a BYOD policy." },
+    { year: "2021", kind: "tool", title: "The first hiring workflow and team guide", org: "Fireflies.ai", text: "The workflow and guide the hiring team still builds on." },
+    { year: "2021", kind: "win", title: "66% offer acceptance", org: "Fireflies.ai", text: "The starting point for everything after." },
+    { year: "2020", kind: "role", title: "Founding Recruiter, Tech & GTM", org: "Fireflies.ai", text: "First recruiter and first people hire. Built sourcing from scratch and hired across LATAM, Southeast Asia, South Asia and Africa, all by direct outreach." },
+    { year: "2019", kind: "role", title: "Talent Acquisition Specialist", org: "Pesto Tech", text: "Connected Indian engineers with US startups. Helped grow cohorts 20× and revenue 10×, and set up the recruiting stack from scratch." },
+    { year: "2018", kind: "role", title: "Senior HR, Tech & Non-Tech Hiring", org: "OYO", text: "Lateral and leadership tech hiring with no vendors. Closed OYO's first ML engineer for the consumer team in 15 days, with a 3× ROI on recruiting." },
+    { year: "2018", kind: "role", title: "Co-founder, EdTech (stealth)", org: "Own venture", text: "Built an early learning platform for students preparing for armed-forces entrance exams: product, content and community." },
+    { year: "2016", kind: "role", title: "Technical Recruiter → Senior Recruitment Specialist", org: "Astra HR Services · Anzy Careers", text: "Hired engineers for Amazon, Flipkart, Uber, Swiggy, Walmart Labs and more. Built founding teams for startups and beat targets by up to 400%." },
+  ] as { year: string; kind: JourneyKind; title: string; org: string; text: string }[],
+  offsitesTitle: "Off-sites, planned in-house",
+  offsites: [
+    { place: "Kuala Lumpur", country: "Malaysia", year: "2023" },
+    { place: "Dalat", country: "Vietnam", year: "2024" },
+    { place: "Mauritius", country: "Mauritius", year: "2025" },
+    { place: "Chiang Mai", country: "Thailand", year: "2026" },
+  ],
+  teamsTitle: "Teams I built from scratch",
+  teamsLead: "Each one starting with its first hire.",
+  teams: ["Engineering", "Partnerships & GTM", "Finance", "Customer Success", "Customer Onboarding", "Product", "Design", "Marketing", "Support", "Business Ops", "People & TA"],
+  treeLabel: "A tree growing from a single seed: teams built from one first hire",
+  countriesTitle: "Hired across",
+  educationTitle: "Education",
+};
+
+export type BuiltCategory = "Recruiting" | "Sourcing" | "People Ops" | "Automation";
+export type PanelKey = "board" | "sourcing" | "trial" | "payroll";
+
+export const builtPage = {
+  crumb: "Built",
+  title: "Tools my team runs on.",
+  lead: "Built with Claude and AI agents, so we add tools before headcount.",
+  rocketLabel: "A small rocket lifting off",
+  filterLabel: "Filter tools",
+  all: "All",
+  categories: ["Recruiting", "Sourcing", "People Ops", "Automation"] as BuiltCategory[],
+  featuredTitle: "Featured",
+  moreTitle: "Everything else",
+  featured: [
+    { panel: "board", category: "Recruiting", title: "Live candidate board", text: "A real-time board hiring managers check instead of asking for updates." },
+    { panel: "sourcing", category: "Sourcing", title: "Search-string builder", text: "Turns a job description into ready-to-use search strings for every network, explained in plain English." },
+    { panel: "trial", category: "People Ops", title: "Trial tracker", text: "Every new-hire trial and its reviews, in one live view." },
+    { panel: "payroll", category: "People Ops", title: "Live payroll tracker", text: "One view of pay, contracts and invoices that flags issues before payday." },
+  ] as { panel: PanelKey; category: BuiltCategory; title: string; text: string }[],
+  more: [
+    { category: "Recruiting", title: "Hiring pipeline tracker", text: "Every role, every candidate and the next step, in one place.", icon: "kanban" },
+    { category: "Automation", title: "Daily screening report", text: "Posted automatically every morning.", icon: "file" },
+    { category: "Recruiting", title: "Playbooks in minutes", text: "Role kits and hiring guides generated with Claude.", icon: "book" },
+    { category: "Sourcing", title: "Sourcing hub and calculator", text: "A sourcing hub, plus a compensation calculator anyone can use, no tech skills needed.", icon: "compass" },
+    { category: "Sourcing", title: "Personal outreach at scale", text: "Notes written from each person's own work, with automatic reminders on quiet threads.", icon: "send" },
+    { category: "People Ops", title: "Performance and bonus tool", text: "Enter appraisals and bonuses directly, no spreadsheet reconciling.", icon: "gauge" },
+    { category: "People Ops", title: "Self-updating org chart", text: "Joiners, leavers and managers kept in sync from one master sheet.", icon: "network" },
+    { category: "People Ops", title: "Warm-start onboarding kit", text: "Welcome messages before day one, then check-ins at week one and month one.", icon: "sparkles" },
+    { category: "Automation", title: "Handover playbook", text: "Everything the team needs to keep hiring and payroll moving while I'm away.", icon: "handover" },
+  ] as { category: BuiltCategory; title: string; text: string; icon: string }[],
+};
+
+/** Fake, generic data for the product panels. */
+export const panels = {
+  sourcing: {
+    title: "Search-string builder",
+    inLabel: "Job description",
+    jd: "Senior Backend Engineer. Go or Rust, distributed systems, remote across time zones.",
+    outLabel: "Search strings",
+    strings: [
+      { network: "LinkedIn", text: "(\"backend engineer\" OR \"software engineer\") AND (Go OR Golang OR Rust) AND \"distributed systems\"" },
+      { network: "GitHub", text: "language:go followers:>50 \"distributed\"" },
+      { network: "X-ray", text: "site:linkedin.com/in (\"backend\" AND (golang OR rust)) -recruiter" },
+    ],
+  },
+  trial: {
+    title: "Trial tracker",
+    rows: [
+      { who: "AK", day: 12, total: 60, status: "On track" },
+      { who: "RM", day: 31, total: 60, status: "Review due" },
+      { who: "JS", day: 48, total: 60, status: "On track" },
+      { who: "PN", day: 5, total: 60, status: "On track" },
+      { who: "TL", day: 57, total: 60, status: "Wrapping up" },
+    ],
+    dayLabel: "Trial day",
+    ofLabel: "of",
+  },
+  payroll: {
+    title: "Payroll checks",
+    caption: "Before this month's run",
+    items: [
+      { text: "Bank details verified", ok: true },
+      { text: "New joiners added", ok: true },
+      { text: "Leave adjustments applied", ok: true },
+      { text: "Reimbursements attached", ok: false },
+      { text: "Contract dates match", ok: true },
+      { text: "Exits processed", ok: false },
+    ],
+    okLabel: "Done",
+    flagLabel: "Check",
+  },
+};
+
+export const approachPage = {
+  crumb: "Approach",
+  title: "Five rules I hire by.",
+  lead: "The process changes with every role. These don't.",
+  rules: [
+    { title: "Source, don't outsource.", text: "GitHub, X-ray, niche communities and outbound. 50%+ accept rate on targeted outreach, vs under 1% from volume screening." },
+    { title: "Close without the founders.", text: "Leadership stays on product; candidates still get a real conversation." },
+    { title: "Automate before you add headcount.", text: "Offsites, reimbursements and data run on systems, not people." },
+    { title: "Feedback to every candidate, even the no.", text: "An open role costs less than a bad hire, and less than a bad reputation." },
+    { title: "The process flexes. The bar doesn't.", text: "Every market brings different norms; the standard stays the same." },
+  ],
+  howTitle: "How I work",
+  howLead: "What working with me looks like, day to day.",
+  how: [
+    { title: "Over-communicate", text: "Ask questions and never hesitate to clarify." },
+    { title: "Clear, honest, disciplined", text: "Stay transparent in every task and interaction." },
+    { title: "Grounded and empathetic", text: "Humility and empathy, towards yourself and others." },
+    { title: "Results and numbers", text: "Clear goals, KPIs and timelines, especially in recruiting." },
+    { title: "Ownership", text: "I guide and support; you own the outcome." },
+    { title: "No micromanagement", text: "Trust goes both ways." },
+    { title: "No task is small", text: "Improve the process so it's seamless next time." },
+    { title: "Flag early", text: "Can't make a deadline? Say so early." },
+    { title: "Open door", text: "Ping me for a quick 1:1 any time." },
+  ],
+};
+
+export const praisePage = {
+  crumb: "Praise",
+  title: "Awards and kind words.",
+  lead: "Awards, certifications and recommendations from people I've hired.",
+  awardsTitle: "Awards",
+  certsTitle: "Certifications",
+  quotesTitle: "Recommendations",
+  quotesLead: "From engineers and leaders I've hired, on LinkedIn.",
+  publicationLabel: "Publication",
+  readAll: "Read them all on LinkedIn",
+};
+
+export const helloPage = {
+  crumb: "Say hello",
+  title: "Let's talk.",
+  lead: "Building a lean, global team, or rethinking how you hire? Email is the best way to reach me.",
+  copyHint: "Press C to copy",
+  copied: "Copied to your clipboard",
+  elsewhere: "Elsewhere",
+  offTitle: "Off the clock",
+};
+
+export const notFoundPage = {
+  crumb: "Not found",
+  title: "This page isn't here.",
+  lead: "The link may be old. Everything lives on the main pages now.",
+  cta: "Go to the home page",
+};

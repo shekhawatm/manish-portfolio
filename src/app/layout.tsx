@@ -1,71 +1,70 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
-import { site } from "@/content";
-import { Shell } from "@/components/Shell";
+import { Geist_Mono, Inter } from "next/font/google";
+import { CommandPalette } from "@/components/ui/CommandPalette";
+import { Enhancements } from "@/components/ui/Enhancements";
+import { Footer } from "@/components/ui/Footer";
+import { Nav } from "@/components/ui/Nav";
+import { closing, journey, seo, site, ui } from "@/content";
+import { themeScript } from "@/lib/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  axes: ["opsz", "SOFT"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const title = `${site.name} · ${site.role}, ${site.company}`;
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", weight: ["400"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: `%s · ${site.name}` },
-  description: site.description,
-  openGraph: {
-    type: "website",
-    title,
-    description: site.description,
-    url: "/",
-    siteName: site.name,
-  },
-  twitter: { card: "summary_large_image", title, description: site.description },
+  title: { default: seo.title, template: `%s · ${site.name}` },
+  description: seo.description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "profile", title: seo.title, description: seo.description, url: "/", siteName: site.name, locale: "en_US" },
+  twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdf8ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#13110f" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
   ],
 };
 
-// Runs before paint so there is no flash of the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');if(sessionStorage.getItem('envelope-opened')||window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('env-seen')}catch(e){document.documentElement.classList.add('env-seen')}})()`;
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  image: `${site.url}/avatar-face.jpg`,
+  jobTitle: site.role,
+  description: seo.description,
+  email: `mailto:${closing.email}`,
+  worksFor: { "@type": "Organization", name: site.company, url: "https://fireflies.ai" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: journey.education[0].title },
+  address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "IN" },
+  knowsLanguage: ["en", "hi"],
+  sameAs: closing.links.map((l) => l.href),
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript>
-          <style>{`.envelope-gate{display:none!important}`}</style>
-        </noscript>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
       </head>
-      <body className="min-h-screen bg-paper text-ink antialiased">
+      <body className="min-h-dvh bg-canvas font-sans text-text">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ember focus:px-4 focus:py-2 focus:text-on-ember"
         >
-          Skip to content
+          {ui.skip}
         </a>
-        <Shell>{children}</Shell>
+        <Nav />
+        {children}
+        <Footer />
+        <CommandPalette />
+        <Enhancements />
       </body>
     </html>
   );

@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
-import { Contact } from "@/components/Contact";
-import { MascotCompanion } from "@/components/Mascot";
-import { PageHeader, UpNext } from "@/components/Pages";
-import { Built } from "@/components/Built";
-import { pages } from "@/content";
+import { BuiltBrowser } from "@/components/pages/BuiltParts";
+import { RocketArt } from "@/components/ui/Illustrations";
+import { PageHeader, UpNext } from "@/components/ui/PageParts";
+import { builtPage as bp } from "@/content";
 
-const p = pages.find((x) => x.slug === "built")!;
-export const metadata: Metadata = { title: p.label, description: p.lead };
+export const metadata: Metadata = { title: bp.crumb, description: bp.lead, alternates: { canonical: "/built" } };
 
-export default function Page() {
+export default function BuiltPage() {
   return (
-    <>
-      <main id="main">
-        <PageHeader slug="built" sections={[]} />
-        <Built />
-        <UpNext slug="built" />
-      </main>
-      <Contact />
-      <MascotCompanion />
-    </>
+    <main id="main" tabIndex={-1} className="outline-none">
+      <PageHeader crumb={bp.crumb} title={bp.title} lead={bp.lead} art={<RocketArt label={bp.rocketLabel} />} />
+      <div className="container-x pb-12 md:pb-16">
+        <BuiltBrowser />
+      </div>
+      <UpNext from="/built" />
+    </main>
   );
 }
