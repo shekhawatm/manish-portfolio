@@ -2,7 +2,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { closing, ui } from "@/content";
 import { mailto } from "@/lib/site";
 import { CopyEmail } from "../ui/CopyEmail";
-import { DeskArt, PlayArt } from "../ui/Illustrations";
+import { FredPose } from "../ui/FredPose";
 
 export function Closing() {
   return (
@@ -10,10 +10,8 @@ export function Closing() {
       <div className="light-fan !top-auto !bottom-[-30%] !h-[700px] !opacity-70" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <div className="container-x relative text-center">
-        <div className="reveal mx-auto max-w-[380px]">
-          <PlayArt label={closing.illustrationLabel}>
-            <DeskArt label={closing.illustrationLabel} />
-          </PlayArt>
+        <div className="reveal">
+          <FredPose pose="email" className="w-[130px] md:w-[150px]" />
         </div>
         <h2 id="contact-title" className="reveal t-h2 mt-12">
           {closing.title}

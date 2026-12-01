@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { BigEmail } from "@/components/pages/HelloParts";
+import { FredPose } from "@/components/ui/FredPose";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
 import { closing, helloPage as hp, life, ui } from "@/content";
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: hp.crumb, description: hp.lead, alter
 export default function HelloPage() {
   return (
     <main id="main" tabIndex={-1} className="outline-none">
-      <PageHeader crumb={hp.crumb} title={hp.title} lead={hp.lead} />
+      <PageHeader crumb={hp.crumb} title={hp.title} lead={hp.lead} art={<FredPose pose="phone" priority className="w-[130px] md:w-[150px]" />} />
 
       <section aria-label={hp.crumb} className="container-x pb-12 md:pb-16">
         <div className="reveal">
