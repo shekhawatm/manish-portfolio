@@ -1,95 +1,398 @@
 @import "tailwindcss";
 
-/* Dark mode follows a `.dark` class on <html>, set before paint in layout.tsx */
+/* Dark is the default. <html class="light"> or <html class="dark"> is set before paint
+   (stored choice first, then the system setting). `dark:` utilities follow the class. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Design tokens ----------
-   Palette "Ember & Lagoon" on cream: a warm ember accent, a deep lagoon-teal partner,
-   and a touch of gold for highlights. Change them here and the whole site follows. */
+/* ---------------------------------------------------------------------------
+   TOKENS. Everything on the site is built from these; nothing ad hoc.
+   Spacing uses Tailwind's 4px steps only at: 1 2 3 4 6 8 12 16 24 32
+   (4 8 12 16 24 32 48 64 96 128 px).
+   --------------------------------------------------------------------------- */
 :root {
-  --paper: #fdf8ea;
-  --paper-2: #f8efd7;
-  --ink: #2a241c;
-  --muted: #6a5e4e;
-  --line: #efe2c3;
-  --accent: #c0502c;
-  --accent-soft: #fbe5d6;
-  --accent-2: #1b6a62;
-  --accent-2-soft: #dcefe9;
-  --gold: #d9a12a;
-  --butter: #f7dd8d;
-  --butter-soft: #fcf1cc;
-  --card: #fffdf6;
-}
+  /* colour, dark */
+  --canvas: #0b0b0c;
+  --surface: #121214;
+  --sunk: #0e0e10;
+  --hairline: rgb(255 255 255 / 0.08);
+  --hairline-strong: rgb(255 255 255 / 0.14);
+  --text: #ededee;
+  --muted: #9a9aa1;
+  --faint: #66666d; /* hairline-level only: never used for text, it is below AA */
+  /* one accent: ember, the same orange as my trial tracker */
+  --ember: #ff8a3d;
+  --on-ember: #1a0d04;
+  --ember-soft: rgb(255 138 61 / 0.12);
+  --ember-ring: rgb(255 138 61 / 0.45);
+  /* illustration-only colours (never UI chrome) */
+  --ill-ember: #ff8a3d;
+  --ill-teal: #5fbfb1;
+  --ill-gold: #e6b450;
+  --ill-line: rgb(255 255 255 / 0.22);
+  --ill-fill: #18181b;
+  --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.04) inset, 0 24px 64px -24px rgb(0 0 0 / 0.7);
 
-.dark {
-  --paper: #0f1514;
-  --paper-2: #151d1c;
-  --ink: #f1ece4;
-  --muted: #a9b3ae;
-  --line: #26312f;
-  --accent: #f0916a;
-  --accent-soft: #3a2219;
-  --accent-2: #6cc8bb;
-  --accent-2-soft: #16302d;
-  --gold: #f2c063;
-  --card: #141c1b;
-  --butter: #e9c56a;
-  --butter-soft: #2a2614;
-}
+  /* motion */
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-@theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-2: var(--accent-2);
-  --color-accent-2-soft: var(--accent-2-soft);
-  --color-gold: var(--gold);
-  --color-butter: var(--butter);
-  --color-butter-soft: var(--butter-soft);
-  --color-card: var(--card);
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  color-scheme: light;
-}
-html.dark {
   color-scheme: dark;
 }
 
+/* No-JS fallback: follow the system. */
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    --canvas: #fafaf8;
+    --surface: #ffffff;
+    --sunk: #f3f3f0;
+    --hairline: rgb(0 0 0 / 0.08);
+    --hairline-strong: rgb(0 0 0 / 0.14);
+    --text: #131315;
+    --muted: #5f5f66;
+    --faint: #a1a1a8;
+    --ember: #ad4b09; /* darker ember so text and buttons pass AA on white */
+    --on-ember: #ffffff;
+    --ember-soft: rgb(232 103 15 / 0.08);
+    --ember-ring: rgb(173 75 9 / 0.45);
+    --ill-ember: #e8670f;
+    --ill-teal: #2f8f83;
+    --ill-gold: #c7922c;
+    --ill-line: rgb(0 0 0 / 0.2);
+    --ill-fill: #ffffff;
+    --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -28px rgb(0 0 0 / 0.22);
+    color-scheme: light;
+  }
+}
+:root.light {
+  --canvas: #fafaf8;
+  --surface: #ffffff;
+  --sunk: #f3f3f0;
+  --hairline: rgb(0 0 0 / 0.08);
+  --hairline-strong: rgb(0 0 0 / 0.14);
+  --text: #131315;
+  --muted: #5f5f66;
+  --faint: #a1a1a8;
+  --ember: #ad4b09;
+  --on-ember: #ffffff;
+  --ember-soft: rgb(232 103 15 / 0.08);
+  --ember-ring: rgb(173 75 9 / 0.45);
+  --ill-ember: #e8670f;
+  --ill-teal: #2f8f83;
+  --ill-gold: #c7922c;
+  --ill-line: rgb(0 0 0 / 0.2);
+  --ill-fill: #ffffff;
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -28px rgb(0 0 0 / 0.22);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-ember: var(--ember);
+  --color-on-ember: var(--on-ember);
+  --color-ember-soft: var(--ember-soft);
+
+  /* Older names, mapped onto the new palette until every page is rebuilt (step 3). */
+  --color-paper: var(--canvas);
+  --color-paper-2: var(--sunk);
+  --color-card: var(--surface);
+  --color-ink: var(--text);
+  --color-line: var(--hairline);
+  --color-accent: var(--ember);
+  --color-accent-soft: var(--ember-soft);
+  --color-accent-2: var(--ill-teal);
+  --color-accent-2-soft: var(--sunk);
+  --color-gold: var(--ill-gold);
+  --color-butter: var(--ill-gold);
+  --color-butter-soft: var(--sunk);
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 80px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--canvas);
+  color: var(--text);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip; /* slide-in animations never cause sideways scrolling */
-  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
-
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+  }
+}
 ::selection {
-  background: var(--accent);
-  color: var(--paper);
+  background: var(--ember);
+  color: var(--on-ember);
+}
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ember);
+    outline-offset: 3px;
+  }
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+/* ---------- Layout ---------- */
+.container-x {
+  width: 100%;
+  max-width: 1168px; /* 1120 content + 2 x 24 gutters */
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 24px;
+  }
+}
+.section {
+  padding-block: 72px;
+}
+@media (min-width: 768px) {
+  .section {
+    padding-block: 96px;
+  }
+}
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 128px;
+  }
+}
+.measure {
+  max-width: 62ch;
+}
+
+/* ---------- Type scale ---------- */
+.t-hero {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.t-h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.t-card {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 1024px) {
+  .t-hero {
+    font-size: 72px;
+  }
+  .t-h2 {
+    font-size: 44px;
+  }
+  .t-card {
+    font-size: 20px;
+  }
+}
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.t-small {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Components ---------- */
+.card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 20px;
+}
+@media (min-width: 768px) {
+  .card {
+    padding: 24px;
+  }
+}
+.lift {
+  transition: transform var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:hover {
+    transform: translateY(-2px);
+  }
+}
+.lift:hover {
+  border-color: var(--hairline-strong);
+}
+
+/* Spotlight border: follows the pointer (set by Enhancements.tsx), pointer devices only. */
+@media (hover: hover) {
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), var(--ember-ring), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+.icon-chip {
+  display: inline-flex;
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease);
+}
+.group:hover .icon-chip,
+.icon-chip:hover {
+  color: var(--ember);
+}
+
+.keycap {
+  display: inline-flex;
+  min-width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
   border-radius: 6px;
+  border: 1px solid var(--hairline-strong);
+  border-bottom-width: 2px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* Product-panel window frame. */
+.window {
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--sunk);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+/* Hero and closing glow: a very faint ember radial, nowhere else. */
+.ember-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(50% 45% at 50% 30%, rgb(255 138 61 / 0.1), transparent 70%);
+}
+:root.light .ember-glow {
+  background: radial-gradient(50% 45% at 50% 30%, rgb(232 103 15 / 0.07), transparent 70%);
+}
+
+/* ---------- Motion (all off with reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Section content fades up 12px once, children staggered 60ms via --i. */
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  html.js .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+  /* Illustration lines draw in once (strokes use pathLength="1"). */
+  html.js .draw [pathLength] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1200ms var(--ease);
+  }
+  html.js .draw.in [pathLength] {
+    stroke-dashoffset: 0;
+  }
+  /* Hero headline: line by line. Movement only, never hidden, so it paints at once. */
+  .line-in {
+    animation: line-in var(--dur-slow) var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+  }
+  @keyframes line-in {
+    from {
+      transform: translateY(16px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  /* Page transitions: a simple 200ms fade. */
+  .page-fade {
+    animation: page-fade var(--dur-fast) var(--ease) both;
+  }
+  @keyframes page-fade {
+    from {
+      opacity: 0.001;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+.line-in {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -99,12 +402,26 @@ body {
   }
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Theme toggle shows the icon for what a click will switch to. */
+.theme-sun {
+  display: none;
+}
+:root.dark .theme-sun {
+  display: block;
+}
+:root.dark .theme-moon {
+  display: none;
 }
 
-/* Slowly rotating ember → gold → teal ring, used on the latest award */
+/* ---------- Kept for older pages until step 3 ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
 @property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -115,25 +432,12 @@ body {
   position: absolute;
   inset: -2px;
   border-radius: 26px;
-  background: conic-gradient(from var(--angle), var(--accent), var(--gold), var(--accent-2), var(--accent));
-  animation: spin-angle 5s linear infinite;
-  filter: drop-shadow(0 0 12px color-mix(in oklab, var(--accent) 45%, transparent));
+  background: var(--hairline-strong);
 }
 .glow-ring > * {
   position: relative;
   z-index: 1;
 }
-@keyframes spin-angle {
-  to {
-    --angle: 360deg;
-  }
-}
-.glow-ring.rounded-full::before {
-  border-radius: 999px;
-  inset: -3px;
-}
-
-/* the welcome envelope is hidden before paint once it has been opened this visit */
 .env-seen .envelope-gate {
   display: none !important;
 }
