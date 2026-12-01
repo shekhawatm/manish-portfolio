@@ -6,9 +6,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { closing, homeSections, navCta, navItems, paletteActions, ui } from "@/content";
 import { currentTheme, linkFor, setTheme } from "@/lib/site";
+import { AppIcon, type AppIconName } from "./AppIcon";
+
+/** The app icon for each page in the menu. */
+const PAGE_ICON: Record<string, AppIconName> = { "/journey": "journey", "/built": "built", "/approach": "approach", "/praise": "praise", "/hello": "hello" };
 
 type Group = keyof typeof ui.paletteGroups;
-type Item = { id: string; group: Group; label: string; hint: string; keys?: string; icon: typeof Mail; run: () => void };
+type Item = { id: string; group: Group; label: string; hint: string; keys?: string; icon: typeof Mail; app?: AppIconName; run: () => void };
 
 const actionIcon: Record<string, typeof Mail> = { email: Mail, copy: Copy, linkedin: Linkedin, github: Github, theme: SunMoon };
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -39,7 +43,7 @@ export function CommandPalette() {
 
   const items = useMemo<Item[]>(() => {
     const list: Item[] = [];
-    [...navItems, navCta].forEach((n) => list.push({ id: `p-${n.href}`, group: "pages", label: n.label, hint: n.href, keys: `g ${n.key}`, icon: FileText, run: () => router.push(n.href) }));
+    [...navItems, navCta].forEach((n) => list.push({ id: `p-${n.href}`, group: "pages", label: n.label, hint: n.href, keys: `g ${n.key}`, icon: FileText, app: PAGE_ICON[n.href], run: () => router.push(n.href) }));
     homeSections.forEach((s) => list.push({ id: `s-${s.id}`, group: "sections", label: s.label, hint: s.hint, keys: `g ${s.key}`, icon: Hash, run: () => goSection(s.id) }));
     paletteActions.forEach((a) =>
       list.push({
@@ -209,7 +213,13 @@ export function CommandPalette() {
                           onClick={() => choose(item)}
                           className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 ${sel ? "bg-ember-soft" : ""}`}
                         >
-                          <Icon className={`h-4 w-4 shrink-0 ${sel ? "text-ember" : "text-muted"}`} strokeWidth={1.5} aria-hidden="true" />
+                          {item.app ? (
+                            <AppIcon name={item.app} className="h-7 w-7" />
+                          ) : (
+                            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center">
+                              <Icon className={`h-4 w-4 ${sel ? "text-ember" : "text-muted"}`} strokeWidth={1.5} aria-hidden="true" />
+                            </span>
+                          )}
                           <span className="min-w-0 flex-1">
                             <span className="block t-small font-medium text-text">{item.label}</span>
                             <span className="block truncate text-[13px] text-muted">{item.hint}</span>
