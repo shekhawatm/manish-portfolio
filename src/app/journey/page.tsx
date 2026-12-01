@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Changelog, CompanyTabs } from "@/components/pages/JourneyParts";
-import { TreeArt } from "@/components/ui/Illustrations";
+import { PlayArt, TreeArt } from "@/components/ui/Illustrations";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
 import { engine, journey, journeyPage as jp } from "@/content";
 
@@ -60,7 +60,9 @@ export default function JourneyPage() {
             </ul>
           </div>
           <div className="reveal mx-auto w-full max-w-[280px] md:col-span-4">
-            <TreeArt label={jp.treeLabel} />
+            <PlayArt label={jp.treeLabel}>
+              <TreeArt label={jp.treeLabel} />
+            </PlayArt>
           </div>
         </div>
       </section>

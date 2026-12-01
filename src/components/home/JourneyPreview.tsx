@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { journeyPreview as j } from "@/content";
-import { WorldArt } from "../ui/Illustrations";
+import { PlayArt, WorldArt } from "../ui/Illustrations";
 import { SectionHeader } from "../ui/SectionHeader";
 
 export function JourneyPreview() {
@@ -31,7 +31,9 @@ export function JourneyPreview() {
           </div>
           <figure className="reveal lg:col-span-5 lg:pt-6" style={{ "--i": 2 } as React.CSSProperties}>
             <div className="mx-auto max-w-[420px]">
-              <WorldArt label={j.illustrationLabel} />
+              <PlayArt label={j.illustrationLabel}>
+                <WorldArt label={j.illustrationLabel} />
+              </PlayArt>
             </div>
             <figcaption className="mt-6 text-center t-small text-muted">{j.illustrationCaption}</figcaption>
           </figure>
