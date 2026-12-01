@@ -406,6 +406,21 @@ p {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 8px 20px -10px rgb(0 0 0 / 0.7);
 }
 
+/* A company logo on a white app tile, with the same lit edge as .app-tile. */
+.logo-tile {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 28%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06) inset, 0 8px 20px -10px rgb(0 0 0 / 0.55);
+}
+/* padding on the image: a % padding on the tile would be measured against its parent */
+.logo-tile-pad > img {
+  padding: 16%;
+}
+
 /* Product-panel window frame. */
 .window {
   border-radius: 16px;

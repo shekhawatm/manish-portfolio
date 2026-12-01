@@ -3,6 +3,7 @@
 import { Briefcase, CalendarDays, Settings2, Trophy, UserPlus, Wrench } from "lucide-react";
 import { useRef, useState } from "react";
 import { journey, journeyPage as jp, work, type JourneyKind } from "@/content";
+import { CompanyLogo } from "../ui/CompanyLogo";
 
 const kindIcon: Record<JourneyKind, typeof Briefcase> = { role: Briefcase, win: Trophy, hire: UserPlus, tool: Wrench, ops: Settings2, event: CalendarDays };
 
@@ -36,17 +37,21 @@ export function CompanyTabs() {
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`inline-flex h-11 items-center rounded-lg px-3 t-small transition-colors duration-200 ${
+            className={`inline-flex h-11 items-center gap-2 rounded-lg px-3 t-small transition-colors duration-200 ${
               i === active ? "bg-surface text-text ring-1 ring-hairline-strong" : "text-muted hover:text-text"
             }`}
           >
+            <CompanyLogo name={c.org} tint={c.color} className="h-6 w-6 text-[11px]" />
             {c.org}
           </button>
         ))}
       </div>
       <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="card mt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="t-card">{w.org}</p>
+          <p className="t-card flex items-center gap-3">
+            <CompanyLogo name={w.org} tint={w.color} className="h-10 w-10 text-[16px]" />
+            {w.org}
+          </p>
           <p className="t-label tnum">{w.years}</p>
         </div>
         <ol className="mt-4 space-y-3 border-l border-hairline pl-4">
