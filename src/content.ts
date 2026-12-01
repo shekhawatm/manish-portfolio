@@ -718,3 +718,21 @@ export const moodEmoji: Record<string, string> = {
   laughing: "😂",
   cool: "😎",
 };
+
+/**
+ * Official logos, taken from each company's own website or brand assets.
+ * `full`: the logo is already an app icon, so it fills the tile edge to edge.
+ * Companies without an entry (EdTech, Anzy Careers, Astra HR) show a letter tile.
+ */
+export const companyLogos: Record<string, { src: string; full?: boolean }> = {
+  "Fireflies.ai": { src: "/logos/fireflies.png" },
+  "Pesto Tech": { src: "/logos/pesto.png", full: true },
+  OYO: { src: "/logos/oyo.png", full: true },
+  Amazon: { src: "/logos/amazon.svg" },
+  Flipkart: { src: "/logos/flipkart.png", full: true },
+  Uber: { src: "/logos/uber.png", full: true },
+  Swiggy: { src: "/logos/swiggy.svg" },
+  "Walmart Labs": { src: "/logos/walmart.png" },
+  Myntra: { src: "/logos/myntra.png", full: true },
+  Visa: { src: "/logos/visa.svg" },
+};

@@ -1,6 +1,7 @@
 import { journey } from "@/content";
+import { CompanyLogo } from "../ui/CompanyLogo";
 
-/** Five calm tints, cycled across the company tiles (letters only, no logos). */
+/** Five calm tints for companies without a logo. */
 const tints = ["#7c6cf0", "#2f8f83", "#c7922c", "#4f8cf0", "#e0699b"];
 
 /** A slow row of app-style tiles for the companies I've hired for and alongside. */
@@ -14,9 +15,7 @@ export function CompanyWall() {
         <ul className="marquee-track flex w-max gap-6">
           {[...row, ...row].map((c, i) => (
             <li key={`${c}-${i}`} className="flex w-[96px] flex-col items-center gap-2">
-              <span className="app-tile h-14 w-14 text-[20px] font-semibold" style={{ background: tints[i % tints.length] }}>
-                {c[0]}
-              </span>
+              <CompanyLogo name={c} tint={tints[i % tints.length]} className="h-14 w-14 text-[20px]" />
               <span className="whitespace-nowrap text-[13px] text-muted">{c}</span>
             </li>
           ))}
