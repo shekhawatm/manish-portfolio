@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FredPose } from "@/components/ui/FredPose";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
-import { approachPage as ap } from "@/content";
+import { approachPage as ap, fred } from "@/content";
 
 export const metadata: Metadata = { title: ap.crumb, description: ap.lead, alternates: { canonical: "/approach" } };
 
@@ -12,7 +12,7 @@ export default function ApproachPage() {
         crumb={ap.crumb}
         title={ap.title}
         lead={ap.lead}
-        art={<FredPose pose="notes" priority className="w-[160px] md:w-[190px]" />}
+        art={<FredPose pose="notes" emoji={fred.badges.approach} priority className="w-[160px] md:w-[190px]" />}
       />
 
       <section aria-label={ap.title} className="container-x pb-12 md:pb-16">

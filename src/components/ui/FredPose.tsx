@@ -14,12 +14,15 @@ export function FredPose({
   className = "",
   priority = false,
   fit = "width",
+  emoji,
 }: {
   pose: Pose;
   className?: string;
   priority?: boolean;
   /** "height": the stage sets the height and Fred keeps his shape inside it. */
   fit?: "width" | "height";
+  /** A small emoji badge at his shoulder that names the mood. */
+  emoji?: string;
 }) {
   return (
     <div className={`fred-stage relative mx-auto ${className}`}>
@@ -33,6 +36,11 @@ export function FredPose({
         priority={priority}
         className={`fred-pose relative ${fit === "height" ? "mx-auto h-full w-auto" : "h-auto w-full"}`}
       />
+      {emoji && (
+        <span key={emoji} className="fred-badge" aria-hidden="true">
+          {emoji}
+        </span>
+      )}
     </div>
   );
 }
