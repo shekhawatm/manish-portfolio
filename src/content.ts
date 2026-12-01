@@ -263,8 +263,6 @@ export const ui = {
   newTab: "(opens in a new tab)",
   copied: "Copied",
   copyEmail: "Copy email address",
-  illustrative: "Illustrative, no real data.",
-  playArt: "Play the animation:",
 };
 
 /** Top bar, in order. `key` is the shortcut after pressing g. */
@@ -294,7 +292,6 @@ export const homeHero = {
   sub: "Head of Recruiting & Culture at Fireflies.ai. 10+ years building lean, global teams from the first hire.",
   primary: { label: "Email me" },
   secondary: { label: "See the journey", href: "/journey" },
-  illustrationLabel: "A hiring pipeline: candidates moving from sourced to joined",
 };
 
 /** Three numbers, each with where it comes from. */
@@ -322,8 +319,7 @@ export const journeyPreview = {
     { year: "2020", title: "Founding Recruiter, first people hire", org: "Fireflies.ai" },
   ],
   link: { label: "See the full journey", href: "/journey" },
-  illustrationLabel: "Connected dots across a world map: hiring across continents",
-  illustrationCaption: "Hired across LATAM, Southeast Asia, South Asia, Africa and beyond.",
+  caption: "Hired across LATAM, Southeast Asia, South Asia, Africa and beyond.",
 };
 
 export const builtPreview = {
@@ -373,7 +369,6 @@ export const closing = {
     { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/manishshekhawatradar/" },
     { id: "github", label: "GitHub", href: "https://github.com/shekhawatm" },
   ],
-  illustrationLabel: "A small desk with a laptop and a mug",
 };
 
 export const footer = {
@@ -464,7 +459,6 @@ export const journeyPage = {
   teamsTitle: "Teams I built from scratch",
   teamsLead: "Each one starting with its first hire.",
   teams: ["Engineering", "Partnerships & GTM", "Finance", "Customer Success", "Customer Onboarding", "Product", "Design", "Marketing", "Support", "Business Ops", "People & TA"],
-  treeLabel: "A tree growing from a single seed: teams built from one first hire",
   countriesTitle: "Hired across",
   educationTitle: "Education",
 };
@@ -476,7 +470,6 @@ export const builtPage = {
   crumb: "Built",
   title: "Tools my team runs on.",
   lead: "Built with Claude and AI agents, so we add tools before headcount.",
-  rocketLabel: "A small rocket lifting off",
   filterLabel: "Filter tools",
   all: "All",
   categories: ["Recruiting", "Sourcing", "People Ops", "Automation"] as BuiltCategory[],
@@ -698,12 +691,20 @@ export const fred = {
   buttonLabel: "Fred, the Sourcing Hub mascot. Click for a reaction",
   askTitle: "Fred joins in",
   askSub: "He looks after the sourcing tools",
-  poseAlt: "Fred, the Sourcing Hub mascot, typing on a laptop",
+  poses: {
+    laptop: "Fred, the purple mascot, typing on a laptop",
+    brief: "Fred, the purple mascot, holding up a sunny checklist",
+    email: "Fred, the purple mascot, winking with an envelope",
+    tasks: "Fred, the purple mascot, ticking off a checklist",
+    notes: "Fred, the purple mascot, sitting and writing notes",
+    hips: "Fred, the purple mascot, standing proud with hands on hips",
+    phone: "Fred, the purple mascot, smiling at a phone",
+  },
   sections: {
     "built-preview": { mood: "excited", line: "I'm Fred! I look after the sourcing tools." },
   } as Record<string, { mood: string; line: string }>,
   pages: {
-    "/built": { mood: "happy", line: "Hi, I'm Fred. Every preview here uses made-up data." },
+    "/built": { mood: "happy", line: "Hi, I'm Fred. Have a look around my tools." },
   } as Record<string, { mood: string; line: string }>,
   reactions: [
     { mood: "happy", line: "Hi, I'm Fred!" },
