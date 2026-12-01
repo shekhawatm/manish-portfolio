@@ -7,7 +7,8 @@ import { DeskArt } from "../ui/Illustrations";
 export function Closing() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="section relative overflow-hidden border-t border-hairline">
-      <div className="ember-glow" aria-hidden="true" />
+      <div className="light-fan !top-auto !bottom-[-30%] !h-[700px] !opacity-70" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
       <div className="container-x relative text-center">
         <div className="reveal mx-auto max-w-[320px]">
           <DeskArt label={closing.illustrationLabel} />
@@ -19,7 +20,7 @@ export function Closing() {
         <div className="reveal mt-8 flex items-center justify-center gap-2">
           <a
             href={mailto}
-            className="inline-flex h-12 min-w-0 items-center gap-2 rounded-xl bg-ember px-6 font-semibold text-on-ember transition-[filter] duration-200 hover:brightness-110"
+            className="btn-gloss h-12 min-w-0 px-5 text-[15px]"
           >
             <Mail className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span className="truncate">{closing.email}</span>

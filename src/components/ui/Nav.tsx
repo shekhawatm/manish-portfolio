@@ -25,12 +25,11 @@ export function Nav() {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-40 border-b transition-[background-color,border-color] duration-[320ms] ${
-        scrolled ? "border-hairline bg-canvas/80 backdrop-blur-xl" : "border-transparent bg-transparent"
-      }`}
-    >
-      <nav aria-label="Main" className="container-x flex h-16 items-center gap-2">
+    <header className="sticky top-0 z-40 px-3 pt-3 md:px-4 md:pt-4">
+      <nav
+        aria-label="Main"
+        className={`float-nav mx-auto flex h-16 max-w-[1168px] items-center gap-2 pl-3 pr-3 transition-shadow duration-[320ms] md:pl-4 ${scrolled ? "" : "!shadow-[var(--card-shadow)]"}`}
+      >
         <Link href="/" aria-label={ui.homeLabel} className="mr-auto inline-flex min-h-11 items-center gap-3 rounded-lg pr-2">
           <OwlMark className="h-8 w-8" />
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">{site.name}</span>
@@ -69,7 +68,7 @@ export function Nav() {
         <ThemeToggle />
         <Link
           href={navCta.href}
-          className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-lg bg-ember px-4 text-[15px] font-semibold text-on-ember transition-[filter] duration-200 hover:brightness-110 sm:inline-flex"
+          className="btn-gloss hidden h-9 shrink-0 whitespace-nowrap px-4 text-[14px] sm:inline-flex"
         >
           {navCta.label}
         </Link>
