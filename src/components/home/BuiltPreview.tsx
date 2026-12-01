@@ -1,7 +1,6 @@
 import { ArrowRight, FileText, Search, Wallet } from "lucide-react";
 import Link from "next/link";
 import { builtPreview as b } from "@/content";
-import { Fred } from "../ui/Fred";
 import { CandidateBoard } from "../ui/Panels";
 import { SectionHeader } from "../ui/SectionHeader";
 
@@ -13,9 +12,7 @@ export function BuiltPreview() {
       <div className="container-x">
         <SectionHeader id="built-preview" label={b.label} title={b.title} lead={b.lead} />
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
-          <div className="reveal relative mt-14 lg:col-span-8 lg:mt-0 lg:h-full">
-            {/* Fred, the Sourcing Hub mascot, perches on the board */}
-            <Fred mood="happy" prop="magnifier" className="absolute -top-[62px] right-6 z-10 h-[72px] w-[66px]" />
+          <div className="reveal lg:col-span-8 lg:h-full">
             <CandidateBoard />
           </div>
           <ul className="grid gap-6 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">

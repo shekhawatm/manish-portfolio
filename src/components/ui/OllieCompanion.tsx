@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { fred, ollie } from "@/content";
+import { fred, moodEmoji, ollie } from "@/content";
 import { FRED_MOODS, type FredMood } from "@/lib/fred";
 import { Fred } from "./Fred";
 import { MOODS, Owl, type Mood } from "./Owl";
@@ -99,6 +99,11 @@ export function OllieCompanion() {
           role={fromClick ? "status" : undefined}
           className="bubble-in absolute bottom-10 right-[calc(100%+8px)] w-max max-w-[220px] rounded-2xl rounded-br-md border border-hairline bg-surface px-3 py-2 t-small text-text shadow-[var(--shadow-panel)]"
         >
+          {moodEmoji[mood] && (
+            <span className="mr-1.5" aria-hidden="true">
+              {moodEmoji[mood]}
+            </span>
+          )}
           {line}
         </p>
       )}

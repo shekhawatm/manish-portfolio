@@ -732,7 +732,36 @@ p {
 .light .fred-shadow {
   background: radial-gradient(closest-side, rgb(40 20 90 / 0.22), transparent);
 }
+.fred-badge {
+  position: absolute;
+  top: 4%;
+  right: -6%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+  font-size: 17px;
+  line-height: 1;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .fred-badge {
+    animation: owl-pop 420ms var(--ease) both;
+  }
+  .fred-stage:hover .fred-badge {
+    animation: badge-wiggle 600ms var(--ease);
+  }
+  @keyframes badge-wiggle {
+    25% {
+      transform: rotate(-14deg) scale(1.12);
+    }
+    60% {
+      transform: rotate(10deg) scale(1.06);
+    }
+  }
   .fred-stage .fred-pose {
     animation: fred-float 5s ease-in-out infinite;
     transition: transform var(--dur-base) var(--ease);

@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail } from "lucide-react";
-import { closing, ui } from "@/content";
+import { closing, fred, ui } from "@/content";
 import { mailto } from "@/lib/site";
 import { CopyEmail } from "../ui/CopyEmail";
 import { FredPose } from "../ui/FredPose";
@@ -11,7 +11,7 @@ export function Closing() {
       <div className="grain" aria-hidden="true" />
       <div className="container-x relative text-center">
         <div className="reveal">
-          <FredPose pose="email" className="w-[130px] md:w-[150px]" />
+          <FredPose pose="email" emoji={fred.badges.closing} className="w-[130px] md:w-[150px]" />
         </div>
         <h2 id="contact-title" className="reveal t-h2 mt-12">
           {closing.title}

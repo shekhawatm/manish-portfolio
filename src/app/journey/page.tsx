@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Changelog, CompanyTabs } from "@/components/pages/JourneyParts";
 import { FredPose } from "@/components/ui/FredPose";
 import { BlockTitle, PageHeader, UpNext } from "@/components/ui/PageParts";
-import { engine, journey, journeyPage as jp } from "@/content";
+import { engine, fred, journey, journeyPage as jp } from "@/content";
 
 export const metadata: Metadata = { title: jp.crumb, description: jp.lead, alternates: { canonical: "/journey" } };
 
@@ -60,7 +60,7 @@ export default function JourneyPage() {
             </ul>
           </div>
           <div className="reveal mx-auto w-full max-w-[280px] md:col-span-4">
-            <FredPose pose="tasks" className="w-[150px] md:w-[170px]" />
+            <FredPose pose="tasks" emoji={fred.badges.journey} className="w-[150px] md:w-[170px]" />
           </div>
         </div>
       </section>

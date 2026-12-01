@@ -621,18 +621,24 @@ export const ask = {
   threads: [
     {
       q: "What does Manish do?",
+      pose: "call",
+      emoji: "👋",
       steps: ["Reading Journey", "Checking current role"],
       a: "He's Head of Recruiting & Culture at Fireflies.ai. He joined in 2020 as the first people hire and now runs recruiting, people ops and culture for a fully remote team.",
       link: { label: "Open Journey", href: "/journey" },
     },
     {
       q: "What impact has he had?",
+      pose: "rec",
+      emoji: "🤩",
       steps: ["Reading Proof"],
       a: "Offer acceptance reached 94% in 2026, up from 66% in 2021. 98% of candidates rate the experience 4.5 or higher out of 5, and time-to-hire is 33% faster after he rebuilt the process.",
       link: { label: "See the numbers", href: "/#proof" },
     },
     {
       q: "What has he built?",
+      pose: "capture",
+      emoji: "🛠️",
       guide: "fred",
       steps: ["Opening Built", "Listing featured tools"],
       a: "Tools his team runs on, built with Claude and AI agents: a live candidate board, a search-string builder, a trial tracker and a live payroll tracker, plus nine more.",
@@ -640,12 +646,16 @@ export const ask = {
     },
     {
       q: "How does he hire?",
+      pose: "tasks",
+      emoji: "🤔",
       steps: ["Reading Approach"],
       a: "Five rules: source, don't outsource. Close without the founders. Automate before adding headcount. Feedback to every candidate, even the no. The process flexes, the bar doesn't.",
       link: { label: "Open Approach", href: "/approach" },
     },
     {
       q: "How do I reach him?",
+      pose: "email",
+      emoji: "💌",
       steps: ["Finding contact details"],
       a: "Email is best: shekhawatm57@gmail.com. He's also on LinkedIn and GitHub.",
       link: { label: "Say hello", href: "/hello" },
@@ -691,6 +701,17 @@ export const fred = {
   buttonLabel: "Fred, the Sourcing Hub mascot. Click for a reaction",
   askTitle: "Fred joins in",
   askSub: "He looks after the sourcing tools",
+  /** The emoji badge Fred wears in each spot: one glance tells you the mood. */
+  badges: {
+    hero: "👋",
+    journeyPreview: "🌍",
+    closing: "💌",
+    journey: "✅",
+    approach: "🤔",
+    built: "🛠️",
+    praise: "🏆",
+    hello: "😊",
+  },
   poses: {
     laptop: "Fred, the purple mascot, typing on a laptop",
     brief: "Fred, the purple mascot, holding up a sunny checklist",
@@ -723,4 +744,23 @@ export const fred = {
     { mood: "worried", line: "Is that search too wide?" },
     { mood: "sad", line: "Agencies? No thanks." },
   ],
+};
+
+/** One emoji per mood, shown in the corner companion's speech bubble. */
+export const moodEmoji: Record<string, string> = {
+  happy: "😊",
+  excited: "🤩",
+  wink: "😉",
+  love: "😍",
+  shocked: "😮",
+  surprised: "😮",
+  sleepy: "😴",
+  thinking: "🤔",
+  proud: "🥳",
+  dizzy: "😵‍💫",
+  curious: "🧐",
+  laughing: "😂",
+  cool: "😎",
+  worried: "😟",
+  sad: "😢",
 };
