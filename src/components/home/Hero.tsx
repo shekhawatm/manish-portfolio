@@ -3,6 +3,7 @@ import Link from "next/link";
 import { heroWindow, homeHero } from "@/content";
 import { mailto } from "@/lib/site";
 import { LocalTime } from "../ui/LocalTime";
+import { FredPose } from "../ui/FredPose";
 import { CompanyWall } from "./CompanyWall";
 import { HeroOwl } from "./HeroOwl";
 import { HeroWindow } from "./HeroWindow";
@@ -54,6 +55,8 @@ export function Hero() {
           {/* Ollie perches on the window's top edge */}
           <HeroOwl className="absolute -top-[64px] right-6 z-10 block h-[76px] w-[76px] md:right-10" />
           <HeroWindow />
+          {/* Fred leans on the window's other corner, calendar ready for a chat */}
+          <FredPose pose="cal" fit="height" className="!absolute -bottom-6 -left-24 z-10 hidden h-[150px] lg:block" />
         </div>
 
         <CompanyWall />
