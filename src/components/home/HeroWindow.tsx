@@ -1,13 +1,12 @@
 "use client";
 
-import { Award, Blocks, Compass, CornerDownLeft, Mail, Route, Search } from "lucide-react";
+import { CornerDownLeft, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { heroWindow as w } from "@/content";
+import { AppIcon, type AppIconName } from "../ui/AppIcon";
 import { LogoMark } from "../ui/LogoMark";
 import { openPalette } from "../ui/Nav";
-
-const icons = { route: Route, blocks: Blocks, compass: Compass, award: Award, mail: Mail } as const;
 
 /** The hero's product shot: a launcher window whose rows are real links. */
 export function HeroWindow() {
@@ -36,14 +35,11 @@ export function HeroWindow() {
         <p className="t-label px-3 pb-2 pt-2">{w.group}</p>
         <ul onMouseLeave={() => setActive(0)}>
           {w.items.map((it, i) => {
-            const Icon = icons[it.icon as keyof typeof icons];
             const sel = i === active;
             const cls = `flex min-h-12 items-center gap-3 rounded-lg px-3 py-2 transition-colors duration-200 ${sel ? "bg-hairline" : ""}`;
             const inner = (
               <>
-                <span className="app-tile h-8 w-8 shrink-0" style={{ background: it.tint }} aria-hidden="true">
-                  <Icon className="h-4 w-4" strokeWidth={1.75} />
-                </span>
+                <AppIcon name={it.icon as AppIconName} className="h-8 w-8" />
                 <span className="min-w-0 flex-1">
                   <span className="text-[15px] text-text">{it.title}</span>
                   <span className="ml-3 hidden truncate t-small text-muted sm:inline">{it.sub}</span>
