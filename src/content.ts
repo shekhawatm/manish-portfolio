@@ -281,6 +281,7 @@ export const homeSections = [
   { id: "proof", label: "Proof", key: "i", hint: "Three numbers, with sources" },
   { id: "journey-preview", label: "Journey", key: "e", hint: "2020 to 2026, newest first" },
   { id: "built-preview", label: "Built", key: "t", hint: "Tools my team runs on" },
+  { id: "ask", label: "Ask", key: "q", hint: "Questions about Manish, answered" },
   { id: "kind-words", label: "Kind words", key: "k", hint: "From people I've hired" },
   { id: "contact", label: "Say hello", key: "c", hint: "Email, LinkedIn, GitHub" },
 ];
@@ -612,4 +613,47 @@ export const heroWindow = {
   footerActions: "Actions",
   caption: "or press",
   captionAfter: "to search",
+};
+
+/** The chat layer on the home page. Answers are written from facts on this site. */
+export const ask = {
+  label: "Ask",
+  title: "Ask about Manish.",
+  lead: "Pick a question. Every answer comes straight from this site.",
+  windowTitle: "Ask Ollie",
+  windowSub: "Answers from this site, nothing made up",
+  questionsLabel: "Questions",
+  backTitle: "Candidate board",
+  threads: [
+    {
+      q: "What does Manish do?",
+      steps: ["Reading Journey", "Checking current role"],
+      a: "He's Head of Recruiting & Culture at Fireflies.ai. He joined in 2020 as the first people hire and now runs recruiting, people ops and culture for a fully remote team.",
+      link: { label: "Open Journey", href: "/journey" },
+    },
+    {
+      q: "What impact has he had?",
+      steps: ["Reading Proof"],
+      a: "Offer acceptance reached 94% in 2026, up from 66% in 2021. 98% of candidates rate the experience 4.5 or higher out of 5, and time-to-hire is 33% faster after he rebuilt the process.",
+      link: { label: "See the numbers", href: "/#proof" },
+    },
+    {
+      q: "What has he built?",
+      steps: ["Opening Built", "Listing featured tools"],
+      a: "Tools his team runs on, built with Claude and AI agents: a live candidate board, a search-string builder, a trial tracker and a live payroll tracker, plus nine more.",
+      link: { label: "Open Built", href: "/built" },
+    },
+    {
+      q: "How does he hire?",
+      steps: ["Reading Approach"],
+      a: "Five rules: source, don't outsource. Close without the founders. Automate before adding headcount. Feedback to every candidate, even the no. The process flexes, the bar doesn't.",
+      link: { label: "Open Approach", href: "/approach" },
+    },
+    {
+      q: "How do I reach him?",
+      steps: ["Finding contact details"],
+      a: "Email is best: shekhawatm57@gmail.com. He's also on LinkedIn and GitHub.",
+      link: { label: "Say hello", href: "/hello" },
+    },
+  ],
 };
