@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { crumbs, upNext } from "@/content";
 
-/** Every subpage opens the same way: mono breadcrumb, one headline, one line, optional Fred pose. */
+/** Every subpage opens the same way: mono breadcrumb, one headline, one line, optional Ollie. */
 export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: string; lead: string; art?: React.ReactNode }) {
   return (
     <header className="container-x pb-8 pt-12 md:pb-12 md:pt-16">

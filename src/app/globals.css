@@ -655,63 +655,8 @@ p {
   }
 }
 
-/* ---------- Fred: small idle touches from his original stylesheet ---------- */
-.fred-wrap svg {
-  display: block;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fred .f-spark {
-    animation: f-spark 1.6s ease-in-out infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .fred .f-z {
-    animation: f-z 2.4s ease-in-out infinite;
-  }
-  .fred .f-float {
-    animation: f-float 2.2s ease-in-out infinite;
-  }
-  .fred .f-d2 {
-    animation-delay: 0.7s;
-  }
-  .fred-wrap:hover .f-arm-r {
-    animation: f-wave 700ms ease-in-out 2;
-    transform-box: fill-box;
-    transform-origin: 50% 90%;
-  }
-  @keyframes f-spark {
-    50% {
-      transform: scale(0.5) rotate(20deg);
-      opacity: 0.5;
-    }
-  }
-  @keyframes f-z {
-    0% {
-      transform: translateY(0);
-      opacity: 0;
-    }
-    30% {
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(-10px);
-      opacity: 0;
-    }
-  }
-  @keyframes f-float {
-    50% {
-      transform: translateY(-5px);
-    }
-  }
-  @keyframes f-wave {
-    50% {
-      transform: rotate(-40deg);
-    }
-  }
-}
-
-/* Fred's 3D poses: a soft violet glow behind, a shadow at his feet, a gentle float. */
-.fred-halo {
+/* Ollie in a spot: a soft violet glow behind, a shadow at its feet, an emoji badge, a gentle float. */
+.mascot-halo {
   position: absolute;
   inset: 8% -18% 4%;
   border-radius: 9999px;
@@ -719,7 +664,7 @@ p {
   filter: blur(18px);
   pointer-events: none;
 }
-.fred-shadow {
+.mascot-shadow {
   position: absolute;
   left: 18%;
   right: 18%;
@@ -729,10 +674,10 @@ p {
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
   pointer-events: none;
 }
-.light .fred-shadow {
+.light .mascot-shadow {
   background: radial-gradient(closest-side, rgb(40 20 90 / 0.22), transparent);
 }
-.fred-badge {
+.mascot-badge {
   position: absolute;
   top: 4%;
   right: -6%;
@@ -748,10 +693,10 @@ p {
   line-height: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .fred-badge {
+  .mascot-badge {
     animation: owl-pop 420ms var(--ease) both;
   }
-  .fred-stage:hover .fred-badge {
+  .mascot-stage:hover .mascot-badge {
     animation: badge-wiggle 600ms var(--ease);
   }
   @keyframes badge-wiggle {
@@ -762,22 +707,22 @@ p {
       transform: rotate(10deg) scale(1.06);
     }
   }
-  .fred-stage .fred-pose {
-    animation: fred-float 5s ease-in-out infinite;
+  .mascot-stage .mascot {
+    animation: mascot-float 5s ease-in-out infinite;
     transition: transform var(--dur-base) var(--ease);
   }
-  .fred-stage .fred-shadow {
-    animation: fred-shadow 5s ease-in-out infinite;
+  .mascot-stage .mascot-shadow {
+    animation: mascot-shadow 5s ease-in-out infinite;
   }
-  .fred-stage:hover .fred-pose {
+  .mascot-stage:hover .mascot {
     transform: translateY(-8px) rotate(-3deg) scale(1.03);
   }
-  @keyframes fred-float {
+  @keyframes mascot-float {
     50% {
       translate: 0 -6px;
     }
   }
-  @keyframes fred-shadow {
+  @keyframes mascot-shadow {
     50% {
       transform: scaleX(0.86);
       opacity: 0.7;
