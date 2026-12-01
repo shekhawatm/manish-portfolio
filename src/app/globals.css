@@ -645,95 +645,6 @@ p {
   }
 }
 
-/* ---------- Illustrations that play on hover or click ---------- */
-.play-art [class^="a-"],
-.play-art [class*=" a-"] {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.play-art .a-rocket,
-.play-art .a-sway {
-  transform-origin: 50% 100%;
-}
-.play-art .a-flame {
-  transform-origin: 50% 0%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .play-art:is(:hover, .playing) .a-spin {
-    animation: a-spin 1.6s var(--ease);
-  }
-  .play-art:is(:hover, .playing) .a-glow path {
-    animation: a-glow 1.6s var(--ease);
-  }
-  .play-art:is(:hover, .playing) .a-pulse,
-  .play-art:is(:hover, .playing) .a-pop,
-  .play-art:is(:hover, .playing) .a-card {
-    animation: a-pop 700ms var(--ease) both;
-    animation-delay: var(--d, 0ms);
-  }
-  .play-art:is(:hover, .playing) .a-ping {
-    animation: a-ping 1.2s var(--ease);
-  }
-  .play-art:is(:hover, .playing) .a-rocket {
-    animation: a-rocket 1.6s var(--ease);
-  }
-  .play-art:is(:hover, .playing) .a-flame {
-    animation: a-flame 160ms ease-in-out 10 alternate;
-  }
-  .play-art:is(:hover, .playing) .a-twinkle {
-    animation: a-pop 600ms var(--ease) both;
-    animation-delay: var(--d, 0ms);
-  }
-  .play-art:is(:hover, .playing) .a-steam {
-    animation: a-steam 1.6s var(--ease);
-  }
-  .play-art:is(:hover, .playing) .a-sway {
-    animation: a-sway 1.4s var(--ease);
-  }
-  .play-art:is(:hover, .playing) .a-beam {
-    animation: a-beam 1.4s var(--ease);
-  }
-  @keyframes a-spin {
-    0% { transform: scaleX(1); }
-    50% { transform: scaleX(-1); }
-    100% { transform: scaleX(1); }
-  }
-  @keyframes a-glow {
-    50% { stroke-opacity: 1; stroke-width: 2.5; }
-  }
-  @keyframes a-pop {
-    0% { transform: scale(0.4); opacity: 0.3; }
-    60% { transform: scale(1.18); opacity: 1; }
-    100% { transform: scale(1); }
-  }
-  @keyframes a-ping {
-    0% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(2.2); opacity: 0; }
-  }
-  @keyframes a-rocket {
-    0% { transform: translateY(0); }
-    45% { transform: translateY(-34px) rotate(-2deg); }
-    70% { transform: translateY(-28px) rotate(1deg); }
-    100% { transform: translateY(0); }
-  }
-  @keyframes a-flame {
-    from { transform: scaleY(0.8); }
-    to { transform: scaleY(1.35); }
-  }
-  @keyframes a-steam {
-    0% { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(-14px); opacity: 0; }
-  }
-  @keyframes a-sway {
-    25% { transform: rotate(-8deg); }
-    60% { transform: rotate(6deg); }
-    100% { transform: rotate(0); }
-  }
-  @keyframes a-beam {
-    50% { opacity: 0.22; }
-  }
-}
-
 /* Company tiles: a slow, endless row that pauses on hover. Still with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
@@ -799,12 +710,49 @@ p {
   }
 }
 
-/* Fred's 3D pose on the Built page bobs gently on hover. */
+/* Fred's 3D poses: a soft violet glow behind, a shadow at his feet, a gentle float. */
+.fred-halo {
+  position: absolute;
+  inset: 8% -18% 4%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ember) 34%, transparent), transparent);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.fred-shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -2%;
+  height: 7%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
+  pointer-events: none;
+}
+.light .fred-shadow {
+  background: radial-gradient(closest-side, rgb(40 20 90 / 0.22), transparent);
+}
 @media (prefers-reduced-motion: no-preference) {
-  .fred-pose {
+  .fred-stage .fred-pose {
+    animation: fred-float 5s ease-in-out infinite;
     transition: transform var(--dur-base) var(--ease);
   }
-  .fred-pose:hover {
-    transform: translateY(-6px) rotate(-2deg);
+  .fred-stage .fred-shadow {
+    animation: fred-shadow 5s ease-in-out infinite;
+  }
+  .fred-stage:hover .fred-pose {
+    animation-play-state: paused;
+    transform: translateY(-8px) rotate(-3deg) scale(1.03);
+  }
+  @keyframes fred-float {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes fred-shadow {
+    50% {
+      transform: scaleX(0.86);
+      opacity: 0.7;
+    }
   }
 }

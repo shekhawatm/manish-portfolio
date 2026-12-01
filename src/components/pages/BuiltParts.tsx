@@ -2,7 +2,7 @@
 
 import { ArrowRightLeft, BookOpen, Compass, FileText, Gauge, Kanban, Network, Send, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
-import { builtPage as bp, ui, type BuiltCategory, type PanelKey } from "@/content";
+import { builtPage as bp, type BuiltCategory, type PanelKey } from "@/content";
 import { CandidateBoard, PayrollPanel, SourcingPanel, TrialPanel } from "../ui/Panels";
 
 const panelFor: Record<PanelKey, () => React.ReactElement> = { board: CandidateBoard, sourcing: SourcingPanel, trial: TrialPanel, payroll: PayrollPanel };
@@ -33,7 +33,6 @@ export function BuiltBrowser() {
             </button>
           ))}
         </div>
-        <p className="t-label">{ui.illustrative}</p>
       </div>
 
       {featured.length > 0 && (
