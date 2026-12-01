@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ask } from "@/content";
 import { fred } from "@/content";
 import { Fred } from "../ui/Fred";
+import { FredPose, type Pose } from "../ui/FredPose";
 import { Owl } from "../ui/Owl";
 import { SectionHeader } from "../ui/SectionHeader";
 
@@ -13,6 +14,9 @@ import { SectionHeader } from "../ui/SectionHeader";
  * A chat window in the style of an AI chat app, layered over a second window for
  * depth. Questions on the left; the answer shows the steps taken, then the reply.
  */
+/** Fred's pose for each question, in order. */
+const POSES: Pose[] = ["call", "rec", "capture", "tasks", "email"];
+
 export function Ask() {
   const [i, setI] = useState(0);
   const t = ask.threads[i];
@@ -22,7 +26,11 @@ export function Ask() {
       <div className="container-x">
         <SectionHeader id="ask" title={ask.title} lead={ask.lead} />
 
-        <div className="reveal panel-in relative mt-12 md:mt-16 md:pl-10 md:pt-10">
+        <div className="reveal panel-in relative mt-28 md:mt-16 md:pl-10 md:pt-10">
+          {/* Fred perches on the chat window and changes pose with each question */}
+          <div key={i} className="owl-pop absolute -top-[100px] right-4 z-10 h-[112px] md:-top-[60px] md:right-8">
+            <FredPose pose={POSES[i % POSES.length]} fit="height" className="h-full" />
+          </div>
           {/* the layer behind: a dimmed window, offset up and left */}
           <div className="window absolute inset-0 hidden origin-top-left scale-[0.96] opacity-50 md:block md:-translate-x-10 md:-translate-y-10" aria-hidden="true">
             <div className="flex h-11 items-center gap-3 border-b border-hairline bg-surface px-4">

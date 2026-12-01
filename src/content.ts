@@ -699,6 +699,10 @@ export const fred = {
     notes: "Fred, the purple mascot, sitting and writing notes",
     hips: "Fred, the purple mascot, standing proud with hands on hips",
     phone: "Fred, the purple mascot, smiling at a phone",
+    cal: "Fred, the purple mascot, holding a calendar with a day ticked",
+    call: "Fred, the purple mascot, on a call with a headset and laptop",
+    capture: "Fred, the purple mascot, sitting with a laptop",
+    rec: "Fred, the purple mascot, holding up a video player",
   },
   sections: {
     "built-preview": { mood: "excited", line: "I'm Fred! I look after the sourcing tools." },
