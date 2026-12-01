@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { ask } from "@/content";
 import { type Mood, Owl } from "../ui/Owl";
-import { OllieSpot } from "../ui/OllieSpot";
 import { SectionHeader } from "../ui/SectionHeader";
 
 /**
@@ -17,13 +16,11 @@ export function Ask() {
   const t = ask.threads[i];
 
   return (
-    <section id="ask" aria-labelledby="ask-title" className="section border-t border-hairline">
+    <section id="ask" data-mood="violet" aria-labelledby="ask-title" className="section mood-wash border-t border-hairline">
       <div className="container-x">
         <SectionHeader id="ask" title={ask.title} lead={ask.lead} />
 
-        <div className="reveal panel-in relative mt-28 md:mt-16 md:pl-10 md:pt-10">
-          {/* Ollie perches on the chat window; its mood follows the question */}
-          <OllieSpot mood={t.mood as Mood} className="!absolute -top-[88px] right-4 z-10 w-[96px] md:-top-[48px] md:right-8" />
+        <div className="reveal panel-in relative mt-12 md:mt-16 md:pl-10 md:pt-10">
           {/* the layer behind: a dimmed window, offset up and left */}
           <div className="window absolute inset-0 hidden origin-top-left scale-[0.96] opacity-50 md:block md:-translate-x-10 md:-translate-y-10" aria-hidden="true">
             <div className="flex h-11 items-center gap-3 border-b border-hairline bg-surface px-4">

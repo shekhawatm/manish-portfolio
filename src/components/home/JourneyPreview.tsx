@@ -1,12 +1,11 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Globe2 } from "lucide-react";
 import Link from "next/link";
-import { journeyPreview as j, ollie } from "@/content";
-import { OllieSpot } from "../ui/OllieSpot";
+import { journeyPreview as j } from "@/content";
 import { SectionHeader } from "../ui/SectionHeader";
 
 export function JourneyPreview() {
   return (
-    <section id="journey-preview" aria-labelledby="journey-preview-title" className="section border-t border-hairline">
+    <section id="journey-preview" data-mood="teal" aria-labelledby="journey-preview-title" className="section mood-wash border-t border-hairline">
       <div className="container-x">
         <SectionHeader id="journey-preview" label={j.label} title={j.title} lead={j.lead} />
         <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-6">
@@ -29,10 +28,20 @@ export function JourneyPreview() {
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
-          <figure className="reveal lg:col-span-5 lg:pt-6" style={{ "--i": 2 } as React.CSSProperties}>
-            <OllieSpot mood={ollie.spots.journeyPreview} className="w-[170px] md:w-[210px]" />
-            <figcaption className="mt-6 text-center t-small text-muted">{j.caption}</figcaption>
-          </figure>
+          <div className="reveal card mood-card self-start lg:col-span-5 lg:mt-6" style={{ "--i": 2 } as React.CSSProperties}>
+            <span className="icon-chip">
+              <Globe2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            </span>
+            <p className="t-label mt-6">{j.reachLabel}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {j.regions.map((r) => (
+                <li key={r} className="mood-chip">
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 t-small text-muted">{j.caption}</p>
+          </div>
         </div>
       </div>
     </section>
