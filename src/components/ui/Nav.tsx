@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navCta, navItems, site, ui } from "@/content";
-import { OwlMark } from "./OwlMark";
+import { LogoMark } from "./LogoMark";
 import { ThemeToggle } from "./ThemeToggle";
 
 export const openPalette = () => window.dispatchEvent(new Event("open-palette"));
@@ -31,7 +31,7 @@ export function Nav() {
         className={`float-nav mx-auto flex h-16 max-w-[1168px] items-center gap-2 pl-3 pr-3 transition-shadow duration-[320ms] md:pl-4 ${scrolled ? "" : "!shadow-[var(--card-shadow)]"}`}
       >
         <Link href="/" aria-label={ui.homeLabel} className="mr-auto inline-flex min-h-11 items-center gap-3 rounded-lg pr-2">
-          <OwlMark className="h-8 w-8" />
+          <LogoMark className="h-8 w-8" />
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">{site.name}</span>
         </Link>
 

@@ -4,7 +4,7 @@ import { Award, Blocks, Compass, CornerDownLeft, Mail, Route, Search } from "luc
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { heroWindow as w } from "@/content";
-import { OwlMark } from "../ui/OwlMark";
+import { LogoMark } from "../ui/LogoMark";
 import { openPalette } from "../ui/Nav";
 
 const icons = { route: Route, blocks: Blocks, compass: Compass, award: Award, mail: Mail } as const;
@@ -69,7 +69,7 @@ export function HeroWindow() {
       </div>
 
       <div className="flex h-11 items-center gap-3 border-t border-hairline bg-surface px-4" aria-hidden="true">
-        <OwlMark className="h-5 w-5" />
+        <LogoMark className="h-5 w-5" />
         <span className="flex-1 truncate t-small text-muted">{w.footerLeft}</span>
         <span className="hidden items-center gap-2 t-small text-text sm:flex">
           {w.footerOpen}
