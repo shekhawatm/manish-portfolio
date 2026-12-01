@@ -741,12 +741,11 @@ p {
     animation: fred-shadow 5s ease-in-out infinite;
   }
   .fred-stage:hover .fred-pose {
-    animation-play-state: paused;
     transform: translateY(-8px) rotate(-3deg) scale(1.03);
   }
   @keyframes fred-float {
     50% {
-      transform: translateY(-6px);
+      translate: 0 -6px;
     }
   }
   @keyframes fred-shadow {
