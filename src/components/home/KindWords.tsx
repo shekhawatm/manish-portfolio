@@ -8,7 +8,7 @@ export function KindWords() {
     <section id="kind-words" aria-labelledby="kind-words-title" className="section border-t border-hairline">
       <div className="container-x">
         <SectionHeader id="kind-words" label={k.label} title={k.title} lead={k.lead} />
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {k.items.map((q, i) => (
             <li key={q.name} className="reveal card flex h-full flex-col" style={{ "--i": i } as React.CSSProperties}>
               <figure className="flex h-full flex-col">

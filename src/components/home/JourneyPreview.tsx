@@ -9,7 +9,7 @@ export function JourneyPreview() {
     <section id="journey-preview" aria-labelledby="journey-preview-title" className="section border-t border-hairline">
       <div className="container-x">
         <SectionHeader id="journey-preview" label={j.label} title={j.title} lead={j.lead} />
-        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-7">
             <ol className="relative border-l border-hairline">
               {j.rows.map((r, i) => (

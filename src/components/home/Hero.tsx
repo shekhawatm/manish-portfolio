@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="ember-glow" aria-hidden="true" />
-      <div className="container-x relative pb-16 pt-16 text-center md:pb-24 md:pt-24">
+      <div className="container-x relative pb-12 pt-12 text-center md:pb-16 md:pt-20">
         <p className="inline-flex min-h-8 items-center gap-2 rounded-full border border-hairline bg-surface px-3 t-small text-muted">
           <span className="h-2 w-2 rounded-full bg-ember" aria-hidden="true" />
           <span className="text-text">{homeHero.status}</span>
@@ -43,7 +43,7 @@ export function Hero() {
           </Link>
         </div>
 
-        <div className="reveal mx-auto mt-16 max-w-[960px] md:mt-24">
+        <div className="reveal mx-auto mt-12 max-w-[960px] md:mt-16">
           <PipelineArt label={homeHero.illustrationLabel} stages={builtPreview.board.columns} />
         </div>
       </div>

@@ -11,7 +11,7 @@ export function BuiltPreview() {
     <section id="built-preview" aria-labelledby="built-preview-title" className="section border-t border-hairline">
       <div className="container-x">
         <SectionHeader id="built-preview" label={b.label} title={b.title} lead={b.lead} aside={<p className="reveal t-label whitespace-nowrap">{ui.illustrative}</p>} />
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <div className="reveal lg:col-span-8 lg:h-full">
             <CandidateBoard />
           </div>
