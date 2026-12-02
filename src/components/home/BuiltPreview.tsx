@@ -31,7 +31,8 @@ export function BuiltPreview() {
             })}
           </ul>
         </div>
-        <ul aria-label={b.liveLabel} className="mt-6 grid gap-6 sm:grid-cols-2">
+        <p className="mt-6 t-small text-muted">{builtPage.liveLead}</p>
+        <ul aria-label={b.liveLabel} className="mt-3 grid gap-6 sm:grid-cols-2">
           {builtPage.live.map((l, i) => {
             const Icon = liveIcons[l.icon as keyof typeof liveIcons] ?? Search;
             return (
