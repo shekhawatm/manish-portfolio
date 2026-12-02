@@ -479,7 +479,7 @@ export const builtPage = {
   featuredTitle: "Featured",
   moreTitle: "Everything else",
   liveTitle: "Free to try",
-  liveLead: "Two of my sourcing tools are open to everyone. No sign-in, and nothing leaves your browser.",
+  liveLead: "Two of my sourcing tools are open to everyone. No sign-in, and nothing leaves your browser. Built with React and TypeScript.",
   tryIt: "Try it",
   code: "Code",
   live: [
