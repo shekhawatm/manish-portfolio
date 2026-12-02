@@ -477,6 +477,14 @@ export const builtPage = {
   categories: ["Recruiting", "Sourcing", "People Ops", "Automation"] as BuiltCategory[],
   featuredTitle: "Featured",
   moreTitle: "Everything else",
+  liveTitle: "Free to try",
+  liveLead: "Two of my sourcing tools are open to everyone. No sign-in, and nothing leaves your browser.",
+  tryIt: "Try it",
+  code: "Code",
+  live: [
+    { category: "Sourcing", title: "X-Ray Finder", text: "One precise Google X-ray search for LinkedIn, GitHub, Dribbble and 13 more networks.", icon: "xray", href: "https://xray-finder.vercel.app", repo: "https://github.com/shekhawatm/xray-finder" },
+    { category: "Sourcing", title: "Boolean Search Stringer", text: "Every Boolean search string for a role, built at once and ready to open in Google, LinkedIn and GitHub.", icon: "braces", href: "https://boolean-search-stringer.vercel.app", repo: "https://github.com/shekhawatm/boolean-search-stringer" },
+  ] as { category: BuiltCategory; title: string; text: string; icon: string; href: string; repo: string }[],
   featured: [
     { panel: "board", category: "Recruiting", title: "Live candidate board", text: "A real-time board hiring managers check instead of asking for updates." },
     { panel: "sourcing", category: "Sourcing", title: "Search-string builder", text: "Turns a job description into ready-to-use search strings for every network, explained in plain English." },
