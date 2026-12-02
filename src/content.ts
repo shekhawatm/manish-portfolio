@@ -347,6 +347,7 @@ export const builtPreview = {
     { title: "Live payroll tracker", text: "Flags issues before payday.", icon: "wallet" },
     { title: "Daily screening report", text: "Posted automatically every morning.", icon: "file" },
   ],
+  liveLabel: "Free to try",
   link: { label: "See everything I've built", href: "/built" },
 };
 
