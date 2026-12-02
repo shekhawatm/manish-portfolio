@@ -1,10 +1,11 @@
-import { ArrowRight, FileText, Search, Wallet } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Braces, FileText, ScanSearch, Search, Wallet } from "lucide-react";
 import Link from "next/link";
-import { builtPreview as b } from "@/content";
+import { builtPreview as b, builtPage, ui } from "@/content";
 import { CandidateBoard } from "../ui/Panels";
 import { SectionHeader } from "../ui/SectionHeader";
 
 const icons = { search: Search, wallet: Wallet, file: FileText } as const;
+const liveIcons = { xray: ScanSearch, braces: Braces } as const;
 
 export function BuiltPreview() {
   return (
@@ -30,6 +31,36 @@ export function BuiltPreview() {
             })}
           </ul>
         </div>
+        <ul aria-label={b.liveLabel} className="mt-6 grid gap-6 sm:grid-cols-2">
+          {builtPage.live.map((l, i) => {
+            const Icon = liveIcons[l.icon as keyof typeof liveIcons] ?? Search;
+            return (
+              <li key={l.title} className="reveal card lift spotlight group relative flex items-start gap-4" style={{ "--i": i + 1 } as React.CSSProperties}>
+                <span className="icon-chip shrink-0">
+                  <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="t-label">{b.liveLabel}</p>
+                  <h3 className="t-card mt-1">
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 after:absolute after:inset-0 after:content-['']">
+                      {l.title}
+                      <ArrowUpRight className="h-4 w-4 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
+                      <span className="sr-only">{ui.newTab}</span>
+                    </a>
+                  </h3>
+                  <p className="mt-2 t-small text-muted">{l.text}</p>
+                  <a href={l.repo} target="_blank" rel="noopener noreferrer" className="relative z-10 mt-3 inline-flex min-h-11 items-center gap-1 t-small text-muted transition-colors duration-200 hover:text-text">
+                    {builtPage.code}
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    <span className="sr-only">
+                      {l.title} on GitHub, {ui.newTab}
+                    </span>
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
         <Link href={b.link.href} className="group mt-8 inline-flex min-h-11 items-center gap-2 text-ember">
           {b.link.label}
           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
