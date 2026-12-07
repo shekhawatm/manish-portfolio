@@ -23,7 +23,7 @@ export default function HelloPage() {
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-1 rounded-lg border border-hairline bg-surface px-4 text-text transition-colors duration-200 hover:border-ember"
+                className="btn-ghost h-11 px-4"
               >
                 {l.label}
                 <ArrowUpRight className="h-4 w-4 text-muted" strokeWidth={1.5} aria-hidden="true" />
@@ -36,9 +36,9 @@ export default function HelloPage() {
 
       <section aria-labelledby="off" className="container-x border-t border-hairline py-12 md:py-16">
         <BlockTitle id="off" title={hp.offTitle} lead={life.lead} />
-        <ul className="reveal mt-6 flex flex-wrap gap-2">
+        <ul className="reveal mt-6 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
           {life.items.map((i) => (
-            <li key={i.label} className="rounded-lg border border-hairline bg-surface px-3 py-2 t-small text-text">
+            <li key={i.label} className="text-text">
               {i.label}
             </li>
           ))}
