@@ -3,14 +3,14 @@ import { companyLogos } from "@/content";
 
 /**
  * A company as an app-style tile: its official logo when we have one, otherwise its
- * first letter on a calm tint. Decorative; the company name is always written beside it.
+ * initials on a soft tint of its own colour. Decorative; the company name is always written beside it.
  */
-export function CompanyLogo({ name, className = "", tint = "#475569" }: { name: string; className?: string; tint?: string }) {
+export function CompanyLogo({ name, className = "", tint = "#475569", mark }: { name: string; className?: string; tint?: string; mark?: string }) {
   const logo = companyLogos[name];
   if (!logo) {
     return (
-      <span className={`app-tile font-semibold ${className}`} style={{ background: tint }} aria-hidden="true">
-        {name[0]}
+      <span className={`app-tile font-semibold tracking-[-0.02em] ${className}`} style={{ "--c": tint } as React.CSSProperties} aria-hidden="true">
+        {mark ?? name[0]}
       </span>
     );
   }
