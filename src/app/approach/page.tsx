@@ -27,6 +27,18 @@ export default function ApproachPage() {
         </ol>
       </section>
 
+      <section aria-labelledby="bots" className="container-x border-t border-hairline py-12 md:py-16">
+        <BlockTitle id="bots" title={ap.botsTitle} lead={ap.botsLead} />
+        <dl className="reveal mt-6 grid gap-x-12 md:grid-cols-2">
+          {ap.bots.map((b) => (
+            <div key={b.title} className="flex flex-col gap-1 border-b border-hairline py-4 sm:flex-row sm:gap-6">
+              <dt className="text-text sm:w-56 sm:shrink-0">{b.title}</dt>
+              <dd className="t-small text-muted sm:pt-0.5">{b.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section aria-labelledby="how" className="container-x border-t border-hairline py-12 md:py-16">
         <BlockTitle id="how" title={ap.howTitle} lead={ap.howLead} />
         <dl className="reveal mt-6 grid gap-x-12 md:grid-cols-2">
