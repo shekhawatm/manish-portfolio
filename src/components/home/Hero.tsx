@@ -24,7 +24,7 @@ export function Hero() {
 
         <h1 id="hero-title" className="t-hero mx-auto mt-6">
           {homeHero.headline.map((line, i) => (
-            <span key={line} className={`line-in ${i === 1 ? "text-muted" : ""}`}>
+            <span key={line} className={`line-in ${i === 1 ? "text-grad" : ""}`}>
               {line}
             </span>
           ))}
