@@ -16,7 +16,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **One type system.** Inter for words, with big, tight, confident headings; a mono face only for keycaps.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - **Lively company logos.** The logos glide past on a slow loop that pauses under your pointer or keyboard focus. Each one lifts, tilts and glows on hover and does a springy bounce when clicked, on the home page and in the Journey company tabs.
-- **Less decoration.** No light fans, streaks, emoji badges or glossy icons. Colour comes from soft background light, plus a soft tint on each page icon in its own colour.
+- **Less decoration.** No light fans, streaks, emoji badges or glossy icons. Colour comes from soft background light, plus a soft colour tint on page and card icons.
 - **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
 - **Motion.** Content fades up once, pages fade in, and logos move as above. All of it switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
