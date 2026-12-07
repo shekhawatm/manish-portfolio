@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { journey, journeyPage as jp, work} from "@/content";
+import { popLogo } from "@/lib/pop";
 import { CompanyLogo } from "../ui/CompanyLogo";
 
 
@@ -33,13 +34,16 @@ export function CompanyTabs() {
             aria-selected={i === active}
             aria-controls={`panel-${i}`}
             tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
+            onClick={(e) => {
+              setActive(i);
+              popLogo(e.currentTarget);
+            }}
             onKeyDown={(e) => onKey(e, i)}
-            className={`inline-flex h-11 items-center gap-2 rounded-lg px-3 t-small transition-colors duration-200 ${
+            className={`logo-hover inline-flex h-11 items-center gap-2 rounded-lg px-3 t-small transition-colors duration-200 ${
               i === active ? "bg-surface text-text ring-1 ring-hairline-strong" : "text-muted hover:text-text"
             }`}
           >
-            <CompanyLogo name={c.org} tint={c.color} className="h-6 w-6 text-[11px]" />
+            <CompanyLogo name={c.org} tint={c.color} className="logo-live h-6 w-6 text-[11px]" />
             {c.org}
           </button>
         ))}
