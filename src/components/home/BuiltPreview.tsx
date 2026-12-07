@@ -13,42 +13,42 @@ export function BuiltPreview() {
     <section id="built-preview" data-mood="green" aria-labelledby="built-preview-title" className="section mood-wash border-t border-hairline">
       <div className="container-x">
         <SectionHeader id="built-preview" label={b.label} title={b.title} lead={b.lead} />
-        <div className="mt-8 grid gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid gap-3 sm:gap-6 lg:grid-cols-12">
           <div className="reveal lg:col-span-8 lg:h-full">
             <CandidateBoard />
           </div>
-          <ul className="grid gap-6 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
+          <ul className="grid gap-3 sm:grid-cols-3 sm:gap-6 lg:col-span-4 lg:grid-cols-1">
             {b.tools.map((t, i) => {
               const Icon = icons[t.icon as keyof typeof icons];
               return (
-                <li key={t.title} className="reveal card lift spotlight group flex h-full flex-col" style={{ "--i": i + 1 } as React.CSSProperties}>
-                  <span className="icon-chip">
+                <li key={t.title} className="reveal card lift spotlight group grid h-full grid-cols-[auto_1fr] content-start gap-x-3 p-4! sm:flex sm:flex-col sm:p-5! md:p-6!" style={{ "--i": i + 1 } as React.CSSProperties}>
+                  <span className="icon-chip row-span-2">
                     <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <h3 className="t-card mt-4">{t.title}</h3>
-                  <p className="mt-2 t-small text-muted">{t.text}</p>
+                  <h3 className="t-card sm:mt-4">{t.title}</h3>
+                  <p className="mt-1 t-small text-muted sm:mt-2">{t.text}</p>
                 </li>
               );
             })}
           </ul>
         </div>
         <p className="mt-6 t-small text-muted">{b.botsLead}</p>
-        <ul aria-label={b.botsLabel} className="mt-3 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul aria-label={b.botsLabel} className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {b.bots.map((t, i) => {
             const Icon = botIcons[t.icon as keyof typeof botIcons] ?? Bot;
             return (
-              <li key={t.title} className="reveal card lift spotlight group flex h-full flex-col" style={{ "--i": i + 1 } as React.CSSProperties}>
-                <span className="icon-chip">
+              <li key={t.title} className="reveal card lift spotlight group grid h-full grid-cols-[auto_1fr] content-start gap-x-3 p-4! sm:flex sm:flex-col sm:p-5! md:p-6!" style={{ "--i": i + 1 } as React.CSSProperties}>
+                <span className="icon-chip row-span-2">
                   <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </span>
-                <h3 className="t-card mt-4">{t.title}</h3>
-                <p className="mt-2 t-small text-muted">{t.text}</p>
+                <h3 className="t-card sm:mt-4">{t.title}</h3>
+                <p className="mt-1 t-small text-muted sm:mt-2">{t.text}</p>
               </li>
             );
           })}
         </ul>
         <p className="mt-6 t-small text-muted">{builtPage.liveLead}</p>
-        <ul aria-label={b.liveLabel} className="mt-3 grid gap-6 sm:grid-cols-2">
+        <ul aria-label={b.liveLabel} className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-6">
           {builtPage.live.map((l, i) => {
             const Icon = liveIcons[l.icon as keyof typeof liveIcons] ?? Search;
             return (

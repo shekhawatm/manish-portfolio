@@ -14,7 +14,7 @@ export function Hero() {
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-glow" aria-hidden="true" />
 
-      <div className="container-x relative pb-16 pt-36 text-center md:pb-24 md:pt-44">
+      <div className="container-x relative pb-12 pt-28 text-center md:pb-24 md:pt-44">
         <p className="inline-flex items-center gap-2 t-small text-muted">
           <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
           <span className="text-text">{homeHero.status}</span>

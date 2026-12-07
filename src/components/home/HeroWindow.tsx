@@ -64,7 +64,7 @@ export function HeroWindow() {
         </ul>
       </div>
 
-      <div className="flex h-11 items-center gap-3 border-t border-hairline bg-surface px-4" aria-hidden="true">
+      <div className="hidden h-11 items-center gap-3 border-t border-hairline bg-surface px-4 sm:flex" aria-hidden="true">
         <LogoMark className="h-5 w-5" />
         <span className="flex-1 truncate t-small text-muted">{w.footerLeft}</span>
         <span className="hidden items-center gap-2 t-small text-text sm:flex">
