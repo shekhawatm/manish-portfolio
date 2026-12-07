@@ -4,25 +4,28 @@ Personal portfolio of Manish Shekhawat, Head of Recruiting & Culture at Fireflie
 
 **Live site: [manish-portfolio-sepia.vercel.app](https://manish-portfolio-sepia.vercel.app)**
 
-## What's new: seamless and clutter-free
+## What's new: deep, glowing and lively
 
-The site was redesigned to feel quiet and product-like, in the spirit of tools such as Raycast and Linear: fewer colours, fewer badges, more space.
+The site is product-like and uncluttered, in the spirit of tools such as Superhuman, Grok and Raycast: a deep near-black canvas lit by soft colour glows, crisp white type, glassy cards and one vivid accent.
 
 - **Dark first, light theme too.** It follows your system setting, or you can switch with the theme button or the ⌘K menu.
-- **Neutral surfaces, one warm accent.** Near-black (or near-white) surfaces with hairline borders. One orange accent, used sparingly: the status dot, links, focus rings and the site mark.
+- **Deep canvas, soft glows.** A near-black page (near-white in light mode) with blurred violet and coral light behind the hero and page tops.
+- **Glass cards.** Cards, windows and buttons are frosted glass with a hairline edge and a lit top rim. They lift slightly and glow on hover.
+- **One vivid accent.** Coral running into orange, used for the hero's second line, the status dot, links, focus rings, hover glows and the site mark.
 - **One spacing system.** A 1080px page width, generous section spacing and soft 12–16px corners everywhere.
-- **One type system.** Inter for words, set large and calm; a mono face only for keycaps.
+- **One type system.** Inter for words, with big, tight, confident headings; a mono face only for keycaps.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **Less decoration.** No per-section colour washes, light fans, scrolling logo strip, emoji badges or glossy multicolour icons. Company logos sit in one still row.
+- **Lively company logos.** The logos glide past on a slow loop that pauses under your pointer or keyboard focus. Each one lifts, tilts and glows on hover and does a springy bounce when clicked, on the home page and in the Journey company tabs.
+- **Less decoration.** No per-section colour washes, light fans, emoji badges or glossy multicolour icons.
 - **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
-- **Motion.** Every transition finishes within 200ms: content fades up once and pages fade in. All of it switches off when you turn on "reduce motion".
+- **Motion.** Content fades up once, pages fade in, and logos move as above. All of it switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
 
 ### Pages
 
 | Page | What's on it |
 |---|---|
-| Home | Hero, a still row of company logos, three proof numbers, journey preview, built preview, an Ask chat, kind words, and a closing call to action |
+| Home | Hero, a moving row of company logos, three proof numbers, journey preview, built preview, an Ask chat, kind words, and a closing call to action |
 | `/journey` | Company tabs with logos, a changelog by year with a year filter, off-sites, teams built from scratch, and education |
 | `/built` | Filter chips, four featured tools with product previews, and everything else |
 | `/approach` | Five rules I hire by, and how I work |
@@ -37,11 +40,14 @@ All colours are tokens at the top of `src/app/globals.css`, with one set for dar
 
 | Token | Dark | Light | Used for |
 |---|---|---|---|
-| `--canvas` | `#0a0a0b` | `#fafafa` | Page background |
-| `--surface` | `#111113` | `#ffffff` | Cards and windows |
-| `--hairline` | white 7% | black 7% | Borders and dividers |
-| `--muted` | `#a1a1a7` | `#5d5d66` | Secondary text (passes AA) |
-| `--ember` | `#ff8a3d` | `#b9510f` | The one accent (light mode is deeper so it passes AA) |
+| `--canvas` | `#060608` | `#f8f8fb` | Page background |
+| `--card-bg` | white 5.5% to 1.8% glass | white glass | Cards and logo chips |
+| `--hairline` | white 8% | ink 8% | Borders and dividers |
+| `--text` | `#fafafa` | `#0b0b10` | Body text |
+| `--muted` | `#a3a3ad` | `#55555f` | Secondary text (passes AA) |
+| `--ember` | `#ff6a55` | `#d2361f` | The one accent (light mode is deeper so it passes AA) |
+| `--grad-accent` | coral to orange | deeper coral to amber | The hero's gradient line |
+| `--glow-violet`, `--glow-coral` | soft violet and coral light | lighter versions | Background glows only, never text |
 
 Pages and sections still carry a `data-mood` attribute from the earlier design, but it no longer changes any colour.
 
