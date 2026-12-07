@@ -347,7 +347,10 @@ p {
 .spotlight {
 }
 
+/* Card icons: the same soft tint as the page icons. Cards in a list take the five page
+   colours in turn (blue, green, pink, amber, violet); a lone chip is violet. */
 .icon-chip {
+  --c: #7a5cff;
   display: inline-flex;
   height: 32px;
   width: 32px;
@@ -355,14 +358,28 @@ p {
   align-items: center;
   justify-content: center;
   border-radius: 9px;
-  border: 1px solid var(--hairline);
-  background: var(--sunk);
-  color: var(--muted);
-  transition: color var(--dur-fast) var(--ease);
+  border: 1px solid color-mix(in srgb, var(--c) 24%, transparent);
+  background: color-mix(in srgb, var(--c) 12%, var(--surface));
+  color: var(--c);
+  transition: background-color var(--dur-fast) var(--ease);
 }
+li:nth-child(5n + 1) .icon-chip { --c: #3b7bff; }
+li:nth-child(5n + 2) .icon-chip { --c: #1fae6a; }
+li:nth-child(5n + 3) .icon-chip { --c: #d6428a; }
+li:nth-child(5n + 4) .icon-chip { --c: #e0901a; }
+li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
 .group:hover .icon-chip,
 .icon-chip:hover {
-  color: var(--text);
+  background: color-mix(in srgb, var(--c) 20%, var(--surface));
+}
+.dark .icon-chip {
+  border-color: color-mix(in srgb, var(--c) 30%, transparent);
+  background: color-mix(in srgb, var(--c) 17%, var(--surface));
+  color: color-mix(in srgb, var(--c) 80%, #fff);
+}
+.dark .group:hover .icon-chip,
+.dark .icon-chip:hover {
+  background: color-mix(in srgb, var(--c) 26%, var(--surface));
 }
 
 /* Keycaps: flat, 6px radius, mono 12px. In the components layer so `hidden` and other utilities win. */
@@ -521,6 +538,23 @@ p {
   border-color: color-mix(in srgb, var(--c, var(--muted)) 30%, transparent);
   background: color-mix(in srgb, var(--c, var(--muted)) 18%, var(--surface));
   color: color-mix(in srgb, var(--c, var(--muted)) 80%, #fff);
+}
+/* No theme class yet (scripts off): follow the system. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .icon-chip {
+    border-color: color-mix(in srgb, var(--c) 30%, transparent);
+    background: color-mix(in srgb, var(--c) 17%, var(--surface));
+    color: color-mix(in srgb, var(--c) 80%, #fff);
+  }
+  :root:not(.light) .group:hover .icon-chip,
+  :root:not(.light) .icon-chip:hover {
+    background: color-mix(in srgb, var(--c) 26%, var(--surface));
+  }
+  :root:not(.light) .app-icon {
+    border-color: color-mix(in srgb, var(--c, var(--muted)) 30%, transparent);
+    background: color-mix(in srgb, var(--c, var(--muted)) 18%, var(--surface));
+    color: color-mix(in srgb, var(--c, var(--muted)) 80%, #fff);
+  }
 }
 .app-icon-glyph {
   position: relative;
