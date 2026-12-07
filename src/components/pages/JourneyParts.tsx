@@ -20,6 +20,10 @@ export function CompanyTabs() {
     refs.current[n]?.focus();
   };
   const w = work[active];
+  const rs = roles(w.org);
+  const one = rs.length === 1 ? rs[0] : null;
+  // a role shared by two companies (the agency years) says so, so each card stays accurate
+  const shared = one && one.org.includes(" · ") ? `${jp.sharedRole} ${one.org.replace(" · ", " and ")}, ${one.years}` : null;
   return (
     <div className="reveal">
       <div role="tablist" aria-label={jp.companiesTitle} className="-mx-1 flex flex-wrap gap-1">
@@ -43,27 +47,51 @@ export function CompanyTabs() {
               i === active ? "bg-surface text-text ring-1 ring-hairline-strong" : "text-muted hover:text-text"
             }`}
           >
-            <CompanyLogo name={c.org} tint={c.color} className="logo-live h-6 w-6 text-[11px]" />
+            <CompanyLogo name={c.org} tint={c.color} mark={c.mark} className="logo-live h-6 w-6 text-[10px]" />
             {c.org}
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="card mt-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="t-card flex items-center gap-3">
-            <CompanyLogo name={w.org} tint={w.color} className="h-10 w-10 text-[16px]" />
-            {w.org}
-          </p>
-          <p className="t-label tnum">{w.years}</p>
+      <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="card mt-4 md:p-8!">
+        {/* header: who, what, when */}
+        <div className="flex items-start gap-4">
+          <CompanyLogo name={w.org} tint={w.color} mark={w.mark} className="h-12 w-12 text-[16px]" />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <p className="t-card">{w.org}</p>
+              <span className="tnum rounded-full border border-hairline px-2.5 py-0.5 t-small text-muted">{w.years}</span>
+            </div>
+            <p className="mt-1 t-small text-muted">{w.role}</p>
+          </div>
         </div>
-        <ol className="mt-4 space-y-3 border-l border-hairline pl-4">
-          {roles(w.org).map((r) => (
-            <li key={r.title + r.years}>
-              <p className="t-label tnum">{r.years}</p>
-              <p className="mt-1 text-text">{r.title}</p>
-            </li>
-          ))}
-        </ol>
+        {one ? (
+          // one role: what the work was, without repeating the title
+          <div className="mt-6 border-t border-hairline pt-6">
+            {shared && <p className="t-label mb-2">{shared}</p>}
+            <p className="max-w-[68ch] text-text">{one.text}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {one.tags.map((t) => (
+                <li key={t} className="rounded-full border border-hairline bg-sunk px-2.5 py-0.5 t-small text-muted">{t}</li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          // several roles: the climb, newest first
+          <div className="mt-6 border-t border-hairline pt-6">
+            <p className="t-label">{jp.rolesLabel}</p>
+            <ol className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {rs.map((r) => (
+                <li key={r.title + r.years} className="border-l-2 pl-3" style={{ borderColor: r.current ? w.color : "var(--hairline-strong)" }}>
+                  <p className="flex items-center gap-2 t-label tnum">
+                    {r.years}
+                    {r.current && <span className="rounded-full px-1.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: w.color, background: `color-mix(in srgb, ${w.color} 14%, transparent)` }}>{jp.nowLabel}</span>}
+                  </p>
+                  <p className="mt-1 text-text">{r.title}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     </div>
   );
