@@ -661,6 +661,13 @@ export const ask = {
       link: { label: "Open Built", href: "/built" },
     },
     {
+      q: "What bots does he run?",
+      mood: "excited",
+      steps: ["Opening Built", "Checking automations"],
+      a: "A Gem screening agent that scores new applicants each morning, an inbox priority bot, a referrals screening bot for Slack, a daily screening report and a candidate assignment tracker. He also rolled out time off in Slack with Calamari. They draft and he approves, so nothing sends on its own.",
+      link: { label: "See the bots", href: "/built" },
+    },
+    {
       q: "How does he hire?",
       mood: "thinking",
       steps: ["Reading Approach"],
