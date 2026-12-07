@@ -75,7 +75,7 @@ The site has one mascot, **Ollie the owl**. It only appears where it does a job,
 |---|---|
 | Home hero | Sits on top of the command window. Its eyes follow your cursor |
 | Home Ask chat | Shown in the chat header. Its mood changes with each question: happy, shocked, cool, thinking, wink |
-| Corner companion | Appears once the hero scrolls away. It reacts to the section in view or the page you're on, and each click gives a new reaction |
+| Corner companion | Appears once the hero scrolls away. Its mood changes with the section in view or the page you're on. Its speech bubble only appears when you click or tap it, so it never covers the page, and each click gives a new reaction |
 
 Ollie has 12 moods: happy, excited, wink, love, shocked, sleepy, thinking, proud, dizzy, curious, laughing and cool. Each changes the drawing, not an emoji badge.
 
