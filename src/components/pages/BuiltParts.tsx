@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowRightLeft, ArrowUpRight, BookOpen, Bot, Braces, ChartLine, Compass, FileText, Flame, Gauge, Kanban, Network, ScanSearch, Send, Sparkles } from "lucide-react";
+import { ArrowRightLeft, ArrowUpRight, BookOpen, Bot, Braces, CalendarDays, ChartLine, ClipboardCheck, Compass, FileText, Flame, Gauge, Inbox, Kanban, ListFilter, MessageSquare, Network, Scale, ScanSearch, Send, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { builtPage as bp, ui, type BuiltCategory, type PanelKey } from "@/content";
 import { CandidateBoard, PayrollPanel, SourcingPanel, TrialPanel } from "../ui/Panels";
 
 const panelFor: Record<PanelKey, () => React.ReactElement> = { board: CandidateBoard, sourcing: SourcingPanel, trial: TrialPanel, payroll: PayrollPanel };
-const iconFor: Record<string, typeof Kanban> = { kanban: Kanban, file: FileText, book: BookOpen, compass: Compass, send: Send, gauge: Gauge, network: Network, sparkles: Sparkles, handover: ArrowRightLeft, xray: ScanSearch, braces: Braces, bot: Bot, chart: ChartLine, flame: Flame };
+const iconFor: Record<string, typeof Kanban> = { kanban: Kanban, file: FileText, book: BookOpen, compass: Compass, send: Send, gauge: Gauge, network: Network, sparkles: Sparkles, handover: ArrowRightLeft, xray: ScanSearch, braces: Braces, bot: Bot, chart: ChartLine, flame: Flame, filter: ListFilter, inbox: Inbox, message: MessageSquare, clipboard: ClipboardCheck, calendar: CalendarDays, scale: Scale };
 
 /** Filter chips, featured tools with their product panels, then a compact grid for the rest. */
 export function BuiltBrowser() {
