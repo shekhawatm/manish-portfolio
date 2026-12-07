@@ -78,12 +78,12 @@ export function OllieCompanion() {
         visible ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      {/* On phones and tablets the bubble would cover card text, so it shows only when Ollie is tapped. */}
-      {line && (
+      {/* The bubble would cover card text, so it shows only when Ollie is tapped. Scrolling still changes his mood. */}
+      {line && fromClick && (
         <p
           key={line}
-          role={fromClick ? "status" : undefined}
-          className={`bubble-in absolute bottom-8 right-[calc(100%+8px)] lg:bottom-10 w-max max-w-[200px] ${fromClick ? "" : "hidden lg:block"} rounded-xl border border-hairline bg-surface px-3 py-2 t-small text-text shadow-[var(--shadow-panel)]`}
+          role="status"
+          className={`bubble-in absolute bottom-8 right-[calc(100%+8px)] lg:bottom-10 w-max max-w-[200px] rounded-xl border border-hairline bg-surface px-3 py-2 t-small text-text shadow-[var(--shadow-panel)]`}
         >
           {line}
         </p>
