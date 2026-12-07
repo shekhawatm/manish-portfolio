@@ -44,9 +44,9 @@ export default function JourneyPage() {
         <div>
           <div>
             <BlockTitle id="teams" title={jp.teamsTitle} lead={jp.teamsLead} />
-            <ul className="reveal mt-6 flex flex-wrap gap-2">
+            <ul className="reveal mt-6 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
               {jp.teams.map((t) => (
-                <li key={t} className="rounded-lg border border-hairline bg-surface px-3 py-2 t-small text-text">
+                <li key={t} className="text-text">
                   {t}
                 </li>
               ))}
