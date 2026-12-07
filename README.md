@@ -9,14 +9,14 @@ Personal portfolio of Manish Shekhawat, Head of Recruiting & Culture at Fireflie
 The site is product-like and uncluttered, in the spirit of tools such as Superhuman, Grok and Raycast: a deep near-black canvas lit by soft colour glows, crisp white type, glassy cards and one vivid accent.
 
 - **Dark first, light theme too.** It follows your system setting, or you can switch with the theme button or the ⌘K menu.
-- **Deep canvas, soft glows.** A near-black page (near-white in light mode) with blurred violet and coral light behind the hero and page tops.
+- **Deep canvas, soft glows.** A near-black page (a soft lavender white in light mode) lit by blurred violet, coral and orange light. A gentle wash stays behind the whole page as you scroll, and each home section gets one soft pool of colour on alternating sides.
 - **Glass cards.** Cards, windows and buttons are frosted glass with a hairline edge and a lit top rim. They lift slightly and glow on hover.
 - **One vivid accent.** Coral running into orange, used for the hero's second line, the status dot, links, focus rings, hover glows and the site mark.
-- **One spacing system.** A 1080px page width, generous section spacing and soft 12–16px corners everywhere.
+- **One spacing system.** A 1080px page width, calm section spacing and soft 12–16px corners everywhere.
 - **One type system.** Inter for words, with big, tight, confident headings; a mono face only for keycaps.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - **Lively company logos.** The logos glide past on a slow loop that pauses under your pointer or keyboard focus. Each one lifts, tilts and glows on hover and does a springy bounce when clicked, on the home page and in the Journey company tabs.
-- **Less decoration.** No per-section colour washes, light fans, emoji badges or glossy multicolour icons.
+- **Less decoration.** No light fans, streaks, emoji badges or glossy multicolour icons. Colour comes only from soft background light.
 - **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
 - **Motion.** Content fades up once, pages fade in, and logos move as above. All of it switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
@@ -55,16 +55,17 @@ All colours are tokens at the top of `src/app/globals.css`, with one set for dar
 
 | Token | Dark | Light | Used for |
 |---|---|---|---|
-| `--canvas` | `#060608` | `#f8f8fb` | Page background |
+| `--canvas` | `#060608` | `#f7f6fb` | Page background |
 | `--card-bg` | white 5.5% to 1.8% glass | white glass | Cards and logo chips |
 | `--hairline` | white 8% | ink 8% | Borders and dividers |
 | `--text` | `#fafafa` | `#0b0b10` | Body text |
 | `--muted` | `#a3a3ad` | `#55555f` | Secondary text (passes AA) |
 | `--ember` | `#ff6a55` | `#d2361f` | The one accent (light mode is deeper so it passes AA) |
 | `--grad-accent` | coral to orange | deeper coral to amber | The hero's gradient line |
-| `--glow-violet`, `--glow-coral` | soft violet and coral light | lighter versions | Background glows only, never text |
+| `--glow-violet`, `--glow-coral`, `--glow-orange` | soft violet, coral and orange light | slightly stronger, so the colour shows on white | Background glows only, never text |
+| `--ambient` | 0.75 | 1 | Strength of the page-long colour wash |
 
-Pages and sections still carry a `data-mood` attribute from the earlier design, but it no longer changes any colour.
+Home sections carry a `data-mood` attribute that picks their soft background light: `teal` and `violet` give violet, `green` gives orange, `plum` gives coral.
 
 ## Mascots
 
