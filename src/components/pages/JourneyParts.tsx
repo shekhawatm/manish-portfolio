@@ -77,7 +77,7 @@ export function Changelog() {
 
   return (
     <div>
-      <div className="sticky top-16 z-10 -mx-4 border-b border-hairline bg-canvas/85 px-4 py-2 backdrop-blur-xl md:-mx-6 md:px-6">
+      <div className="sticky top-16 z-10 -mx-4 border-b border-hairline bg-canvas px-4 py-2 md:-mx-6 md:px-6">
         <div role="group" aria-label={jp.filterLabel} className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {[null, ...years].map((y) => (
             <button
