@@ -4,27 +4,25 @@ Personal portfolio of Manish Shekhawat, Head of Recruiting & Culture at Fireflie
 
 **Live site: [manish-portfolio-sepia.vercel.app](https://manish-portfolio-sepia.vercel.app)**
 
-## What's new: a calm, product-style redesign
+## What's new: seamless and clutter-free
 
-The site was rebuilt to be quiet, confident and consistent, with one idea per screen.
+The site was redesigned to feel quiet and product-like, in the spirit of tools such as Raycast and Linear: fewer colours, fewer badges, more space.
 
 - **Dark first, light theme too.** It follows your system setting, or you can switch with the theme button or the ⌘K menu.
-- **One accent colour, violet.** It appears only on links, the main buttons, key numbers and focus rings.
-- **One spacing system.** An 8px scale, a 1120px page width, and the same section rhythm on every page.
-- **One type system.** Geist for words, Geist Mono for numbers, dates and keycaps.
+- **Neutral surfaces, one warm accent.** Near-black (or near-white) surfaces with hairline borders. One orange accent, used sparingly: the status dot, links, focus rings and the site mark.
+- **One spacing system.** A 1080px page width, generous section spacing and soft 12–16px corners everywhere.
+- **One type system.** Inter for words, set large and calm; a mono face only for keycaps.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **A colour for every page and section.** Each subpage and each home section has its own colour, in both dark and light mode. It tints links, numbers and cards, so the site shifts colour as you move through it. More in [Colours](#colours) below.
+- **Less decoration.** No per-section colour washes, light fans, scrolling logo strip, emoji badges or glossy multicolour icons. Company logos sit in one still row.
 - **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. More in [Mascots](#mascots) below.
-- **Real company logos.** The home company wall and the Journey company tabs show each company's official logo on a white app tile. More in [Company logos](#company-logos) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
-- **Motion.** Gentle and once only: content fades up, numbers count up, and pages fade in 200ms. All of it switches off when you turn on "reduce motion".
-- **Accessibility and SEO.** On the live site, Lighthouse scores 98–100 for performance and 100 for accessibility, best practices and SEO.
+- **Motion.** Every transition finishes within 200ms: content fades up once and pages fade in. All of it switches off when you turn on "reduce motion".
 
 ### Pages
 
 | Page | What's on it |
 |---|---|
-| Home | Hero, a company logo wall, three proof numbers, journey preview, built preview, an Ask chat, kind words, and a closing call to action |
+| Home | Hero, a still row of company logos, three proof numbers, journey preview, built preview, an Ask chat, kind words, and a closing call to action |
 | `/journey` | Company tabs with logos, a changelog by year with a year filter, off-sites, teams built from scratch, and education |
 | `/built` | Filter chips, four featured tools with product previews, and everything else |
 | `/approach` | Five rules I hire by, and how I work |
@@ -35,30 +33,17 @@ The site was rebuilt to be quiet, confident and consistent, with one idea per sc
 
 ## Colours
 
-The violet accent is the base. On top of it, each page and each home section has its own colour, called its mood. The mood tints:
+All colours are tokens at the top of `src/app/globals.css`, with one set for dark mode and one for light.
 
-- links, key numbers and focus rings
-- a soft glow that rises from the top of each home section
-- cards, which are lit from the top in that colour
-- the header band on each subpage, with diagonal light streaks
+| Token | Dark | Light | Used for |
+|---|---|---|---|
+| `--canvas` | `#0a0a0b` | `#fafafa` | Page background |
+| `--surface` | `#111113` | `#ffffff` | Cards and windows |
+| `--hairline` | white 7% | black 7% | Borders and dividers |
+| `--muted` | `#a1a1a7` | `#5d5d66` | Secondary text (passes AA) |
+| `--ember` | `#ff8a3d` | `#b9510f` | The one accent (light mode is deeper so it passes AA) |
 
-Dark mode uses rich tints. Light mode uses soft pastels with deeper text colours, so every colour passes AA contrast.
-
-| Where | Mood |
-|---|---|
-| Home: Proof | Blue |
-| Home: Journey | Teal |
-| Home: Built | Green |
-| Home: Ask | Violet |
-| Home: Kind words | Plum |
-| Home: Contact | Amber |
-| `/journey` | Blue |
-| `/built` | Green |
-| `/approach` | Plum |
-| `/praise` | Amber |
-| `/hello` | Violet |
-
-**To change it:** set `data-mood` on the section or the page's `<main>` to violet, blue, teal, green, plum or amber. The colours themselves are under "Colour moods" in `src/app/globals.css`.
+Pages and sections still carry a `data-mood` attribute from the earlier design, but it no longer changes any colour.
 
 ## Mascots
 
@@ -66,11 +51,11 @@ The site has one mascot, **Ollie the owl**. It only appears where it does a job,
 
 | Where | What Ollie does |
 |---|---|
-| Home hero | Sits on top of the command window. Its eyes follow your cursor, and it shows a 😊 badge |
-| Home Ask chat | Shown in the chat header. Its mood changes with each question: 😊 happy, 😮 shocked, 😎 cool, 🤔 thinking, 😉 wink |
-| Corner companion | Appears once the hero scrolls away. It reacts to the section in view or the page you're on, and each click gives a new reaction. Every speech bubble starts with the emoji for its mood |
+| Home hero | Sits on top of the command window. Its eyes follow your cursor |
+| Home Ask chat | Shown in the chat header. Its mood changes with each question: happy, shocked, cool, thinking, wink |
+| Corner companion | Appears once the hero scrolls away. It reacts to the section in view or the page you're on, and each click gives a new reaction |
 
-All 12 moods: 😊 happy, 🤩 excited, 😉 wink, 😍 love, 😮 shocked, 😴 sleepy, 🤔 thinking, 🥳 proud, 😵‍💫 dizzy, 🧐 curious, 😂 laughing, 😎 cool.
+Ollie has 12 moods: happy, excited, wink, love, shocked, sleepy, thinking, proud, dizzy, curious, laughing and cool. Each changes the drawing, not an emoji badge.
 
 All mascot motion stops when "reduce motion" is on.
 
@@ -78,7 +63,6 @@ All mascot motion stops when "reduce motion" is on.
 
 - **Hero mood:** `ollie.spots` in `src/content.ts`.
 - **Mood for each Ask question:** `mood` on each question in `ask.threads`.
-- **Emoji for each mood:** `moodEmoji`.
 - **Lines and click reactions:** `ollie`.
 - **The drawing:** `src/components/ui/Owl.tsx`.
 
