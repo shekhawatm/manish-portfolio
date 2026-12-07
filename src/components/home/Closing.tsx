@@ -5,9 +5,7 @@ import { CopyEmail } from "../ui/CopyEmail";
 
 export function Closing() {
   return (
-    <section id="contact" data-mood="amber" aria-labelledby="contact-title" className="section mood-wash relative overflow-hidden border-t border-hairline">
-      <div className="light-fan !top-auto !bottom-[-30%] !h-[700px] !opacity-70" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
+    <section id="contact" data-mood="amber" aria-labelledby="contact-title" className="section relative overflow-hidden border-t border-hairline">
       <div className="container-x relative text-center">
         <h2 id="contact-title" className="reveal t-h2">
           {closing.title}

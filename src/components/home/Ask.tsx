@@ -8,8 +8,8 @@ import { type Mood, Owl } from "../ui/Owl";
 import { SectionHeader } from "../ui/SectionHeader";
 
 /**
- * A chat window in the style of an AI chat app, layered over a second window for
- * depth. Questions on the left; the answer shows the steps taken, then the reply.
+ * A chat window in the style of an AI chat app.
+ * Questions on the left; the answer shows the steps taken, then the reply.
  */
 export function Ask() {
   const [i, setI] = useState(0);
@@ -20,18 +20,7 @@ export function Ask() {
       <div className="container-x">
         <SectionHeader id="ask" title={ask.title} lead={ask.lead} />
 
-        <div className="reveal panel-in relative mt-12 md:mt-16 md:pl-10 md:pt-10">
-          {/* the layer behind: a dimmed window, offset up and left */}
-          <div className="window absolute inset-0 hidden origin-top-left scale-[0.96] opacity-50 md:block md:-translate-x-10 md:-translate-y-10" aria-hidden="true">
-            <div className="flex h-11 items-center gap-3 border-b border-hairline bg-surface px-4">
-              <span className="flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
-                <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
-                <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
-              </span>
-              <span className="t-small text-muted">{ask.backTitle}</span>
-            </div>
-          </div>
+        <div className="reveal relative mt-10 md:mt-12">
 
           {/* the chat window */}
           <div className="window relative grid grid-cols-[minmax(0,1fr)] md:grid-cols-[240px_minmax(0,1fr)]">

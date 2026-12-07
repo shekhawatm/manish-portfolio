@@ -1,10 +1,10 @@
-import { ArrowRight, ArrowUpRight, Braces, FileText, ScanSearch, Search, Wallet } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bot, Braces, FileText, ScanSearch, Search, Wallet } from "lucide-react";
 import Link from "next/link";
 import { builtPreview as b, builtPage, ui } from "@/content";
 import { CandidateBoard } from "../ui/Panels";
 import { SectionHeader } from "../ui/SectionHeader";
 
-const icons = { search: Search, wallet: Wallet, file: FileText } as const;
+const icons = { search: Search, wallet: Wallet, file: FileText, bot: Bot } as const;
 const liveIcons = { xray: ScanSearch, braces: Braces } as const;
 
 export function BuiltPreview() {

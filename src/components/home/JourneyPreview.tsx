@@ -33,7 +33,7 @@ export function JourneyPreview() {
               <Globe2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </span>
             <p className="t-label mt-6">{j.reachLabel}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
               {j.regions.map((r) => (
                 <li key={r} className="mood-chip">
                   {r}
