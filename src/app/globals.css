@@ -6,49 +6,43 @@
 
 /* ---------------------------------------------------------------------------
    TOKENS. Everything on the site is built from these; nothing ad hoc.
-   Spacing uses Tailwind's 4px steps only at: 1 2 3 4 6 8 12 16 24 32
-   (4 8 12 16 24 32 48 64 96 128 px).
+   Calm and product-like: near-black neutrals, hairline borders, one warm
+   accent (orange) used sparingly, soft 12–16px radii, motion under 200ms.
    --------------------------------------------------------------------------- */
 :root {
   /* colour, dark */
-  --canvas: #07080a;
-  --card-bg: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.015));
-  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
-  --nav-bg: linear-gradient(137deg, rgb(17 18 20 / 0.75), rgb(12 13 15 / 0.9));
-  --nav-shadow: inset 0 1px 1px rgb(255 255 255 / 0.12), 0 12px 32px -16px rgb(0 0 0 / 0.8);
-  --btn-bg: #e6e6e6;
-  --btn-ink: #2f3031;
-  --btn-shadow: 0 0 0 2px rgb(0 0 0 / 0.5), 0 0 14px rgb(255 255 255 / 0.19), inset 0 -1px 0.4px rgb(0 0 0 / 0.2), inset 0 1px 0.4px #fff;
-  --key-top: #1c1d20;
-  --key-bottom: #131416;
-  --key-shine: rgb(255 255 255 / 0.08);
-  --fan-a: rgb(140 118 255 / 0.5);
-  --fan-b: rgb(90 110 255 / 0.32);
-  --fan-opacity: 1;
-  --surface: #121214;
-  --sunk: #0e0e10;
-  --hairline: rgb(255 255 255 / 0.08);
-  --hairline-strong: rgb(255 255 255 / 0.14);
+  --canvas: #0a0a0b;
+  --surface: #111113;
+  --sunk: #0d0d0f;
+  --raised: #161618;
+  --hairline: rgb(255 255 255 / 0.07);
+  --hairline-strong: rgb(255 255 255 / 0.12);
   --text: #ededee;
-  --muted: #9a9aa1;
-  --faint: #66666d; /* hairline-level only: never used for text, it is below AA */
-  /* one accent: violet (the token keeps its old name, ember) */
-  --ember: #a594ff;
-  --on-ember: #0d0a24;
-  --ember-soft: rgb(165 148 255 / 0.12);
-  --ember-ring: rgb(165 148 255 / 0.5);
+  --muted: #a1a1a7;
+  --faint: #5c5c63; /* hairline-level only: never used for text, it is below AA */
+  --card-bg: var(--surface);
+  --card-shadow: none;
+  --nav-bg: rgb(10 10 11 / 0.9);
+  --btn-bg: #ededee;
+  --btn-ink: #0a0a0b;
+  --key-bg: #18181b;
+  /* one accent: warm orange (the token keeps its old name, ember) */
+  --ember: #ff8a3d;
+  --on-ember: #1a0d03;
+  --ember-soft: rgb(255 138 61 / 0.1);
+  --ember-ring: rgb(255 138 61 / 0.45);
   /* illustration-only colours (never UI chrome) */
-  --ill-ember: #9b8cff;
-  --ill-teal: #5fbfb1;
+  --ill-ember: #ff8a3d;
+  --ill-teal: #8a8a92;
   --ill-gold: #e6b450;
-  --ill-line: rgb(255 255 255 / 0.22);
+  --ill-line: rgb(255 255 255 / 0.2);
   --ill-fill: #18181b;
-  --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.04) inset, 0 24px 64px -24px rgb(0 0 0 / 0.7);
+  --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.03) inset, 0 24px 48px -28px rgb(0 0 0 / 0.8);
 
-  /* motion */
-  --dur-fast: 200ms;
-  --dur-base: 320ms;
-  --dur-slow: 600ms;
+  /* motion: everything finishes inside 200ms */
+  --dur-fast: 120ms;
+  --dur-base: 160ms;
+  --dur-slow: 200ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: dark;
@@ -57,72 +51,60 @@
 /* No-JS fallback: follow the system. */
 @media (prefers-color-scheme: light) {
   :root:not(.dark) {
-    --canvas: #fafaf8;
-    --card-bg: #ffffff;
-    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-    --nav-bg: linear-gradient(137deg, rgb(255 255 255 / 0.78), rgb(250 250 248 / 0.9));
-    --nav-shadow: inset 0 1px 1px #fff, 0 12px 32px -18px rgb(0 0 0 / 0.25);
-    --btn-bg: #18181b;
-    --btn-ink: #ffffff;
-    --btn-shadow: 0 0 0 1px rgb(0 0 0 / 0.9), inset 0 1px 0.4px rgb(255 255 255 / 0.25), 0 6px 16px -8px rgb(0 0 0 / 0.5);
-    --key-top: #ffffff;
-    --key-bottom: #f1f1ee;
-    --key-shine: #ffffff;
-    --fan-a: rgb(124 108 240 / 0.3);
-    --fan-b: rgb(90 110 255 / 0.14);
-    --fan-opacity: 0.9;
+    --canvas: #fafafa;
     --surface: #ffffff;
-    --sunk: #f3f3f0;
-    --hairline: rgb(0 0 0 / 0.08);
-    --hairline-strong: rgb(0 0 0 / 0.14);
-    --text: #131315;
-    --muted: #5f5f66;
-    --faint: #a1a1a8;
-    --ember: #5b46d6; /* darker ember so text and buttons pass AA on white */
+    --sunk: #f4f4f5;
+    --raised: #ffffff;
+    --hairline: rgb(0 0 0 / 0.07);
+    --hairline-strong: rgb(0 0 0 / 0.12);
+    --text: #111113;
+    --muted: #5d5d66;
+    --faint: #b4b4bb;
+    --card-bg: var(--surface);
+    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+    --nav-bg: rgb(250 250 250 / 0.9);
+    --btn-bg: #111113;
+    --btn-ink: #ffffff;
+    --key-bg: #ffffff;
+    --ember: #b9510f; /* deeper orange so text and links pass AA on white */
     --on-ember: #ffffff;
-    --ember-soft: rgb(91 70 214 / 0.08);
-    --ember-ring: rgb(91 70 214 / 0.45);
-    --ill-ember: #7c6cf0;
-    --ill-teal: #2f8f83;
+    --ember-soft: rgb(234 106 26 / 0.08);
+    --ember-ring: rgb(185 81 15 / 0.4);
+    --ill-ember: #ea6a1a;
+    --ill-teal: #8a8a92;
     --ill-gold: #c7922c;
-    --ill-line: rgb(0 0 0 / 0.2);
+    --ill-line: rgb(0 0 0 / 0.18);
     --ill-fill: #ffffff;
-    --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -28px rgb(0 0 0 / 0.22);
+    --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -30px rgb(0 0 0 / 0.18);
     color-scheme: light;
   }
 }
 :root.light {
-  --canvas: #fafaf8;
-  --card-bg: #ffffff;
-  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-  --nav-bg: linear-gradient(137deg, rgb(255 255 255 / 0.78), rgb(250 250 248 / 0.9));
-  --nav-shadow: inset 0 1px 1px #fff, 0 12px 32px -18px rgb(0 0 0 / 0.25);
-  --btn-bg: #18181b;
-  --btn-ink: #ffffff;
-  --btn-shadow: 0 0 0 1px rgb(0 0 0 / 0.9), inset 0 1px 0.4px rgb(255 255 255 / 0.25), 0 6px 16px -8px rgb(0 0 0 / 0.5);
-  --key-top: #ffffff;
-  --key-bottom: #f1f1ee;
-  --key-shine: #ffffff;
-  --fan-a: rgb(124 108 240 / 0.3);
-  --fan-b: rgb(90 110 255 / 0.14);
-  --fan-opacity: 0.9;
+  --canvas: #fafafa;
   --surface: #ffffff;
-  --sunk: #f3f3f0;
-  --hairline: rgb(0 0 0 / 0.08);
-  --hairline-strong: rgb(0 0 0 / 0.14);
-  --text: #131315;
-  --muted: #5f5f66;
-  --faint: #a1a1a8;
-  --ember: #5b46d6;
+  --sunk: #f4f4f5;
+  --raised: #ffffff;
+  --hairline: rgb(0 0 0 / 0.07);
+  --hairline-strong: rgb(0 0 0 / 0.12);
+  --text: #111113;
+  --muted: #5d5d66;
+  --faint: #b4b4bb;
+  --card-bg: var(--surface);
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+  --nav-bg: rgb(250 250 250 / 0.9);
+  --btn-bg: #111113;
+  --btn-ink: #ffffff;
+  --key-bg: #ffffff;
+  --ember: #b9510f;
   --on-ember: #ffffff;
-  --ember-soft: rgb(91 70 214 / 0.08);
-  --ember-ring: rgb(91 70 214 / 0.45);
-  --ill-ember: #7c6cf0;
-  --ill-teal: #2f8f83;
+  --ember-soft: rgb(234 106 26 / 0.08);
+  --ember-ring: rgb(185 81 15 / 0.4);
+  --ill-ember: #ea6a1a;
+  --ill-teal: #8a8a92;
   --ill-gold: #c7922c;
-  --ill-line: rgb(0 0 0 / 0.2);
+  --ill-line: rgb(0 0 0 / 0.18);
   --ill-fill: #ffffff;
-  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -28px rgb(0 0 0 / 0.22);
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -30px rgb(0 0 0 / 0.18);
   color-scheme: light;
 }
 
@@ -139,7 +121,7 @@
   --color-on-ember: var(--on-ember);
   --color-ember-soft: var(--ember-soft);
 
-  /* Older names, mapped onto the new palette until every page is rebuilt (step 3). */
+  /* Older names, mapped onto the palette. */
   --color-paper: var(--canvas);
   --color-paper-2: var(--sunk);
   --color-card: var(--surface);
@@ -152,16 +134,16 @@
   --color-gold: var(--ill-gold);
   --color-butter: var(--ill-gold);
   --color-butter-soft: var(--sunk);
-  --font-serif: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ---------- Base ---------- */
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 104px;
+  scroll-padding-top: 96px;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -174,6 +156,7 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -190,6 +173,7 @@ body {
   :focus-visible {
     outline: 2px solid var(--ember);
     outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 h1,
@@ -204,7 +188,7 @@ p {
 /* ---------- Layout ---------- */
 .container-x {
   width: 100%;
-  max-width: 1168px; /* 1120 content + 2 x 24 gutters */
+  max-width: 1128px; /* 1080 content + 2 x 24 gutters */
   margin-inline: auto;
   padding-inline: 16px;
 }
@@ -214,74 +198,73 @@ p {
   }
 }
 .section {
-  padding-block: 48px;
+  padding-block: 64px;
 }
 @media (min-width: 768px) {
-  .section {
-    padding-block: 64px;
-  }
-}
-@media (min-width: 1024px) {
   .section {
     padding-block: 96px;
   }
 }
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 112px;
+  }
+}
 .measure {
-  max-width: 62ch;
+  max-width: 60ch;
 }
 
 /* ---------- Type scale ---------- */
 .t-hero {
   font-size: 44px;
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 .t-h2 {
   font-size: 32px;
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 .t-card {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
 }
 @media (min-width: 1024px) {
   .t-hero {
-    font-size: 72px;
+    font-size: 76px;
   }
   .t-h2 {
-    font-size: 44px;
+    font-size: 48px;
   }
   .t-card {
-    font-size: 20px;
+    font-size: 18px;
   }
 }
 .t-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.4;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .t-small {
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .tnum {
   font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Components ---------- */
-/* Cards: a whisper of white on the canvas, a hairline edge and a lit top edge. */
+/* Cards: a flat surface, a hairline edge, a soft 16px radius. */
 .card {
   position: relative;
   isolation: isolate;
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1px solid var(--hairline);
   background: var(--card-bg);
   box-shadow: var(--card-shadow);
@@ -293,59 +276,38 @@ p {
   }
 }
 .lift {
-  transition: transform var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lift:hover {
-    transform: translateY(-2px);
-  }
+  transition: border-color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
 }
 .lift:hover {
   border-color: var(--hairline-strong);
+  background: var(--raised);
 }
 
-/* Spotlight border: follows the pointer (set by Enhancements.tsx), pointer devices only. */
-@media (hover: hover) {
-  .spotlight::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), var(--ember-ring), transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    opacity: 0;
-    transition: opacity var(--dur-base) var(--ease);
-    pointer-events: none;
-    z-index: 1;
-  }
-  .spotlight:hover::before {
-    opacity: 1;
-  }
+/* Kept as a hook on cards; the pointer glow is gone, so it adds nothing visual. */
+.spotlight {
 }
 
 .icon-chip {
   display: inline-flex;
-  height: 36px;
-  width: 36px;
+  height: 32px;
+  width: 32px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 9px;
   border: 1px solid var(--hairline);
-  background: var(--surface);
+  background: var(--sunk);
   color: var(--muted);
   transition: color var(--dur-fast) var(--ease);
 }
 .group:hover .icon-chip,
 .icon-chip:hover {
-  color: var(--ember);
+  color: var(--text);
 }
 
-/* Keycaps: rounded 6px, mono 12px, lit from above like a real key. */
-.keycap {
+/* Keycaps: flat, 6px radius, mono 12px. In the components layer so `hidden` and other utilities win. */
+@layer components {
+  .keycap {
   display: inline-flex;
   min-width: 22px;
   height: 22px;
@@ -354,211 +316,124 @@ p {
   padding: 0 6px;
   border-radius: 6px;
   border: 1px solid var(--hairline-strong);
-  border-bottom-width: 2px;
-  background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
-  box-shadow: inset 0 1px 0 var(--key-shine);
+  background: var(--key-bg);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1;
   color: var(--muted);
+  }
 }
 
-/* Floating nav: a card that hovers 16px below the top edge. */
+/* Top bar: full width, blurred, a hairline under it once you scroll. */
 .float-nav {
-  border-radius: 16px;
-  border: 1px solid var(--hairline);
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition: background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.float-nav.is-scrolled {
+  border-bottom-color: var(--hairline);
   background: var(--nav-bg);
-  box-shadow: var(--nav-shadow);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
-/* Glossy primary button: light on dark, dark on light, lit from above. */
+/* Primary button: light on dark, dark on light. No gloss. */
 @layer components {
-.btn-gloss {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 10px;
-  background: var(--btn-bg);
-  color: var(--btn-ink);
-  font-weight: 600;
-  box-shadow: var(--btn-shadow);
-  transition: filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
-}
-.btn-gloss:hover {
-  filter: brightness(1.06);
-}
-.btn-gloss:active {
-  transform: translateY(1px);
-}
+  .btn-gloss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font-weight: 500;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  .btn-gloss:hover {
+    opacity: 0.88;
+  }
+  /* Secondary button: hairline outline. */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--hairline-strong);
+    color: var(--text);
+    font-weight: 500;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+  .btn-ghost:hover {
+    background: var(--surface);
+  }
 }
 
-/* App-style icon tiles (dock and command window): flat colour, soft top shine. */
+/* Letter tile for a company without a logo: neutral, quiet. */
 .app-tile {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 28%;
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 8px 20px -10px rgb(0 0 0 / 0.7);
+  border-radius: 26%;
+  border: 1px solid var(--hairline-strong);
+  background: var(--raised) !important;
+  color: var(--muted);
 }
 
-/* A company logo on a white app tile, with the same lit edge as .app-tile. */
+/* A company logo on a white tile with a hairline edge. */
 .logo-tile {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 28%;
+  border-radius: 26%;
   background: #fff;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06) inset, 0 8px 20px -10px rgb(0 0 0 / 0.55);
+  box-shadow: 0 0 0 1px var(--hairline-strong);
 }
 /* padding on the image: a % padding on the tile would be measured against its parent */
 .logo-tile-pad > img {
   padding: 16%;
 }
 
-/* ---------- Colour moods ----------
-   A section or page sets data-mood. It tints the accent (links, numbers, rings), washes
-   the section in its colour, and lights the cards from the top. Ink colours are picked to
-   pass AA: light inks on the dark canvas, deep inks on the light one. */
-[data-mood] {
-  --ember: var(--mood-ink);
-  --ember-soft: rgb(var(--mood-rgb) / 0.12);
-  --ember-ring: rgb(var(--mood-rgb) / 0.5);
-  --wash: 0.26;
-  --tint: 0.22;
-}
-[data-mood="violet"] { --mood-rgb: 140 118 255; --mood-ink: #a594ff; }
-[data-mood="blue"] { --mood-rgb: 64 128 255; --mood-ink: #82b2ff; }
-[data-mood="teal"] { --mood-rgb: 32 184 196; --mood-ink: #5fd2da; }
-[data-mood="green"] { --mood-rgb: 36 186 116; --mood-ink: #5fd39a; }
-[data-mood="plum"] { --mood-rgb: 214 76 140; --mood-ink: #f38fbc; }
-[data-mood="amber"] { --mood-rgb: 236 164 48; --mood-ink: #f5c56b; }
-:root.light [data-mood] { --wash: 0.2; --tint: 0.12; }
-:root.light [data-mood="violet"] { --mood-ink: #5b46d6; }
-:root.light [data-mood="blue"] { --mood-ink: #1d58c4; }
-:root.light [data-mood="teal"] { --mood-ink: #0b6b75; }
-:root.light [data-mood="green"] { --mood-ink: #0f7244; }
-:root.light [data-mood="plum"] { --mood-ink: #a3285f; }
-:root.light [data-mood="amber"] { --mood-ink: #855300; }
-
-/* a soft glow of the section's colour, rising from its top edge */
+/* ---------- Colour moods: retired ----------
+   Pages and sections still carry data-mood, but every mood now resolves to the one
+   accent, with no washes, tints or streaks. */
 .mood-wash {
   position: relative;
-  isolation: isolate;
-}
-.mood-wash::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: min(720px, 100%);
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 55% at 50% 0%, rgb(var(--mood-rgb) / var(--wash)), transparent 72%),
-    linear-gradient(180deg, rgb(var(--mood-rgb) / calc(var(--wash) * 0.35)), transparent 60%);
-}
-
-/* cards inside a mood are lit in its colour, like an extension card */
-[data-mood] .card {
-  border-color: rgb(var(--mood-rgb) / 0.2);
-  background:
-    radial-gradient(120% 90% at 50% -10%, rgb(var(--mood-rgb) / var(--tint)), transparent 62%),
-    var(--card-bg);
-}
-[data-mood] .card:hover {
-  border-color: rgb(var(--mood-rgb) / 0.38);
 }
 .mood-card {
-  background:
-    radial-gradient(110% 80% at 100% 0%, rgb(var(--mood-rgb) / calc(var(--tint) * 1.8)), transparent 60%),
-    radial-gradient(80% 60% at 0% 100%, rgb(var(--mood-rgb) / var(--tint)), transparent 70%),
-    var(--card-bg) !important;
 }
 .mood-chip {
-  border-radius: 9999px;
-  border: 1px solid rgb(var(--mood-rgb) / 0.3);
-  background: rgb(var(--mood-rgb) / 0.1);
-  padding: 6px 12px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 15px;
   color: var(--text);
 }
-[data-mood] .icon-chip {
-  color: var(--ember);
-  border-color: rgb(var(--mood-rgb) / 0.3);
-  background: rgb(var(--mood-rgb) / 0.1);
-}
 
-/* subpage header: a rounded band in the page's colour, with diagonal light streaks */
+/* Subpage header: no band, just calm type on the canvas. */
 .page-band {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 28px;
-  border: 1px solid rgb(var(--mood-rgb, 140 118 255) / 0.22);
-  padding: 32px 24px;
-  background:
-    radial-gradient(90% 120% at 0% 0%, rgb(var(--mood-rgb, 140 118 255) / 0.45), transparent 62%),
-    linear-gradient(135deg, rgb(var(--mood-rgb, 140 118 255) / 0.2), rgb(var(--mood-rgb, 140 118 255) / 0.03) 70%),
-    var(--surface);
-}
-@media (min-width: 768px) {
-  .page-band {
-    padding: 48px 40px;
-  }
-}
-:root.light .page-band {
-  background:
-    radial-gradient(90% 120% at 0% 0%, rgb(var(--mood-rgb, 140 118 255) / 0.2), transparent 60%),
-    linear-gradient(135deg, rgb(var(--mood-rgb, 140 118 255) / 0.1), rgb(var(--mood-rgb, 140 118 255) / 0.02) 70%),
-    var(--surface);
 }
 .page-band-streaks {
-  position: absolute;
-  inset: 0 0 0 45%;
-  z-index: -1;
-  pointer-events: none;
-  background: repeating-linear-gradient(115deg, transparent 0 46px, rgb(var(--mood-rgb, 140 118 255) / 0.24) 46px 52px, transparent 52px 110px);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
-  mask-image: linear-gradient(90deg, transparent, #000 45%);
+  display: none;
 }
 
-/* Glossy app icon: a gradient tile in the icon's colour (--c), a lit top edge, a soft
-   sheen over the top half, and a white two-tone glyph. */
+/* Page icons: a neutral tile with a monochrome glyph. */
 .app-icon {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  border-radius: 27%;
-  color: #fff;
-  background: linear-gradient(180deg, color-mix(in oklab, var(--c) 72%, #fff) 0%, var(--c) 48%, color-mix(in oklab, var(--c) 72%, #000) 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.5),
-    inset 0 -1px 0 rgb(0 0 0 / 0.25),
-    0 0 0 0.5px rgb(0 0 0 / 0.35),
-    0 6px 14px -6px color-mix(in oklab, var(--c) 80%, transparent);
-}
-.app-icon::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 50%;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0));
-  pointer-events: none;
+  border-radius: 9px;
+  border: 1px solid var(--hairline);
+  background: var(--sunk);
+  color: var(--muted);
 }
 .app-icon-glyph {
   position: relative;
-  z-index: 1;
-  width: 62%;
-  height: 62%;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.28));
+  width: 56%;
+  height: 56%;
 }
 
 /* Product-panel window frame. */
@@ -570,86 +445,48 @@ p {
   overflow: hidden;
 }
 
-/* Hero light: ember slats fanning up from below the fold, blurred and grainy.
-   Original to this site; only the idea of a lit hero is borrowed. */
-.light-fan {
+/* Hero light: one faint warm glow from the top edge. Nothing else. */
+.hero-glow {
   position: absolute;
-  left: 50%;
-  top: -10%;
-  width: 1600px;
-  height: 900px;
-  transform: translateX(-50%);
+  inset: 0 0 auto;
+  height: 640px;
   pointer-events: none;
-  background: repeating-conic-gradient(from 270deg at 50% 100%, transparent 0deg 7deg, var(--fan-a) 9deg 11deg, transparent 13deg 16deg);
-  -webkit-mask: radial-gradient(60% 75% at 50% 100%, #000 20%, transparent 75%);
-  mask: radial-gradient(60% 75% at 50% 100%, #000 20%, transparent 75%);
-  filter: blur(18px);
-  opacity: var(--fan-opacity);
+  background: radial-gradient(45% 55% at 50% 0%, rgb(255 138 61 / 0.1), transparent 70%);
 }
-.light-core {
+:root.light .hero-glow {
+  background: radial-gradient(45% 55% at 50% 0%, rgb(234 106 26 / 0.07), transparent 70%);
+}
+/* Faint grid behind the hero, fading out. */
+.hero-grid {
   position: absolute;
-  left: 50%;
-  top: 30%;
-  width: 900px;
-  height: 500px;
-  transform: translateX(-50%);
+  inset: 0 0 auto;
+  height: 640px;
   pointer-events: none;
-  background: radial-gradient(50% 50% at 50% 60%, var(--fan-b), transparent 70%);
-  filter: blur(30px);
-}
-.grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-/* Hero and closing glow: a very faint ember radial, nowhere else. */
-.ember-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(50% 45% at 50% 30%, rgb(150 130 255 / 0.1), transparent 70%);
-}
-:root.light .ember-glow {
-  background: radial-gradient(50% 45% at 50% 30%, rgb(110 90 230 / 0.07), transparent 70%);
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(60% 70% at 50% 0%, #000, transparent 75%);
+  mask-image: radial-gradient(60% 70% at 50% 0%, #000, transparent 75%);
+  opacity: 0.6;
 }
 
 /* ---------- Motion (all off with reduced motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Section content fades up 12px once, children staggered 60ms via --i. */
+  /* Section content fades up 8px once. */
   html.js .reveal {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
     transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
-    transition-delay: calc(var(--i, 0) * 60ms);
   }
   html.js .reveal.in {
     opacity: 1;
     transform: none;
   }
-  /* Product panels also scale up slightly as they fade in. */
-  html.js .reveal.panel-in:not(.in) {
-    transform: translateY(12px) scale(0.98);
-  }
-  /* Hero headline: line by line. Movement only, never hidden, so it paints at once. */
-  .line-in {
-    animation: line-in var(--dur-slow) var(--ease) both;
-    animation-delay: calc(var(--i, 0) * 120ms);
-  }
-  @keyframes line-in {
-    from {
-      transform: translateY(16px);
-    }
-    to {
-      transform: none;
-    }
-  }
-  /* Page transitions: a simple 200ms fade. */
+  /* Page transitions: a short fade. */
   .page-fade {
-    animation: page-fade var(--dur-fast) var(--ease) both;
+    animation: page-fade var(--dur-slow) var(--ease) both;
   }
   @keyframes page-fade {
     from {
@@ -685,35 +522,6 @@ p {
   display: none;
 }
 
-/* ---------- Kept for older pages until step 3 ---------- */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-.glow-ring::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 26px;
-  background: var(--hairline-strong);
-}
-.glow-ring > * {
-  position: relative;
-  z-index: 1;
-}
-.env-seen .envelope-gate {
-  display: none !important;
-}
-
 /* ---------- Ollie, the owl ---------- */
 .owl-eyes {
   transform-box: fill-box;
@@ -725,162 +533,46 @@ p {
   }
   @keyframes owl-blink {
     0%,
-    94%,
+    96%,
     100% {
       transform: scaleY(1);
     }
-    97% {
+    98% {
       transform: scaleY(0.12);
     }
   }
   .owl {
-    transition: transform var(--dur-base) var(--ease);
+    transition: transform var(--dur-slow) var(--ease);
   }
   .owl:hover {
-    transform: translateY(-4px) rotate(-3deg);
+    transform: translateY(-2px);
   }
 }
 
 /* Chat answers fade in when the question changes. */
 @media (prefers-reduced-motion: no-preference) {
   .msg-in > * {
-    animation: msg-in var(--dur-base) var(--ease) both;
-  }
-  .msg-in > *:nth-child(2) {
-    animation-delay: 120ms;
-  }
-  .msg-in > *:nth-child(3) {
-    animation-delay: 280ms;
-  }
-  .msg-in > *:nth-child(4) {
-    animation-delay: 360ms;
+    animation: msg-in var(--dur-slow) var(--ease) both;
   }
   @keyframes msg-in {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(4px);
     }
     to {
       opacity: 1;
       transform: none;
     }
   }
-}
-
-/* Ollie pops a little each time its mood changes. */
-@media (prefers-reduced-motion: no-preference) {
-  .owl-pop {
-    animation: owl-pop 420ms var(--ease) both;
-    transform-origin: 50% 90%;
-  }
-  @keyframes owl-pop {
-    0% {
-      transform: scale(0.9, 1.08);
-    }
-    45% {
-      transform: scale(1.06, 0.95) translateY(-3px);
-    }
-    100% {
-      transform: none;
-    }
-  }
+  .owl-pop,
   .bubble-in {
-    animation: bubble-in var(--dur-base) var(--ease) both;
-    transform-origin: 100% 100%;
-  }
-  @keyframes bubble-in {
-    from {
-      opacity: 0;
-      transform: translateY(6px) scale(0.96);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+    animation: msg-in var(--dur-slow) var(--ease) both;
   }
 }
 
-/* Company tiles: a slow, endless row that pauses on hover. Still with reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: marquee 40s linear infinite;
-  }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-/* Ollie in a spot: a soft violet glow behind, a shadow at its feet, an emoji badge, a gentle float. */
-.mascot-halo {
-  position: absolute;
-  inset: 8% -18% 4%;
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--ember) 34%, transparent), transparent);
-  filter: blur(18px);
-  pointer-events: none;
-}
-.mascot-shadow {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: -2%;
-  height: 7%;
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
-  pointer-events: none;
-}
-.light .mascot-shadow {
-  background: radial-gradient(closest-side, rgb(40 20 90 / 0.22), transparent);
-}
+/* Ollie in a spot: just the owl, no glow or badge. */
+.mascot-halo,
+.mascot-shadow,
 .mascot-badge {
-  position: absolute;
-  top: 4%;
-  right: -6%;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9999px;
-  border: 1px solid var(--hairline-strong);
-  background: var(--surface);
-  box-shadow: var(--shadow-panel);
-  font-size: 17px;
-  line-height: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .mascot-badge {
-    animation: owl-pop 420ms var(--ease) both;
-  }
-  .mascot-stage:hover .mascot-badge {
-    animation: badge-wiggle 600ms var(--ease);
-  }
-  @keyframes badge-wiggle {
-    25% {
-      transform: rotate(-14deg) scale(1.12);
-    }
-    60% {
-      transform: rotate(10deg) scale(1.06);
-    }
-  }
-  .mascot-stage .mascot {
-    animation: mascot-float 5s ease-in-out infinite;
-    transition: transform var(--dur-base) var(--ease);
-  }
-  .mascot-stage .mascot-shadow {
-    animation: mascot-shadow 5s ease-in-out infinite;
-  }
-  .mascot-stage:hover .mascot {
-    transform: translateY(-8px) rotate(-3deg) scale(1.03);
-  }
-  @keyframes mascot-float {
-    50% {
-      translate: 0 -6px;
-    }
-  }
-  @keyframes mascot-shadow {
-    50% {
-      transform: scaleX(0.86);
-      opacity: 0.7;
-    }
-  }
+  display: none;
 }
