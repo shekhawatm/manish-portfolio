@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { moodEmoji, ollie } from "@/content";
+import { ollie } from "@/content";
 import { MOODS, Owl, type Mood } from "./Owl";
 
 const asOwl = (m: string): Mood => ((MOODS as readonly string[]).includes(m) ? (m as Mood) : "happy");
@@ -74,7 +74,7 @@ export function OllieCompanion() {
 
   return (
     <div
-      className={`fixed bottom-4 right-4 z-30 transition-[opacity,transform] duration-[320ms] md:bottom-6 md:right-6 ${
+      className={`fixed bottom-4 right-4 z-30 transition-[opacity,transform] duration-200 md:bottom-6 md:right-6 ${
         visible ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
@@ -82,13 +82,8 @@ export function OllieCompanion() {
         <p
           key={line}
           role={fromClick ? "status" : undefined}
-          className="bubble-in absolute bottom-10 right-[calc(100%+8px)] w-max max-w-[220px] rounded-2xl rounded-br-md border border-hairline bg-surface px-3 py-2 t-small text-text shadow-[var(--shadow-panel)]"
+          className="bubble-in absolute bottom-10 right-[calc(100%+8px)] w-max max-w-[220px] rounded-xl border border-hairline bg-surface px-3 py-2 t-small text-text shadow-[var(--shadow-panel)]"
         >
-          {moodEmoji[mood] && (
-            <span className="mr-1.5" aria-hidden="true">
-              {moodEmoji[mood]}
-            </span>
-          )}
           {line}
         </p>
       )}

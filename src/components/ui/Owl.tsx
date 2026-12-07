@@ -12,7 +12,7 @@ const R = { x: 75, y: 58 };
 const Arc = ({ x, y, down = false }: { x: number; y: number; down?: boolean }) => (
   <path d={down ? `M${x - 8} ${y - 2} Q${x} ${y + 6} ${x + 8} ${y - 2}` : `M${x - 8} ${y + 2} Q${x} ${y - 7} ${x + 8} ${y + 2}`} fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />
 );
-const Star = ({ x, y, r = 7, fill = "#c4b8ff" }: { x: number; y: number; r?: number; fill?: string }) => {
+const Star = ({ x, y, r = 7, fill = "#ffb27a" }: { x: number; y: number; r?: number; fill?: string }) => {
   const pts = Array.from({ length: 10 }, (_, i) => {
     const a = (Math.PI / 5) * i - Math.PI / 2;
     const rr = i % 2 ? r * 0.45 : r;
@@ -147,13 +147,13 @@ export function Owl({ className = "", follow = true, mood = "happy" }: { classNa
         return <Heart x={92} y={14} s={1.4} />;
       case "sleepy":
         return (
-          <text x="86" y="20" fontSize="14" fontWeight="700" fill="#9ab8ff" fontFamily="sans-serif">
+          <text x="86" y="20" fontSize="14" fontWeight="700" fill="#ffb27a" fontFamily="sans-serif">
             z<tspan dx="1" dy="-6" fontSize="10">z</tspan>
           </text>
         );
       case "thinking":
         return (
-          <text x="88" y="22" fontSize="18" fontWeight="800" fill="#c4b8ff" fontFamily="sans-serif">
+          <text x="88" y="22" fontSize="18" fontWeight="800" fill="#ffb27a" fontFamily="sans-serif">
             ?
           </text>
         );
@@ -174,7 +174,7 @@ export function Owl({ className = "", follow = true, mood = "happy" }: { classNa
         );
       case "shocked":
         return (
-          <text x="90" y="22" fontSize="16" fontWeight="800" fill="#c4b8ff" fontFamily="sans-serif">
+          <text x="90" y="22" fontSize="16" fontWeight="800" fill="#ffb27a" fontFamily="sans-serif">
             !
           </text>
         );
@@ -207,8 +207,8 @@ export function Owl({ className = "", follow = true, mood = "happy" }: { classNa
             <stop offset=".45" stopColor="#fff" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`${id}e`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#b9adff" />
-            <stop offset="1" stopColor="#6a55e8" />
+            <stop offset="0" stopColor="#ffc39a" />
+            <stop offset="1" stopColor="#ff8a3d" />
           </linearGradient>
         </defs>
         <ellipse cx="48" cy="112" rx="7" ry="4" fill={`url(#${id}e)`} />

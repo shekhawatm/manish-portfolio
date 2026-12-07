@@ -32,7 +32,7 @@ export function CandidateBoard() {
       <div className="grid flex-1 grid-cols-5 gap-2 p-3 sm:gap-3 sm:p-4" aria-hidden="true">
         {b.columns.map((col, i) => (
           <div key={col} className="min-w-0">
-            <p className="truncate pb-2 font-mono text-[10px] uppercase tracking-[0.02em] text-muted sm:text-[11px] sm:tracking-[0.08em]">{col}</p>
+            <p className="truncate pb-2 text-[11px] font-medium text-muted sm:text-[12px]">{col}</p>
             <div className="space-y-2">
               {b.cards[i].map((c) => (
                 <div key={c} className="flex items-center gap-2 rounded-lg border border-hairline bg-surface p-2">
@@ -51,7 +51,7 @@ export function CandidateBoard() {
         ))}
       </div>
       <div className="border-t border-hairline px-4 py-3" aria-hidden="true">
-        <p className="pb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{b.activityLabel}</p>
+        <p className="pb-2 text-[12px] font-medium text-muted">{b.activityLabel}</p>
         <ul className="space-y-2">
           {b.activity.map((a) => (
             <li key={a.who + a.when} className="flex items-center gap-3 text-[13px] text-muted">
@@ -73,11 +73,11 @@ export function SourcingPanel() {
     <Window title={s.title} className="h-full">
       <div className="grid flex-1 items-start gap-3 p-4 md:grid-cols-2" aria-hidden="true">
         <div className="rounded-lg border border-hairline bg-surface p-3">
-          <p className="pb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{s.inLabel}</p>
+          <p className="pb-2 text-[12px] font-medium text-muted">{s.inLabel}</p>
           <p className="text-[13px] leading-relaxed text-text">{s.jd}</p>
         </div>
         <div className="space-y-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{s.outLabel}</p>
+          <p className="text-[12px] font-medium text-muted">{s.outLabel}</p>
           {s.strings.map((x) => (
             <div key={x.network} className="rounded-lg border border-hairline bg-surface p-3">
               <p className="text-[12px] text-ember">{x.network}</p>
@@ -126,7 +126,7 @@ export function PayrollPanel() {
           <li key={i.text} className="flex items-center gap-3 px-4 py-3 text-[13px]">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: i.ok ? "var(--ill-teal)" : "var(--ill-gold)" }} />
             <span className="flex-1 text-text">{i.text}</span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{i.ok ? p.okLabel : p.flagLabel}</span>
+            <span className="text-[12px] font-medium text-muted">{i.ok ? p.okLabel : p.flagLabel}</span>
           </li>
         ))}
       </ul>

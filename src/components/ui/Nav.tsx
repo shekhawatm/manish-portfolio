@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navCta, navItems, site, ui } from "@/content";
-import { LogoMark } from "./LogoMark";
 import { ThemeToggle } from "./ThemeToggle";
 
 export const openPalette = () => window.dispatchEvent(new Event("open-palette"));
@@ -26,17 +25,10 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 md:px-4 md:pt-4">
-      <nav
-        aria-label="Main"
-        className={`float-nav mx-auto flex h-16 max-w-[1168px] items-center gap-2 pl-3 pr-3 transition-shadow duration-[320ms] md:pl-4 ${scrolled ? "" : "!shadow-[var(--card-shadow)]"}`}
-      >
+    <header className={`float-nav sticky top-0 z-40 ${scrolled ? "is-scrolled" : ""}`}>
+      <nav aria-label="Main" className="container-x flex h-16 items-center gap-1">
         <Link href="/" aria-label={ui.homeLabel} className="mr-auto inline-flex min-h-11 items-center gap-3 rounded-lg pr-2">
-          {/* avatar with the site mark as a small badge */}
-          <span className="relative inline-flex h-9 w-9 shrink-0">
-            <Image src="/avatar-face.jpg" alt="" width={36} height={36} priority className="h-9 w-9 rounded-full object-cover ring-1 ring-hairline-strong" />
-            <LogoMark className="absolute -bottom-1 -right-1 h-4 w-4 drop-shadow" />
-          </span>
+          <Image src="/avatar-face.jpg" alt="" width={28} height={28} priority className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-hairline-strong" />
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">{site.name}</span>
         </Link>
 
@@ -48,7 +40,7 @@ export function Nav() {
                 <Link
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex h-11 items-center px-3 text-[15px] transition-colors duration-200 ${active ? "text-text" : "text-muted hover:text-text"}`}
+                  className={`inline-flex h-11 items-center px-3 text-[14px] transition-colors duration-150 ${active ? "text-text" : "text-muted hover:text-text"}`}
                 >
                   {n.label}
                 </Link>
@@ -73,7 +65,7 @@ export function Nav() {
         <ThemeToggle />
         <Link
           href={navCta.href}
-          className="btn-gloss hidden h-9 shrink-0 whitespace-nowrap px-4 text-[14px] sm:inline-flex"
+          className="btn-gloss ml-2 hidden h-9 shrink-0 whitespace-nowrap px-4 text-[14px] sm:inline-flex"
         >
           {navCta.label}
         </Link>

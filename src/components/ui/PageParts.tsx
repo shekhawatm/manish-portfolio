@@ -2,28 +2,27 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { crumbs, upNext } from "@/content";
 
-/** Every subpage opens the same way: mono breadcrumb, one headline, one line, optional art, on a lit band in the page's colour. */
+/** Every subpage opens the same way: a quiet breadcrumb, one large headline and one line, on the plain canvas. */
 export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: string; lead: string; art?: React.ReactNode }) {
   return (
-    <header className="container-x pb-8 pt-8 md:pb-12 md:pt-12">
-      <div className={`page-band ${art ? "grid items-center gap-8 md:grid-cols-12" : ""}`}>
-        <span className="page-band-streaks" aria-hidden="true" />
+    <header className="container-x pb-12 pt-16 md:pb-16 md:pt-24">
+      <div className={art ? "grid items-center gap-8 md:grid-cols-12" : ""}>
         <div className={art ? "md:col-span-8" : ""}>
           <nav aria-label="Breadcrumb">
-            <ol className="flex items-center gap-2 t-label">
+            <ol className="flex items-center gap-2 t-small text-muted">
               <li>
-                <Link href="/" className="transition-colors duration-200 hover:text-text">
+                <Link href="/" className="transition-colors duration-150 hover:text-text">
                   {crumbs.home}
                 </Link>
               </li>
-              <li aria-hidden="true">/</li>
+              <li aria-hidden="true" className="text-faint">/</li>
               <li aria-current="page" className="text-text">
                 {crumb}
               </li>
             </ol>
           </nav>
-          <h1 className="t-h2 mt-4">{title}</h1>
-          <p className="measure mt-4 text-muted">{lead}</p>
+          <h1 className="t-h2 mt-6 max-w-[20ch]">{title}</h1>
+          <p className="measure mt-5 text-[17px] text-muted md:text-[18px]">{lead}</p>
         </div>
         {art && <div className="reveal mx-auto w-full max-w-[220px] md:col-span-4 md:max-w-[240px]">{art}</div>}
       </div>
@@ -35,7 +34,7 @@ export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: 
 export function BlockTitle({ id, title, lead }: { id?: string; title: string; lead?: string }) {
   return (
     <div className="reveal">
-      <h2 id={id} className="max-w-[40ch] text-[20px] font-semibold leading-[1.35] tracking-[-0.015em]">
+      <h2 id={id} className="max-w-[40ch] text-[20px] font-semibold leading-[1.35] tracking-[-0.02em] md:text-[22px]">
         {title}
         {lead && <span className="font-normal text-muted"> {lead}</span>}
       </h2>
@@ -49,7 +48,7 @@ export function UpNext({ from }: { from: string }) {
   if (!n) return null;
   return (
     <div className="container-x pb-16 md:pb-24">
-      <Link href={n.href} className="reveal card lift spotlight group flex items-center justify-between gap-6">
+      <Link href={n.href} className="reveal card lift group flex items-center justify-between gap-6">
         <span>
           <span className="t-label block">{upNext.label}</span>
           <span className="t-card mt-2 block">{n.title}</span>

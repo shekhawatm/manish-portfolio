@@ -211,7 +211,7 @@ export function CommandPalette() {
                           aria-selected={sel}
                           onMouseMove={() => setIndex(i)}
                           onClick={() => choose(item)}
-                          className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 ${sel ? "bg-ember-soft" : ""}`}
+                          className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 ${sel ? "bg-hairline" : ""}`}
                         >
                           {item.app ? (
                             <AppIcon name={item.app} className="h-7 w-7" />
