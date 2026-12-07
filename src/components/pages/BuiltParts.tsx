@@ -106,17 +106,20 @@ export function BuiltBrowser() {
           <h2 id="more" className="t-card">
             {bp.moreTitle}
           </h2>
-          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* phones: compact rows, icon beside the text; from sm up: the usual cards */}
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {more.map((m) => {
               const Icon = iconFor[m.icon] ?? Kanban;
               return (
-                <li key={m.title} className="card lift spotlight group flex h-full flex-col">
+                <li key={m.title} className="card lift spotlight group flex h-full items-start gap-3 p-4! sm:flex-col sm:gap-0 sm:p-5! md:p-6!">
                   <span className="icon-chip">
                     <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <p className="t-label mt-4">{m.category}</p>
-                  <h3 className="t-card mt-1">{m.title}</h3>
-                  <p className="mt-2 t-small text-muted">{m.text}</p>
+                  <div className="min-w-0">
+                    <p className="t-label sm:mt-4">{m.category}</p>
+                    <h3 className="t-card mt-0.5 sm:mt-1">{m.title}</h3>
+                    <p className="mt-1 t-small text-muted sm:mt-2">{m.text}</p>
+                  </div>
                 </li>
               );
             })}
