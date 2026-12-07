@@ -504,7 +504,8 @@ p {
   display: none;
 }
 
-/* Page icons: a neutral tile with a monochrome glyph. */
+/* Page icons: a soft tile tinted with the page's own colour (--c, set per icon),
+   with the glyph in that colour. Decorative only, so contrast rules for text don't apply. */
 .app-icon {
   position: relative;
   display: inline-flex;
@@ -512,9 +513,14 @@ p {
   align-items: center;
   justify-content: center;
   border-radius: 9px;
-  border: 1px solid var(--hairline);
-  background: var(--sunk);
-  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--c, var(--muted)) 24%, transparent);
+  background: color-mix(in srgb, var(--c, var(--muted)) 13%, var(--surface));
+  color: var(--c, var(--muted));
+}
+.dark .app-icon {
+  border-color: color-mix(in srgb, var(--c, var(--muted)) 30%, transparent);
+  background: color-mix(in srgb, var(--c, var(--muted)) 18%, var(--surface));
+  color: color-mix(in srgb, var(--c, var(--muted)) 80%, #fff);
 }
 .app-icon-glyph {
   position: relative;
