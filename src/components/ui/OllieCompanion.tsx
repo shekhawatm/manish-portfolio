@@ -74,16 +74,16 @@ export function OllieCompanion() {
 
   return (
     <div
-      className={`fixed bottom-3 right-3 z-30 transition-[opacity,transform] duration-200 md:bottom-6 md:right-6 ${
+      className={`fixed bottom-3 right-3 z-30 transition-[opacity,transform] duration-200 lg:bottom-6 lg:right-6 ${
         visible ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      {/* On phones the bubble would cover card text, so it shows only when Ollie is tapped. */}
+      {/* On phones and tablets the bubble would cover card text, so it shows only when Ollie is tapped. */}
       {line && (
         <p
           key={line}
           role={fromClick ? "status" : undefined}
-          className={`bubble-in absolute bottom-8 right-[calc(100%+8px)] md:bottom-10 w-max max-w-[200px] ${fromClick ? "" : "hidden md:block"} rounded-xl border border-hairline bg-surface px-3 py-2 t-small text-text shadow-[var(--shadow-panel)]`}
+          className={`bubble-in absolute bottom-8 right-[calc(100%+8px)] lg:bottom-10 w-max max-w-[200px] ${fromClick ? "" : "hidden lg:block"} rounded-xl border border-hairline bg-surface px-3 py-2 t-small text-text shadow-[var(--shadow-panel)]`}
         >
           {line}
         </p>
@@ -93,7 +93,7 @@ export function OllieCompanion() {
         onClick={react}
         aria-label={ollie.buttonLabel}
         tabIndex={visible ? 0 : -1}
-        className="relative inline-flex h-12 w-12 items-end justify-center rounded-2xl md:h-[72px] md:w-[72px]"
+        className="relative inline-flex h-12 w-12 items-end justify-center rounded-2xl lg:h-[72px] lg:w-[72px]"
       >
         <Owl mood={asOwl(mood)} className="h-full w-full" follow={mood === "happy"} />
       </button>
