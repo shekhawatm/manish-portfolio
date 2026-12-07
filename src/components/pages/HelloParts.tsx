@@ -33,7 +33,11 @@ export function BigEmail() {
       className="card lift spotlight group flex w-full items-center justify-between gap-4 text-left"
     >
       <span className="min-w-0">
-        <span className="block break-all text-[20px] font-semibold tracking-[-0.02em] text-text sm:text-[24px] md:text-[32px]">{closing.email}</span>
+        {/* if it must wrap on a narrow phone, it wraps at the @, never mid-word */}
+        <span className="block break-words text-[18px] font-semibold tracking-[-0.02em] text-text sm:text-[24px] md:text-[32px]">
+          {closing.email.split("@")[0]}
+          <wbr />@{closing.email.split("@")[1]}
+        </span>
         <span className="mt-2 flex items-center gap-2 t-small text-muted" aria-live="polite">
           {done ? (
             hp.copied
