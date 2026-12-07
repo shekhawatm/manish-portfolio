@@ -431,6 +431,8 @@ export const journeyPage = {
   entries: [
     { year: "2026", kind: "win", title: "94% offer acceptance, year to date", org: "Fireflies.ai", text: "Up from 66% in 2021." },
     { year: "2026", kind: "tool", title: "Hiring tools built with Claude", org: "Fireflies.ai", text: "Search strings, live dashboards and a trial tracker replace manual sheets." },
+    { year: "2026", kind: "tool", title: "Hiring and inbox bots", org: "Fireflies.ai", text: "A Gem screening agent, an inbox priority bot, a referrals screening bot and a daily screening report. They draft and I approve, so nothing sends on its own." },
+    { year: "2026", kind: "ops", title: "Time off moved into Slack", org: "Fireflies.ai", text: "Compared Slack-first PTO tools, replaced the old PTO bot and rolled out Calamari for requests, approvals and balances." },
     { year: "2026", kind: "event", title: "Off-site in Chiang Mai, Thailand", org: "Fireflies.ai", text: "Planned in-house, with a design hackathon." },
     { year: "2025", kind: "role", title: "Head of Recruiting & Culture", org: "Fireflies.ai", text: "Own hiring end to end for a fully remote, global team, holding the bar at A and A+. Oversee People & HR Ops: global payroll, equity education, onboarding, policy and governance." },
     { year: "2025", kind: "win", title: "87% offer acceptance", org: "Fireflies.ai", text: "Share of offers accepted that year." },
