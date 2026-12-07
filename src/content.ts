@@ -319,7 +319,7 @@ export const journeyPreview = {
     { year: "2020", title: "Founding Recruiter, first people hire", org: "Fireflies.ai" },
   ],
   link: { label: "See the full journey", href: "/journey" },
-  caption: "Hired across LATAM, Southeast Asia, South Asia, Africa and beyond.",
+  caption: "Hired across 30+ countries in LATAM, Southeast Asia, South Asia, Africa and beyond.",
   reachLabel: "Hiring reach",
   regions: ["LATAM", "Southeast Asia", "South Asia", "Africa"],
 };
@@ -345,7 +345,7 @@ export const builtPreview = {
   tools: [
     { title: "Search-string builder", text: "A job description in, search strings out.", icon: "search" },
     { title: "Live payroll tracker", text: "Flags issues before payday.", icon: "wallet" },
-    { title: "Daily screening report", text: "Posted automatically every morning.", icon: "file" },
+    { title: "Manish People Ops Bot", text: "A private Slack bot, built with Devin, that answers the team's people-ops questions.", icon: "bot" },
   ],
   liveLabel: "Free to try",
   link: { label: "See everything I've built", href: "/built" },
@@ -462,7 +462,7 @@ export const journeyPage = {
   teamsTitle: "Teams I built from scratch",
   teamsLead: "Each one starting with its first hire.",
   teams: ["Engineering", "Partnerships & GTM", "Finance", "Customer Success", "Customer Onboarding", "Product", "Design", "Marketing", "Support", "Business Ops", "People & TA"],
-  countriesTitle: "Hired across",
+  countriesTitle: "Hired across 30+ countries, including",
   educationTitle: "Education",
 };
 
@@ -494,6 +494,9 @@ export const builtPage = {
   ] as { panel: PanelKey; category: BuiltCategory; title: string; text: string }[],
   more: [
     { category: "Recruiting", title: "Hiring pipeline tracker", text: "Every role, every candidate and the next step, in one place.", icon: "kanban" },
+    { category: "People Ops", title: "Manish People Ops Bot", text: "A private Slack bot, built with Devin, that answers the team's people-ops questions.", icon: "bot" },
+    { category: "People Ops", title: "Team performance tracker", text: "Private and encrypted, with a Slack sign-in for leadership.", icon: "chart" },
+    { category: "People Ops", title: "New-hire live tracker", text: "Follows every new hire through their trial, live.", icon: "flame" },
     { category: "Automation", title: "Daily screening report", text: "Posted automatically every morning.", icon: "file" },
     { category: "Recruiting", title: "Playbooks in minutes", text: "Role kits and hiring guides generated with Claude.", icon: "book" },
     { category: "Sourcing", title: "Sourcing hub and calculator", text: "A sourcing hub, plus a compensation calculator anyone can use, no tech skills needed.", icon: "compass" },
@@ -634,7 +637,7 @@ export const ask = {
       q: "What does Manish do?",
       mood: "happy",
       steps: ["Reading Journey", "Checking current role"],
-      a: "He's Head of Recruiting & Culture at Fireflies.ai. He joined in 2020 as the first people hire and now runs recruiting, people ops and culture for a fully remote team.",
+      a: "He's Head of Recruiting & Culture at Fireflies.ai. He joined in 2020 as the first people hire and now runs recruiting, people ops and culture for a fully remote team across 30+ countries.",
       link: { label: "Open Journey", href: "/journey" },
     },
     {
@@ -648,7 +651,7 @@ export const ask = {
       q: "What has he built?",
       mood: "cool",
       steps: ["Opening Built", "Listing featured tools"],
-      a: "Tools his team runs on, built with Claude and AI agents: a live candidate board, a search-string builder, a trial tracker and a live payroll tracker, plus nine more.",
+      a: "Tools his team runs on, built with Claude and AI agents: a live candidate board, a search-string builder, a trial tracker and a live payroll tracker, plus twelve more, from a hiring pipeline tracker to a people-ops Slack bot.",
       link: { label: "Open Built", href: "/built" },
     },
     {
@@ -686,7 +689,7 @@ export const ollie = {
     "/praise": { mood: "proud", line: "Quite the trophy shelf." },
     "/hello": { mood: "happy", line: "Press C and the email is yours." },
   } as Record<string, { mood: string; line: string }>,
-  /** Ollie's mood in each spot on the site; the emoji badge comes from moodEmoji. */
+  /** Ollie's mood in each spot on the site. */
   spots: {
     hero: "happy",
   } as const,
@@ -707,7 +710,7 @@ export const ollie = {
 };
 
 
-/** One emoji per mood, shown in the corner companion's speech bubble. */
+/** One emoji per mood. No longer shown on the site; kept for reference. */
 export const moodEmoji: Record<string, string> = {
   happy: "😊",
   excited: "🤩",
