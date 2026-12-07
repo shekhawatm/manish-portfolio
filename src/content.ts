@@ -347,6 +347,14 @@ export const builtPreview = {
     { title: "Live payroll tracker", text: "Flags issues before payday.", icon: "wallet" },
     { title: "Manish People Ops Bot", text: "A private Slack bot, built with Devin, that answers the team's people-ops questions.", icon: "bot" },
   ],
+  botsLabel: "Bots",
+  botsLead: "Bots that run in the background every day. They draft and I approve, so nothing sends on its own.",
+  bots: [
+    { title: "Gem screening agent", text: "Scores new applicants against each role's rubric every morning.", icon: "filter" },
+    { title: "Inbox priority bot", text: "Sorts new mail into P1, P2 and P3 and drafts the replies.", icon: "inbox" },
+    { title: "Referrals screening bot", text: "Replies in the Slack thread with fit, reason and next step.", icon: "message" },
+    { title: "Time off in Slack", text: "Leave requests, approvals and balances with Calamari.", icon: "calendar" },
+  ],
   liveLabel: "Free to try",
   link: { label: "See everything I've built", href: "/built" },
 };
