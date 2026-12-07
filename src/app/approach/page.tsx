@@ -17,7 +17,7 @@ export default function ApproachPage() {
         <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
           {ap.rules.map((r, i) => (
             <li key={r.title} className={`reveal card lift spotlight flex h-full flex-col ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`} style={{ "--i": i } as React.CSSProperties}>
-              <span className="font-mono text-[44px] leading-none tracking-[-0.04em] text-ember tnum" aria-hidden="true">
+              <span className="text-[40px] font-semibold leading-none tracking-[-0.04em] text-muted tnum" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h2 className="t-card mt-8">{r.title}</h2>
