@@ -25,9 +25,9 @@ export const work = [
   { org: "Fireflies.ai", role: "Head of Recruiting & Culture", years: "2020 – Now", mark: "F", color: "#7c3aed" },
   { org: "Pesto Tech", role: "Talent Acquisition Specialist", years: "2019 – 2020", mark: "P", color: "#0f766e" },
   { org: "OYO", role: "Senior HR, Tech Hiring", years: "2018 – 2019", mark: "O", color: "#e11d48" },
-  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", mark: "E", color: "#ca8a04" },
-  { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", mark: "A", color: "#2563eb" },
-  { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", mark: "A", color: "#475569" },
+  { org: "EdTech (stealth)", role: "Co-founder", years: "2018", mark: "Ed", color: "#d97706" },
+  { org: "Anzy Careers", role: "Senior Recruitment Specialist", years: "2017 – 2018", mark: "AC", color: "#3b7bff" },
+  { org: "Astra HR Services", role: "Technical Recruiter", years: "2016 – 2017", mark: "AH", color: "#0d9488" },
 ];
 
 /** Countries I have hired in (shown on the journey page). */
@@ -431,6 +431,9 @@ export const journeyPage = {
   title: "A decade of hiring, one craft.",
   lead: "From technical recruiter to head of recruiting and culture, newest first.",
   companiesTitle: "Where I've worked",
+  sharedRole: "Agency years at",
+  rolesLabel: "Roles",
+  nowLabel: "Now",
   timelineTitle: "Changelog",
   timelineLead: "Roles, wins and launches, filtered by year.",
   filterLabel: "Filter by year",
