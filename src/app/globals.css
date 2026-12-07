@@ -461,15 +461,28 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
 }
 
 /* Letter tile for a company without a logo: neutral, quiet. */
+/* A company with no logo: its initials on a soft tint of its own colour (--c). */
 .app-tile {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 26%;
-  border: 1px solid var(--hairline-strong);
-  background: var(--raised) !important;
-  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--c, #475569) 26%, transparent);
+  background: color-mix(in srgb, var(--c, #475569) 13%, var(--surface));
+  color: var(--c, #475569);
+}
+.dark .app-tile {
+  border-color: color-mix(in srgb, var(--c, #475569) 34%, transparent);
+  background: color-mix(in srgb, var(--c, #475569) 20%, var(--surface));
+  color: color-mix(in srgb, var(--c, #475569) 75%, #fff);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .app-tile {
+    border-color: color-mix(in srgb, var(--c, #475569) 34%, transparent);
+    background: color-mix(in srgb, var(--c, #475569) 20%, var(--surface));
+    color: color-mix(in srgb, var(--c, #475569) 75%, #fff);
+  }
 }
 
 /* A company logo on a white tile with a hairline edge. */
