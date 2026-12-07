@@ -1,11 +1,9 @@
 "use client";
 
-import { Briefcase, CalendarDays, Settings2, Trophy, UserPlus, Wrench } from "lucide-react";
 import { useRef, useState } from "react";
-import { journey, journeyPage as jp, work, type JourneyKind } from "@/content";
+import { journey, journeyPage as jp, work} from "@/content";
 import { CompanyLogo } from "../ui/CompanyLogo";
 
-const kindIcon: Record<JourneyKind, typeof Briefcase> = { role: Briefcase, win: Trophy, hire: UserPlus, tool: Wrench, ops: Settings2, event: CalendarDays };
 
 /** Company tabs: Fireflies.ai first and open; arrow keys move between tabs. */
 export function CompanyTabs() {
@@ -67,7 +65,7 @@ export function CompanyTabs() {
   );
 }
 
-/** Changelog grouped by year, with a sticky year filter and a small icon for each kind of entry. */
+/** Changelog grouped by year, with a sticky year filter. */
 export function Changelog() {
   const years = Array.from(new Set(jp.entries.map((e) => e.year)));
   const [year, setYear] = useState<string | null>(null);
@@ -75,7 +73,7 @@ export function Changelog() {
 
   return (
     <div>
-      <div className="sticky top-16 z-10 -mx-4 border-b border-hairline bg-canvas/90 px-4 py-3 backdrop-blur-xl md:-mx-6 md:px-6">
+      <div className="sticky top-16 z-10 -mx-4 border-b border-hairline bg-canvas/85 px-4 py-2 backdrop-blur-xl md:-mx-6 md:px-6">
         <div role="group" aria-label={jp.filterLabel} className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {[null, ...years].map((y) => (
             <button
@@ -83,7 +81,7 @@ export function Changelog() {
               type="button"
               aria-pressed={year === y}
               onClick={() => setYear(y)}
-              className={`inline-flex h-11 shrink-0 items-center rounded-lg px-3 font-mono text-[13px] tnum transition-colors duration-200 ${
+              className={`inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-[14px] tnum transition-colors duration-200 ${
                 year === y ? "bg-surface text-text ring-1 ring-hairline-strong" : "text-muted hover:text-text"
               }`}
             >
@@ -96,19 +94,15 @@ export function Changelog() {
       <div className="mt-8 space-y-12">
         {shown.map((y) => (
           <section key={y} aria-labelledby={`year-${y}`} className="grid gap-4 md:grid-cols-12 md:gap-6">
-            <h3 id={`year-${y}`} className="font-mono text-[20px] tnum text-text md:col-span-2">
+            <h3 id={`year-${y}`} className="text-[20px] font-semibold tracking-[-0.02em] tnum text-text md:col-span-2">
               {y}
             </h3>
             <ol className="space-y-6 md:col-span-10">
               {jp.entries
                 .filter((e) => e.year === y)
                 .map((e) => {
-                  const Icon = kindIcon[e.kind];
                   return (
-                    <li key={e.title} className="group flex gap-4">
-                      <span className="icon-chip" aria-hidden="true">
-                        <Icon className="h-4 w-4" strokeWidth={1.5} />
-                      </span>
+                    <li key={e.title} className="group flex gap-4 border-b border-hairline pb-6 last:border-b-0 last:pb-0">
                       <div className="min-w-0">
                         <p className="t-label">
                           {jp.kindLabels[e.kind]} · {e.org}
