@@ -12,9 +12,9 @@ export default function PraisePage() {
 
       <section aria-labelledby="awards" className="container-x pb-12 md:pb-16">
         <BlockTitle id="awards" title={pp.awardsTitle} />
-        <ol className="mt-6 border-l border-hairline">
+        <ol className="mt-6 grid md:grid-cols-2 md:gap-x-12">
           {recognition.awards.map((a, i) => (
-            <li key={a.title + a.date} className="reveal group relative pb-8 pl-6 last:pb-0" style={{ "--i": Math.min(i, 6) } as React.CSSProperties}>
+            <li key={a.title + a.date} className="reveal group relative border-l border-hairline pb-8 pl-6" style={{ "--i": Math.min(i, 6) } as React.CSSProperties}>
               <span className="absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full border border-hairline-strong bg-canvas" aria-hidden="true" />
               <div className="min-w-0">
                 <p className="t-label tnum">
