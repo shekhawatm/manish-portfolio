@@ -29,7 +29,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 | `/journey` | Company tabs with logos, a changelog by year with a year filter, off-sites, teams built from scratch, and education |
 | `/built` | Filter chips, four featured tools with product previews, and everything else |
 | `/approach` | Five rules I hire by, and how I work |
-| `/praise` | Awards, recommendations and certifications |
+| `/praise` | Award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
 | `/hello` | Email as a big copy button (press C), LinkedIn and GitHub |
 
 `/impact` now redirects to the proof section on the home page. Earlier designs are kept on branches `archive/v1-single-page` and `archive/v2-pages`.
@@ -115,6 +115,22 @@ Each company is shown as an app-style tile with its official logo. If a company 
    ```
    Add `full: true` if the logo is already a full app icon, so it fills the tile edge to edge. Leave it out for a plain mark, which gets white space around it.
 3. To show a new company on the home wall, add its name to `journey.companies` too.
+
+## Praise page
+
+Three sections, each with its own shape:
+
+- **Awards.** The five Fireflies.ai awards are cards with a trophy icon and a date pill. The newest one is the large lead card. Earlier wins sit in two compact panels: **More wins at work** and **School and college**.
+- **Recommendations.** One spotlight quote in large type, then cards with initials avatars and each person's role and year. Six show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
+- **Certifications.** Tiles with the issuer's mark, the course and a year pill. An issuer with a logo in `companyLogos` (OYO) shows its real logo. The publication has its own card below.
+
+**To change it** (all in `src/content.ts`):
+
+- **Awards:** `recognition.awards`. An award with `featured: true` becomes a card, and the first of those is the large lead card. Other awards go into the two panels.
+- **School and college:** an award goes in this panel when its `org` is listed in `praisePage.schoolOrgs`.
+- **Recommendations:** `recommendations.items`. The first one is the spotlight, with its `short` line in large type over the full quote.
+- **Certifications:** `recognition.certifications`. `mark` and `color` set the letter tile.
+- **Headings and buttons:** `praisePage`.
 
 ## Change the words
 
