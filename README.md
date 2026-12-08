@@ -25,7 +25,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 
 | Page | What's on it |
 |---|---|
-| Home | Hero, a moving row of company logos, three proof numbers, journey preview, built preview, an Ask chat, kind words, and a closing call to action |
+| Home | Hero, a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, an Ask chat, kind words, and a closing call to action |
 | `/journey` | Company tabs with logos, a changelog by year with a year filter, off-sites, teams built from scratch, and education |
 | `/built` | Filter chips, four featured tools with product previews, and everything else |
 | `/approach` | Five rules I hire by, and how I work |
@@ -120,17 +120,20 @@ Each company is shown as an app-style tile with its official logo. If a company 
 
 Three sections, each with its own shape:
 
-- **Awards.** The five Fireflies.ai awards are cards with a trophy icon and a date pill. The newest one is the large lead card. Earlier wins sit in two compact panels: **More wins at work** and **School and college**.
+- **Awards.** The five Fireflies.ai awards are even cards, each with its own icon (a flame for No Chill, a bolt, a rocket, a trend line, a battery) and a date pill. A sixth tile sums them up: 5 awards, one every year from 2021 to 2025. Earlier wins sit in two compact panels, **More wins at work** and **School and college**, each with its own icon too.
 - **Recommendations.** One spotlight quote in large type, then cards with initials avatars and each person's role and year. Six show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
-- **Certifications.** Tiles with the issuer's mark, the course and a year pill. An issuer with a logo in `companyLogos` (OYO) shows its real logo. The publication has its own card below.
+- **Certifications.** Tiles with a topic icon (people for diversity, a megaphone for employer branding, a chart for Google Analytics, and so on), the course, the issuer and a year pill. The publication has its own card below.
+
+Icons sit on softly tinted tiles that cycle through five calm colours and work in both themes.
 
 **To change it** (all in `src/content.ts`):
 
-- **Awards:** `recognition.awards`. An award with `featured: true` becomes a card, and the first of those is the large lead card. Other awards go into the two panels.
+- **Awards:** `recognition.awards`. An award with `featured: true` becomes a card; the others go into the two panels. `icon` picks its icon.
 - **School and college:** an award goes in this panel when its `org` is listed in `praisePage.schoolOrgs`.
 - **Recommendations:** `recommendations.items`. The first one is the spotlight, with its `short` line in large type over the full quote.
-- **Certifications:** `recognition.certifications`. `mark` and `color` set the letter tile.
-- **Headings and buttons:** `praisePage`.
+- **Certifications:** `recognition.certifications`. `icon` picks its icon.
+- **Icons available:** flame, zap, rocket, trending, battery, handshake, bulb, star, run, medal, trophy, cap, users, megaphone, chart, code, badge, search, compass and book. The list is in `src/components/pages/PraiseParts.tsx`.
+- **Summary tile, headings and buttons:** `praisePage` (`shelfStat`, `shelfStatLabel`, `shelfStatText`).
 
 ## Change the words
 
