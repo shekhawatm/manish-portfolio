@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Bot, Braces, CalendarDays, FileText, Inbox, ListFilter, MessageSquare, ScanSearch, Search, Wallet } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bot, Braces, FileText, ScanSearch, Search, Wallet } from "lucide-react";
 import Link from "next/link";
 import { builtPreview as b, builtPage, ui } from "@/content";
 import { CandidateBoard } from "../ui/Panels";
@@ -6,7 +6,6 @@ import { SectionHeader } from "../ui/SectionHeader";
 
 const icons = { search: Search, wallet: Wallet, file: FileText, bot: Bot } as const;
 const liveIcons = { xray: ScanSearch, braces: Braces } as const;
-const botIcons = { filter: ListFilter, inbox: Inbox, message: MessageSquare, calendar: CalendarDays } as const;
 
 export function BuiltPreview() {
   return (
@@ -32,21 +31,6 @@ export function BuiltPreview() {
             })}
           </ul>
         </div>
-        <p className="mt-6 t-small text-muted">{b.botsLead}</p>
-        <ul aria-label={b.botsLabel} className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-          {b.bots.map((t, i) => {
-            const Icon = botIcons[t.icon as keyof typeof botIcons] ?? Bot;
-            return (
-              <li key={t.title} className="reveal card lift spotlight group grid h-full grid-cols-[auto_1fr] content-start gap-x-3 p-4! sm:flex sm:flex-col sm:p-5! md:p-6!" style={{ "--i": i + 1 } as React.CSSProperties}>
-                <span className="icon-chip row-span-2">
-                  <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <h3 className="t-card sm:mt-4">{t.title}</h3>
-                <p className="mt-1 t-small text-muted sm:mt-2">{t.text}</p>
-              </li>
-            );
-          })}
-        </ul>
         <p className="mt-6 t-small text-muted">{builtPage.liveLead}</p>
         <ul aria-label={b.liveLabel} className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-6">
           {builtPage.live.map((l, i) => {
