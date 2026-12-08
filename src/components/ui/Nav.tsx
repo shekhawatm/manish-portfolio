@@ -65,7 +65,7 @@ export function Nav() {
         <ThemeToggle />
         <Link
           href={navCta.href}
-          className="btn-gloss ml-2 hidden h-9 shrink-0 whitespace-nowrap px-4 text-[14px] sm:inline-flex"
+          className="btn-gloss relative ml-2 hidden h-9 shrink-0 whitespace-nowrap px-4 text-[14px] after:absolute after:-inset-y-1 after:inset-x-0 after:content-[''] sm:inline-flex"
         >
           {navCta.label}
         </Link>

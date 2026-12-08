@@ -113,7 +113,7 @@ export function Changelog() {
               type="button"
               aria-pressed={year === y}
               onClick={() => setYear(y)}
-              className={`inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-[14px] tnum transition-colors duration-200 ${
+              className={`inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-lg px-3 text-[14px] tnum transition-colors duration-200 ${
                 year === y ? "bg-surface text-text ring-1 ring-hairline-strong" : "text-muted hover:text-text"
               }`}
             >
