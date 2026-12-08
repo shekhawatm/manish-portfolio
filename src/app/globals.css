@@ -267,6 +267,9 @@ p {
 }
 /* Gradient ink for one accent phrase per page (the hero's second line). */
 .text-grad {
+  /* room for descenders (g, p, y): background-clip only paints inside the box */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
   background: var(--grad-accent);
   -webkit-background-clip: text;
   background-clip: text;
@@ -470,7 +473,8 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
   border-radius: 26%;
   border: 1px solid color-mix(in srgb, var(--c, #475569) 26%, transparent);
   background: color-mix(in srgb, var(--c, #475569) 13%, var(--surface));
-  color: var(--c, #475569);
+  /* a deeper shade of the tint, so letters pass AA contrast on the pale tile */
+  color: color-mix(in srgb, var(--c, #475569) 62%, #000);
 }
 .dark .app-tile {
   border-color: color-mix(in srgb, var(--c, #475569) 34%, transparent);
