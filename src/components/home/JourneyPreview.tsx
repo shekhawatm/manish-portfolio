@@ -28,19 +28,22 @@ export function JourneyPreview() {
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
-          <div className="reveal card mood-card self-start lg:col-span-5 lg:mt-6" style={{ "--i": 2 } as React.CSSProperties}>
-            <span className="icon-chip">
-              <Globe2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            </span>
-            <p className="t-label mt-6">{j.reachLabel}</p>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+          <div className="reveal card reach-card self-start lg:sticky lg:top-28 lg:col-span-5" style={{ "--i": 2 } as React.CSSProperties}>
+            <div className="flex items-center gap-3">
+              <span className="icon-chip">
+                <Globe2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <p className="t-label">{j.reachLabel}</p>
+            </div>
+            <p className="mt-6 text-[56px] font-semibold leading-none tracking-[-0.04em] text-text">{j.reachStat}</p>
+            <p className="mt-2 text-text">{j.reachStatLabel}</p>
+            <ul className="mt-5 flex flex-wrap gap-2">
               {j.regions.map((r) => (
-                <li key={r} className="mood-chip">
+                <li key={r} className="rounded-full border border-hairline bg-surface px-3 py-1 t-small text-text">
                   {r}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 t-small text-muted">{j.caption}</p>
           </div>
         </div>
       </div>

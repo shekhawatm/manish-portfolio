@@ -41,7 +41,16 @@ export function BuiltPreview() {
                   <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="t-label">{b.liveLabel}</p>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="t-label">{b.liveLabel}</p>
+                    <a href={l.repo} target="_blank" rel="noopener noreferrer" className="relative z-10 -my-1 inline-flex h-8 items-center gap-1 rounded-full border border-hairline bg-surface px-3 text-[13px] text-muted transition-colors duration-200 after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] hover:text-text">
+                      {builtPage.code}
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      <span className="sr-only">
+                        {l.title} on GitHub, {ui.newTab}
+                      </span>
+                    </a>
+                  </div>
                   <h3 className="t-card mt-1">
                     <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 after:absolute after:inset-0 after:content-['']">
                       {l.title}
@@ -50,13 +59,6 @@ export function BuiltPreview() {
                     </a>
                   </h3>
                   <p className="mt-2 t-small text-muted">{l.text}</p>
-                  <a href={l.repo} target="_blank" rel="noopener noreferrer" className="relative z-10 mt-3 inline-flex min-h-11 items-center gap-1 t-small text-muted transition-colors duration-200 hover:text-text">
-                    {builtPage.code}
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                    <span className="sr-only">
-                      {l.title} on GitHub, {ui.newTab}
-                    </span>
-                  </a>
                 </div>
               </li>
             );

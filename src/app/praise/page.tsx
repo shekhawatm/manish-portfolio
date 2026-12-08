@@ -20,7 +20,7 @@ export default function PraisePage() {
       <section aria-labelledby="quotes" className="container-x border-t border-hairline py-12 md:py-16">
         <BlockTitle id="quotes" title={pp.quotesTitle} lead={pp.quotesLead} />
         <QuoteWall />
-        <a href={recommendations.linkedin} target="_blank" rel="noopener noreferrer" className="group mt-4 ml-1 inline-flex min-h-11 items-center gap-1 align-middle text-ember">
+        <a href={recommendations.linkedin} target="_blank" rel="noopener noreferrer" className="group mt-4 inline-flex sm:ml-6 min-h-11 items-center gap-1 align-middle text-ember">
           {pp.readAll}
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           <span className="sr-only">{ui.newTab}</span>

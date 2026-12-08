@@ -600,11 +600,35 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
     radial-gradient(120% 90% at 100% 0%, rgb(var(--mood-rgb, 236 164 48) / 0.16), transparent 60%),
     var(--card-bg) !important;
 }
-.award-card:first-child {
+/* home: the hiring-reach card glows softly from its corner */
+.reach-card {
   background:
-    radial-gradient(90% 80% at 100% 0%, rgb(var(--mood-rgb, 236 164 48) / 0.28), transparent 60%),
-    radial-gradient(70% 60% at 0% 100%, rgb(var(--mood-rgb, 236 164 48) / 0.12), transparent 70%),
+    radial-gradient(110% 80% at 100% 0%, rgb(140 118 255 / 0.18), transparent 60%),
     var(--card-bg) !important;
+}
+/* the summary tile beside the award cards: a warmer glow from the corner */
+.award-stat {
+  background:
+    radial-gradient(100% 90% at 0% 100%, rgb(236 120 60 / 0.22), transparent 62%),
+    radial-gradient(80% 70% at 100% 0%, rgb(236 164 48 / 0.14), transparent 60%),
+    var(--card-bg) !important;
+}
+/* Praise icon tile: a soft tint of its colour, a lit top edge and a coloured glyph */
+.praise-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28%;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, var(--surface)), color-mix(in srgb, var(--c) 10%, var(--surface)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 6px 16px -8px color-mix(in srgb, var(--c) 60%, transparent);
+  color: color-mix(in srgb, var(--c) 80%, #fff);
+}
+:root.light .praise-icon {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, #fff), color-mix(in srgb, var(--c) 8%, #fff));
+  box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px color-mix(in srgb, var(--c) 45%, transparent);
+  color: color-mix(in srgb, var(--c) 70%, #000);
 }
 
 /* Product-panel window frame. */
