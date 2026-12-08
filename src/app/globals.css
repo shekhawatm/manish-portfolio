@@ -579,6 +579,34 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
   height: 56%;
 }
 
+/* Praise: a small pill for dates and years */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline);
+  background: var(--sunk);
+  padding: 2px 10px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+/* award cards and the spotlight quote are lit from the corner in the page's colour */
+.award-card,
+.quote-spot {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(var(--mood-rgb, 236 164 48) / 0.16), transparent 60%),
+    var(--card-bg) !important;
+}
+.award-card:first-child {
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgb(var(--mood-rgb, 236 164 48) / 0.28), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgb(var(--mood-rgb, 236 164 48) / 0.12), transparent 70%),
+    var(--card-bg) !important;
+}
+
 /* Product-panel window frame. */
 .window {
   border-radius: 16px;
