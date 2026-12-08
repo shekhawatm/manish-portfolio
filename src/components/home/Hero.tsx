@@ -46,7 +46,7 @@ export function Hero() {
           <kbd className="keycap">K</kbd> {heroWindow.captionAfter}
         </p>
 
-        <div className="reveal relative mx-auto mt-20 max-w-[720px] md:mt-24">
+        <div className="reveal relative mx-auto mt-20 max-w-[720px]">
           {/* Ollie perches on the window's top edge and follows your cursor */}
           <OllieSpot mood={ollie.spots.hero} follow className="!absolute -top-[68px] right-6 z-10 w-[80px] md:right-10" />
           <HeroWindow />

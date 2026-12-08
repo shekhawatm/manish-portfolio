@@ -17,7 +17,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <h2 id={`${id}-title`} className="max-w-[30ch] text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] md:text-[38px]">
+      <h2 id={`${id}-title`} className="max-w-[36ch] text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] md:text-[38px]">
         {title}
         {lead && <span className="font-normal text-muted"> {lead}</span>}
       </h2>
