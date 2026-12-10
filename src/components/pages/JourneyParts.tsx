@@ -26,7 +26,8 @@ export function Experience() {
                   {ladder.map((r) => (
                     <li key={r.title + r.years} className={r.current ? "is-now" : ""}>
                       <p className="flex items-center gap-2 t-label tnum">
-                        {r.years}
+                        {/* the current role shows its start year and a Now tag, not "2025 – now Now" */}
+                        {r.current ? r.years.replace(/\s*–\s*now$/i, "") : r.years}
                         {r.current && <span className="now-pill">{jp.nowLabel}</span>}
                       </p>
                       <p className="mt-0.5 text-[15px] text-text">{r.title}</p>
