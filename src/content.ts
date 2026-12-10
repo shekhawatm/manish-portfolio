@@ -435,11 +435,12 @@ export const journeyPage = {
   title: "A decade of hiring, one craft.",
   lead: "From technical recruiter to head of recruiting and culture, newest first.",
   companiesTitle: "Where I've worked",
+  companiesLead: "Newest first. At Fireflies.ai since its first people hire.",
   sharedRole: "Agency years at",
   rolesLabel: "Roles",
   nowLabel: "Now",
   timelineTitle: "Changelog",
-  timelineLead: "Roles, wins and launches, filtered by year.",
+  timelineLead: "Roles, wins and launches, year by year.",
   filterLabel: "Filter by year",
   allYears: "All",
   kindLabels: { role: "Role", win: "Win", hire: "Hire", tool: "Tool", ops: "Ops", event: "Event" } as Record<JourneyKind, string>,
@@ -467,10 +468,10 @@ export const journeyPage = {
   ] as { year: string; kind: JourneyKind; title: string; org: string; text: string }[],
   offsitesTitle: "Off-sites, planned in-house",
   offsites: [
-    { place: "Kuala Lumpur", country: "Malaysia", year: "2023" },
-    { place: "Dalat", country: "Vietnam", year: "2024" },
-    { place: "Mauritius", country: "Mauritius", year: "2025" },
-    { place: "Chiang Mai", country: "Thailand", year: "2026" },
+    { place: "Kuala Lumpur", country: "Malaysia", year: "2023", note: "The first company-wide in-person retreat." },
+    { place: "Dalat", country: "Vietnam", year: "2024", note: "Visas sorted for a team spread across continents." },
+    { place: "Mauritius", country: "Mauritius", year: "2025", note: "With a hackathon and a feedback round." },
+    { place: "Chiang Mai", country: "Thailand", year: "2026", note: "Planned in-house, with a design hackathon." },
   ],
   teamsTitle: "Teams I built from scratch",
   teamsLead: "Each one starting with its first hire.",
@@ -641,6 +642,7 @@ export const notFoundPage = {
   title: "This page isn't here.",
   lead: "The link may be old. Everything lives on the main pages now.",
   cta: "Go to the home page",
+  orLabel: "Or try one of these",
 };
 
 /** The command window under the hero: real links, laid out like a launcher. */
