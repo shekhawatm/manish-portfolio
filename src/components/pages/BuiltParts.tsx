@@ -104,18 +104,23 @@ export function BuiltBrowser() {
           <h2 id="more" className="t-card">
             {bp.moreTitle}
           </h2>
-          {/* compact store-style rows: icon beside the text */}
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            {more.map((m) => {
+          {/* one quiet directory: rows with hairlines, two columns on wide screens. Not links, so no hover lift. */}
+          <ul className="reveal card mt-6 grid overflow-hidden p-0! lg:grid-cols-2">
+            {more.map((m, i) => {
               const Icon = iconFor[m.icon] ?? Kanban;
               return (
-                <li key={m.title} className="card lift spotlight group flex h-full items-start gap-3 p-4!">
-                  <span className="icon-chip">
+                <li
+                  key={m.title}
+                  className={`flex items-start gap-3 border-hairline px-5 py-4 ${i > 0 ? "border-t" : ""} ${i === 1 ? "lg:border-t-0" : ""} ${i % 2 === 0 ? "lg:border-r" : ""}`}
+                >
+                  <span className="icon-chip mt-0.5 shrink-0">
                     <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <div className="min-w-0">
-                    <p className="t-label">{m.category}</p>
-                    <h3 className="t-card mt-0.5">{m.title}</h3>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="text-[15px] font-medium tracking-[-0.01em] text-text">{m.title}</h3>
+                      <p className="shrink-0 t-label">{m.category}</p>
+                    </div>
                     <p className="mt-1 t-small text-muted">{m.text}</p>
                   </div>
                 </li>
