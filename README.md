@@ -20,7 +20,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **Less decoration.** No light fans, streaks, emoji badges or glossy icons. Colour comes from soft background light, plus a soft colour tint on page and card icons.
 - **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. The corner owl hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
-- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Journey and Built share one filter style: a floating segmented control that scrolls in one row on phones, with a soft edge fade.
+- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Only things you can click lift on hover; plain info cards, such as the Approach rules and the Built tool list, stay still. Journey and Built share one filter style: a floating segmented control that scrolls in one row on phones, with a soft edge fade.
 - **Motion.** Content fades up once, pages fade in, and logos move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
 
 ### Pages
@@ -29,8 +29,8 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 |---|---|
 | Home | Hero, a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, an Ask chat, kind words, and a closing call to action |
 | `/journey` | Every company on one list, a changelog by year with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
-| `/built` | Filter chips, four featured tools with product previews, and everything else |
-| `/approach` | Five rules I hire by, and how I work |
+| `/built` | A segmented filter, the free tools, four featured tools with product previews, then every other tool in one quiet two-column list (title, category and one line each) |
+| `/approach` | Five rules I hire by (each with a small accent number and the rule as the headline), the bots behind rule three, and how I work |
 | `/praise` | Award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
 | `/hello` | Email as a big copy button (press C), LinkedIn and GitHub |
 | 404 | A short note, a button home, and links to every page |
