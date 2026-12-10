@@ -660,6 +660,48 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
   color: color-mix(in srgb, var(--c) 70%, #000);
 }
 
+/* Section headings that are jump targets stop below the sticky top bar. */
+main h2[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Reflective sheen: a soft band of light that crosses a card once as it scrolls in (::after)
+   and again on hover (::before). Pure decoration: no layout, no pointer events. */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::before,
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 36%,
+    rgb(255 255 255 / 0.05) 44%,
+    rgb(255 255 255 / 0.11) 50%,
+    rgb(255 255 255 / 0.05) 56%,
+    transparent 64%
+  );
+  transform: translateX(-120%);
+}
+:root.light .sheen::before,
+:root.light .sheen::after {
+  background: linear-gradient(
+    110deg,
+    transparent 36%,
+    rgb(255 255 255 / 0.4) 44%,
+    rgb(255 255 255 / 0.75) 50%,
+    rgb(255 255 255 / 0.4) 56%,
+    transparent 64%
+  );
+}
+
 /* Product-panel window frame. */
 .window {
   border-radius: 16px;
@@ -719,6 +761,54 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
     }
     to {
       opacity: 1;
+    }
+  }
+
+  /* Sheen: once as the card scrolls in (staggered like the cards), and again on hover. */
+  html.js .sheen.in::after,
+  html.js .reveal.in > .sheen::after {
+    animation: sheen-pass 1.5s var(--ease) calc(var(--i, 0) * 110ms + 350ms) 1 both;
+  }
+  @keyframes sheen-pass {
+    from {
+      transform: translateX(-120%);
+    }
+    to {
+      transform: translateX(120%);
+    }
+  }
+  .sheen:hover::before {
+    transform: translateX(120%);
+    transition: transform 1s var(--ease);
+  }
+
+  /* Praise icons tilt up with a small spring when their card is hovered. */
+  .praise-icon,
+  .quote-mark {
+    transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .group:hover .praise-icon {
+    transform: translateY(-2px) rotate(-8deg) scale(1.06);
+  }
+  .group:hover .quote-mark {
+    transform: translateY(-1px) scale(1.12);
+  }
+
+  /* The awards shelf: the five icons pop in one by one, 2021 to 2025. */
+  html.js .award-stat .shelf-mini {
+    opacity: 0;
+  }
+  html.js .award-stat.in .shelf-mini {
+    animation: pop-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--k) * 90ms + 400ms) both;
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 }
