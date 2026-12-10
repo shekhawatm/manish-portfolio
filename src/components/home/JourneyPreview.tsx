@@ -1,6 +1,6 @@
 import { ArrowRight, Globe2 } from "lucide-react";
 import Link from "next/link";
-import { journeyPreview as j } from "@/content";
+import { journeyPage as jp, journeyPreview as j } from "@/content";
 import { SectionHeader } from "../ui/SectionHeader";
 
 export function JourneyPreview() {
@@ -17,9 +17,13 @@ export function JourneyPreview() {
                     className={`absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full border border-hairline-strong ${i === 0 ? "bg-ember" : "bg-canvas"}`}
                     aria-hidden="true"
                   />
-                  <p className="t-label tnum">{r.year}</p>
+                  <p className="flex items-center gap-2 t-label tnum">
+                    {r.year}
+                    {i === 0 && <span className="now-pill">{jp.nowLabel}</span>}
+                  </p>
                   <p className="mt-1 text-text">{r.title}</p>
-                  <p className="t-small text-muted">{r.org}</p>
+                  {/* the heading already names Fireflies.ai, so only another company is shown */}
+                  {r.org !== "Fireflies.ai" && <p className="t-small text-muted">{r.org}</p>}
                 </li>
               ))}
             </ol>
@@ -28,7 +32,7 @@ export function JourneyPreview() {
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
-          <div className="reveal card reach-card self-start lg:sticky lg:top-28 lg:col-span-5" style={{ "--i": 2 } as React.CSSProperties}>
+          <div className="reveal card reach-card self-start lg:col-span-5" style={{ "--i": 2 } as React.CSSProperties}>
             <div className="flex items-center gap-3">
               <span className="icon-chip">
                 <Globe2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
