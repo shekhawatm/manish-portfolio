@@ -9,11 +9,12 @@ Personal portfolio of Manish Shekhawat, Head of Recruiting & Culture at Fireflie
 The site is product-like and uncluttered, in the spirit of tools such as Superhuman, Grok and Raycast: a deep near-black canvas lit by soft colour glows, crisp white type, glassy cards and one vivid accent.
 
 - **Dark first, light theme too.** It follows your system setting, or you can switch with the theme button or the ⌘K menu.
-- **Deep canvas, soft glows.** A near-black page (a soft lavender white in light mode) lit by blurred violet, coral and orange light. A gentle wash stays behind the whole page as you scroll, and each home section gets one soft pool of colour on alternating sides.
-- **Glass cards.** Cards, windows and buttons are frosted glass with a hairline edge and a lit top rim. They lift slightly and glow on hover.
+- **Deep canvas, soft glows.** A near-black page (a soft lavender white in light mode) lit by blurred violet, coral and orange light. A gentle wash stays behind the whole page as you scroll, and each home section gets one soft pool of colour on alternating sides. The pools are kept faint (50% in dark, 70% in light), so the cards on top stay neutral instead of turning brown or red.
+- **Glass cards.** Cards, windows and buttons are frosted glass with a hairline edge and a lit top rim. They lift slightly and glow on hover. The glass only blurs what is behind it and never boosts its colour.
 - **One vivid accent.** Coral running into orange, used for the hero's second line, the status dot, links, focus rings, hover glows and the site mark.
 - **One spacing system.** A 1080px page width, calm section spacing and soft 12–16px corners everywhere.
 - **One type system.** Inter for words, with big, tight, confident headings; a mono face only for keycaps.
+- **A page menu on phones and tablets.** Below 1024px wide the page links move into a menu button at the top right. It opens a small sheet with Journey, Built, Approach, Praise and Say hello, each an easy 48px tap. It closes with Esc, a tap outside, or when you pick a page, and works with a keyboard and screen readers. On laptops and desktops the links sit in the top bar as before.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
 - **Lively company logos.** The logos glide past on a slow loop that pauses under your pointer or keyboard focus. Each one lifts, tilts and glows on hover and does a springy bounce when clicked, on the home page and in the Journey company tabs.
 - **Less decoration.** No light fans, streaks, emoji badges or glossy icons. Colour comes from soft background light, plus a soft colour tint on page and card icons.
@@ -65,7 +66,7 @@ All colours are tokens at the top of `src/app/globals.css`, with one set for dar
 | `--glow-violet`, `--glow-coral`, `--glow-orange` | soft violet, coral and orange light | slightly stronger, so the colour shows on white | Background glows only, never text |
 | `--ambient` | 0.75 | 1 | Strength of the page-long colour wash |
 
-Home sections carry a `data-mood` attribute that picks their soft background light: `teal` and `violet` give violet, `green` gives orange, `plum` gives coral.
+Home sections carry a `data-mood` attribute that picks their soft background light: `teal` and `violet` give violet, `green` gives orange, `plum` gives coral. The `.mood-wash` pool is drawn at 50% opacity in dark and 70% in light; raise it there if you want more colour. Cards use `backdrop-filter: blur(16px)` with no saturate, so they don't pick up the glow.
 
 ## Mascots
 
