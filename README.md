@@ -31,7 +31,7 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 | `/journey` | Every company on one list, a changelog by year with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
 | `/built` | A segmented filter, the free tools, four featured tools with product previews, then every other tool in one quiet two-column list (title, category and one line each) |
 | `/approach` | Five rules I hire by (each with a small accent number and the rule as the headline), the bots behind rule three, and how I work |
-| `/praise` | Award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
+| `/praise` | An at-a-glance row of counts, award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
 | `/hello` | Email as a big copy button (press C), LinkedIn and GitHub |
 | 404 | A short note, a button home, and links to every page |
 
@@ -123,7 +123,8 @@ Each company is shown as an app-style tile with its official logo. If a company 
 | Walmart Labs | Home wall | Walmart Global Tech (tech.walmart.com) |
 | Myntra | Home wall | myntra.com |
 | Visa | Home wall | Simple Icons |
-| EdTech (stealth), Anzy Careers, Astra HR Services | Journey list | Letter tile (no official logo found) |
+| Anzy Careers | Journey list | anzyglobal.com (the firm now trades as Anzy Global; the "A" mark is cropped from its header logo) |
+| EdTech (stealth), Astra HR Services | Journey list | Letter tile (no official logo found) |
 
 **To add or change a logo:**
 
@@ -137,13 +138,16 @@ Each company is shown as an app-style tile with its official logo. If a company 
 
 ## Praise page
 
-Three sections, each with its own shape:
+Three sections, each with its own shape, under an at-a-glance row:
 
-- **Awards.** The five Fireflies.ai awards are even cards, each with its own icon (a flame for No Chill, a bolt, a rocket, a trend line, a battery) and a date pill. A sixth tile sums them up: 5 awards, one every year from 2021 to 2025. Earlier wins sit in two compact panels, **More wins at work** and **School and college**, each with its own icon too.
-- **Recommendations.** One spotlight quote in large type, then cards with initials avatars and each person's role and year. Six show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
-- **Certifications.** Tiles with a topic icon (people for diversity, a megaphone for employer branding, a chart for Google Analytics, and so on), the course, the issuer and a year pill. The publication has its own card below.
+- **At a glance.** Four icon tiles with counts taken from the content: Fireflies.ai awards, recommendations, certifications and earlier wins. Each jumps to its section.
+- **Awards.** The five Fireflies.ai awards are even cards, each with its own icon (a flame for No Chill, a bolt, a rocket, a trend line, a battery) and a date pill. A sixth tile sums them up: 5 awards, one every year from 2021 to 2025, with the five award icons in a row that pop in one by one. Earlier wins sit in two compact panels, **More wins at work** and **School and college**, each with its own icon too.
+- **Recommendations.** One spotlight quote in large type, then cards with initials avatars, the year beside each name and the role below. Each quote mark takes the person's colour. Six show at first, and a **Show all 12 recommendations** button opens the rest. A link goes to all of them on LinkedIn.
+- **Certifications.** Tiles with a topic icon (people for diversity, a megaphone for employer branding, a chart for Google Analytics, and so on), the course, the issuer with a small green tick, and a year pill. The publication has its own card below.
 
-Icons sit on softly tinted tiles that cycle through five calm colours and work in both themes.
+Icons sit on softly tinted tiles that cycle through five calm colours and work in both themes. Each section heading has one too.
+
+**Motion:** a soft reflective sheen crosses each card once as it scrolls in and again on hover, and icons tilt up with a small spring. Info cards don't lift on hover because they aren't links; the count tiles, which are, do. All of it is off with "reduce motion".
 
 **To change it** (all in `src/content.ts`):
 
