@@ -20,11 +20,13 @@ function Person({ name, role, year, i, big = false }: { name: string; role: stri
       >
         {initials(name)}
       </span>
-      <span className="min-w-0">
-        <span className="block t-small font-medium text-text">{name}</span>
-        <span className="block text-[13px] leading-snug text-muted">
-          {role} · <span className="font-mono tnum">{year}</span>
+      <span className="min-w-0 flex-1">
+        {/* year sits beside the name, so it never wraps onto a line of its own */}
+        <span className="flex items-baseline justify-between gap-3">
+          <span className="t-small font-medium text-text">{name}</span>
+          <span className="shrink-0 font-mono text-[12px] text-muted tnum">{year}</span>
         </span>
+        <span className="block text-[13px] leading-snug text-muted">{role}</span>
       </span>
     </figcaption>
   );
