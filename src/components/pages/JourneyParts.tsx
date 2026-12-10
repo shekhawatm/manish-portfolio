@@ -1,150 +1,107 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { journey, journeyPage as jp, work} from "@/content";
-import { popLogo } from "@/lib/pop";
+import { journey, journeyPage as jp, work, type JourneyKind } from "@/content";
 import { CompanyLogo } from "../ui/CompanyLogo";
 
+const HOME_ORG = "Fireflies.ai";
 
-/** Company tabs: Fireflies.ai first and open; arrow keys move between tabs. */
-export function CompanyTabs() {
-  const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const roles = (org: string) => journey.roles.filter((r) => r.org.includes(org) || r.title.includes(org));
-  const onKey = (e: React.KeyboardEvent, i: number) => {
-    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!d) return;
-    e.preventDefault();
-    const n = (i + d + work.length) % work.length;
-    setActive(n);
-    refs.current[n]?.focus();
-  };
-  const w = work[active];
-  const rs = roles(w.org);
-  const one = rs.length === 1 ? rs[0] : null;
-  // a role shared by two companies (the agency years) says so, so each card stays accurate
-  const shared = one && one.org.includes(" · ") ? `${jp.sharedRole} ${one.org.replace(" · ", " and ")}, ${one.years}` : null;
+/** Every company on one calm list, newest first. Fireflies.ai shows the climb as a small ladder. */
+export function Experience() {
+  const ladder = journey.roles.filter((r) => r.org === HOME_ORG);
   return (
-    <div className="reveal">
-      <div role="tablist" aria-label={jp.companiesTitle} className="-mx-1 flex flex-wrap gap-1">
-        {work.map((c, i) => (
-          <button
-            key={c.org + c.years}
-            ref={(el) => {
-              refs.current[i] = el;
-            }}
-            role="tab"
-            id={`tab-${i}`}
-            aria-selected={i === active}
-            aria-controls={`panel-${i}`}
-            tabIndex={i === active ? 0 : -1}
-            onClick={(e) => {
-              setActive(i);
-              popLogo(e.currentTarget);
-            }}
-            onKeyDown={(e) => onKey(e, i)}
-            className={`logo-hover inline-flex h-11 items-center gap-2 rounded-lg px-3 t-small transition-colors duration-200 ${
-              i === active ? "bg-surface text-text ring-1 ring-hairline-strong" : "text-muted hover:text-text"
-            }`}
-          >
-            <CompanyLogo name={c.org} tint={c.color} mark={c.mark} className="logo-live h-6 w-6 text-[10px]" />
-            {c.org}
-          </button>
-        ))}
-      </div>
-      <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="card mt-4 md:p-8!">
-        {/* header: who, what, when */}
-        <div className="flex items-start gap-4">
-          <CompanyLogo name={w.org} tint={w.color} mark={w.mark} className="h-12 w-12 text-[16px]" />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <p className="t-card">{w.org}</p>
-              <span className="tnum rounded-full border border-hairline px-2.5 py-0.5 t-small text-muted">{w.years}</span>
+    <ol className="reveal card divide-y divide-hairline overflow-hidden p-0!">
+      {work.map((w) => {
+        const home = w.org === HOME_ORG;
+        return (
+          <li key={w.org + w.years} className="flex gap-4 px-5 py-5 md:px-6">
+            <CompanyLogo name={w.org} tint={w.color} mark={w.mark} className="h-10 w-10 shrink-0 text-[13px]" />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                <h3 className="text-[16px] font-medium tracking-[-0.01em] text-text">{w.org}</h3>
+                <p className="tnum t-small text-muted">{w.years}</p>
+              </div>
+              {home ? (
+                <ol className="ladder mt-4" aria-label={jp.rolesLabel}>
+                  {ladder.map((r) => (
+                    <li key={r.title + r.years} className={r.current ? "is-now" : ""}>
+                      <p className="flex items-center gap-2 t-label tnum">
+                        {r.years}
+                        {r.current && <span className="now-pill">{jp.nowLabel}</span>}
+                      </p>
+                      <p className="mt-0.5 text-[15px] text-text">{r.title}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="mt-0.5 t-small text-muted">{w.role}</p>
+              )}
             </div>
-            <p className="mt-1 t-small text-muted">{w.role}</p>
-          </div>
-        </div>
-        {one ? (
-          // one role: what the work was, without repeating the title
-          <div className="mt-6 border-t border-hairline pt-6">
-            {shared && <p className="t-label mb-2">{shared}</p>}
-            <p className="max-w-[68ch] text-text">{one.text}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {one.tags.map((t) => (
-                <li key={t} className="rounded-full border border-hairline bg-sunk px-2.5 py-0.5 t-small text-muted">{t}</li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          // several roles: the climb, newest first
-          <div className="mt-6 border-t border-hairline pt-6">
-            <p className="t-label">{jp.rolesLabel}</p>
-            <ol className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rs.map((r) => (
-                <li key={r.title + r.years} className="border-l-2 pl-3" style={{ borderColor: r.current ? w.color : "var(--hairline-strong)" }}>
-                  <p className="flex items-center gap-2 t-label tnum">
-                    {r.years}
-                    {r.current && <span className="rounded-full px-1.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: w.color, background: `color-mix(in srgb, ${w.color} 14%, transparent)` }}>{jp.nowLabel}</span>}
-                  </p>
-                  <p className="mt-1 text-text">{r.title}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </div>
-    </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
-/** Changelog grouped by year, with a sticky year filter. */
+const KIND_DOT: Record<JourneyKind, string> = {
+  role: "#8b7cff",
+  win: "var(--ember)",
+  tool: "#4d8dff",
+  hire: "#22b07d",
+  ops: "#d99a2b",
+  event: "var(--muted)",
+};
+
+/** Changelog by year, with a floating year switcher. Off-sites live in their own section, so they're left out here. */
 export function Changelog() {
-  const years = Array.from(new Set(jp.entries.map((e) => e.year)));
+  const entries = jp.entries.filter((e) => e.kind !== "event");
+  const years = Array.from(new Set(entries.map((e) => e.year)));
   const [year, setYear] = useState<string | null>(null);
   const shown = years.filter((y) => !year || y === year);
+  const root = useRef<HTMLDivElement>(null);
+
+  const pick = (y: string | null) => {
+    setYear(y);
+    // if the reader has scrolled past the top of the list, bring the result into view
+    const r = root.current;
+    if (r && r.getBoundingClientRect().top < 0) r.scrollIntoView({ block: "start" });
+  };
 
   return (
-    <div>
-      <div className="sticky top-16 z-10 -mx-4 border-b border-hairline bg-canvas px-4 py-2 md:-mx-6 md:px-6">
-        <div role="group" aria-label={jp.filterLabel} className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
+    <div ref={root} className="scroll-mt-20">
+      <div className="sticky top-[72px] z-10 flex">
+        <div role="group" aria-label={jp.filterLabel} className="segmented scroll-fade max-w-full overflow-x-auto [scrollbar-width:none]">
           {[null, ...years].map((y) => (
-            <button
-              key={y ?? "all"}
-              type="button"
-              aria-pressed={year === y}
-              onClick={() => setYear(y)}
-              className={`inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-lg px-3 text-[14px] tnum transition-colors duration-200 ${
-                year === y ? "bg-surface text-text ring-1 ring-hairline-strong" : "text-muted hover:text-text"
-              }`}
-            >
+            <button key={y ?? "all"} type="button" aria-pressed={year === y} onClick={() => pick(y)} className="press tnum">
               {y ?? jp.allYears}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="mt-8 space-y-12">
-        {shown.map((y) => (
-          <section key={y} aria-labelledby={`year-${y}`} className="grid gap-4 md:grid-cols-12 md:gap-6">
-            <h3 id={`year-${y}`} className="text-[20px] font-semibold tracking-[-0.02em] tnum text-text md:col-span-2">
+      <div key={year ?? "all"} className="page-fade mt-8">
+        {shown.map((y, gi) => (
+          <section key={y} aria-labelledby={`year-${y}`} className={`grid gap-4 md:grid-cols-12 md:gap-6 ${gi ? "mt-10 border-t border-hairline pt-10" : ""}`}>
+            <h3 id={`year-${y}`} className="tnum text-[20px] font-semibold tracking-[-0.02em] text-text md:sticky md:top-[148px] md:col-span-2 md:self-start">
               {y}
             </h3>
-            <ol className="space-y-6 md:col-span-10">
-              {jp.entries
+            <ol className="space-y-7 md:col-span-10">
+              {entries
                 .filter((e) => e.year === y)
-                .map((e) => {
-                  return (
-                    <li key={e.title} className="group flex gap-4 border-b border-hairline pb-6 last:border-b-0 last:pb-0">
-                      <div className="min-w-0">
-                        <p className="t-label">
-                          {jp.kindLabels[e.kind]} · {e.org}
-                        </p>
-                        <p className="mt-1 text-text">{e.title}</p>
-                        <p className="measure mt-1 t-small text-muted">{e.text}</p>
-                      </div>
-                    </li>
-                  );
-                })}
+                .map((e) => (
+                  <li key={e.title}>
+                    <p className="flex items-center gap-2 t-label">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: KIND_DOT[e.kind] }} aria-hidden="true" />
+                      <span>
+                        {jp.kindLabels[e.kind]}
+                        {e.org !== HOME_ORG && ` · ${e.org}`}
+                      </span>
+                    </p>
+                    <p className="mt-1.5 text-[16px] font-medium tracking-[-0.01em] text-text">{e.title}</p>
+                    <p className="measure mt-1 t-small text-muted">{e.text}</p>
+                  </li>
+                ))}
             </ol>
           </section>
         ))}

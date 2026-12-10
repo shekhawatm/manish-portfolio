@@ -34,7 +34,7 @@ function Person({ name, role, year, i, big = false }: { name: string; role: stri
 export function QuoteWall() {
   const [all, setAll] = useState(false);
   const [lead, ...rest] = recommendations.items;
-  const shown = all ? rest : rest.slice(0, 5);
+  const shown = all ? rest : rest.slice(0, 6);
 
   return (
     <>

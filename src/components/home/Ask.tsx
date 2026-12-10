@@ -33,7 +33,7 @@ export function Ask() {
                       type="button"
                       aria-pressed={j === i}
                       onClick={() => setI(j)}
-                      className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left t-small transition-colors duration-200 ${
+                      className={`press flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left t-small transition-colors duration-200 ${
                         j === i ? "bg-hairline text-text" : "text-muted hover:text-text"
                       }`}
                     >
@@ -62,7 +62,7 @@ export function Ask() {
                     type="button"
                     aria-pressed={j === i}
                     onClick={() => setI(j)}
-                    className={`inline-flex h-11 shrink-0 items-center rounded-lg border px-3 t-small ${
+                    className={`press inline-flex h-11 shrink-0 items-center rounded-lg border px-3 t-small ${
                       j === i ? "border-hairline-strong bg-surface text-text" : "border-hairline text-muted"
                     }`}
                   >
