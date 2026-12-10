@@ -126,7 +126,7 @@ export function Nav() {
                       href={n.href}
                       onClick={() => setMenu(false)}
                       aria-current={active ? "page" : undefined}
-                      className={`group flex min-h-12 items-center justify-between rounded-lg px-3 text-[16px] transition-colors duration-150 ${active ? "bg-hairline text-text" : "text-muted hover:bg-hairline hover:text-text"}`}
+                      className={`press group flex min-h-12 items-center justify-between rounded-lg px-3 text-[16px] transition-colors duration-150 ${active ? "bg-hairline text-text" : "text-muted hover:bg-hairline hover:text-text"}`}
                     >
                       {n.label}
                       <ArrowRight className="h-4 w-4 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />

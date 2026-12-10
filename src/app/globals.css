@@ -83,9 +83,9 @@
     --ember-soft: rgb(230 70 50 / 0.08);
     --ember-ring: rgb(210 54 31 / 0.4);
     --grad-accent: linear-gradient(120deg, #d42a45 0%, #d2401f 50%, #b4520a 100%);
-    --glow-coral: rgb(255 110 95 / 0.26);
-    --glow-violet: rgb(130 100 255 / 0.24);
-    --glow-orange: rgb(255 170 70 / 0.22);
+    --glow-coral: rgb(255 110 95 / 0.17);
+    --glow-violet: rgb(130 100 255 / 0.16);
+    --glow-orange: rgb(255 170 70 / 0.15);
     --ambient: 1;
     --ill-ember: #e8552a;
     --ill-teal: #8a8a92;
@@ -119,9 +119,9 @@
   --ember-soft: rgb(230 70 50 / 0.08);
   --ember-ring: rgb(210 54 31 / 0.4);
   --grad-accent: linear-gradient(120deg, #d42a45 0%, #d2401f 50%, #b4520a 100%);
-  --glow-coral: rgb(255 110 95 / 0.26);
-  --glow-violet: rgb(130 100 255 / 0.24);
-  --glow-orange: rgb(255 170 70 / 0.22);
+  --glow-coral: rgb(255 110 95 / 0.17);
+  --glow-violet: rgb(130 100 255 / 0.16);
+  --glow-orange: rgb(255 170 70 / 0.15);
     --ambient: 1;
   --ill-ember: #e8552a;
   --ill-teal: #8a8a92;
@@ -618,21 +618,29 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
 .award-card,
 .quote-spot {
   background:
-    radial-gradient(120% 90% at 100% 0%, rgb(var(--mood-rgb, 236 164 48) / 0.16), transparent 60%),
+    radial-gradient(120% 90% at 100% 0%, rgb(var(--mood-rgb, 236 164 48) / 0.07), transparent 60%),
     var(--card-bg) !important;
 }
 /* home: the hiring-reach card glows softly from its corner */
 .reach-card {
   background:
-    radial-gradient(110% 80% at 100% 0%, rgb(140 118 255 / 0.18), transparent 60%),
+    radial-gradient(110% 80% at 100% 0%, rgb(140 118 255 / 0.1), transparent 60%),
     var(--card-bg) !important;
 }
 /* the summary tile beside the award cards: a warmer glow from the corner */
 .award-stat {
   background:
-    radial-gradient(100% 90% at 0% 100%, rgb(236 120 60 / 0.22), transparent 62%),
-    radial-gradient(80% 70% at 100% 0%, rgb(236 164 48 / 0.14), transparent 60%),
+    radial-gradient(100% 90% at 0% 100%, rgb(236 120 60 / 0.12), transparent 62%),
+    radial-gradient(80% 70% at 100% 0%, rgb(236 164 48 / 0.07), transparent 60%),
     var(--card-bg) !important;
+}
+/* a row of chips that scrolls sideways on phones: the right edge fades to show there is more */
+@media (max-width: 639px) {
+  .scroll-fade {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    padding-right: 32px;
+  }
 }
 /* Praise icon tile: a soft tint of its colour, a lit top edge and a coloured glyph */
 .praise-icon {
@@ -884,4 +892,115 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
   .marquee-copy {
     display: none !important;
   }
+}
+
+/* ---------- Click feel ----------
+   No grey tap flash on phones. Buttons, chips and link cards press in slightly
+   when clicked, so every tap gets a quiet answer. Off with reduced motion. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-gloss,
+.btn-ghost,
+.press,
+a.card,
+.lift {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease);
+}
+.btn-gloss:active,
+.btn-ghost:active,
+.press:active,
+a.card:active,
+.lift:has(a:active) {
+  transform: scale(0.98);
+  transition-duration: 60ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-gloss:active,
+  .btn-ghost:active,
+  .press:active,
+  a.card:active,
+  .lift:has(a:active) {
+    transform: none;
+  }
+}
+
+/* ---------- Segmented control (Journey years) ----------
+   One floating pill that holds its options; the chosen one sits on a raised tile. */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas); /* solid, so text scrolling underneath never shows through */
+  box-shadow: var(--shadow-panel);
+}
+.segmented > button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.segmented > button:hover {
+  color: var(--text);
+}
+.segmented > button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline-strong), 0 1px 2px rgb(0 0 0 / 0.2);
+}
+
+/* ---------- Role ladder (Journey, Fireflies.ai) ----------
+   A thin rail with one dot per role; the current role's dot is lit. */
+.ladder {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding-left: 20px;
+}
+.ladder::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--hairline-strong);
+}
+.ladder > li {
+  position: relative;
+}
+.ladder > li::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--canvas);
+  box-shadow: inset 0 0 0 1.5px var(--hairline-strong);
+}
+.ladder > li.is-now::before {
+  background: var(--ember);
+  box-shadow: 0 0 0 4px var(--ember-soft);
+}
+.now-pill {
+  border-radius: 999px;
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ember);
+  background: var(--ember-soft);
 }

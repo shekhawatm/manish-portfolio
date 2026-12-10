@@ -74,7 +74,7 @@ export function OllieCompanion() {
 
   return (
     <div
-      className={`fixed bottom-3 right-3 z-30 transition-[opacity,transform] duration-200 lg:bottom-6 lg:right-6 ${
+      className={`fixed bottom-3 right-3 z-30 max-sm:hidden transition-[opacity,transform] duration-200 lg:bottom-6 lg:right-6 ${
         visible ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >

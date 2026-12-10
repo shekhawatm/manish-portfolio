@@ -20,18 +20,16 @@ export function BuiltBrowser() {
   const live = bp.live.filter((l) => !cat || l.category === cat);
   const linkCls =
     "inline-flex h-11 items-center gap-1 rounded-lg border border-hairline bg-surface px-4 t-small text-text transition-colors duration-200 hover:border-ember";
-  const chip = (on: boolean) =>
-    `inline-flex h-11 min-w-11 items-center justify-center rounded-lg px-3 t-small transition-colors duration-200 ${on ? "bg-surface text-text ring-1 ring-hairline-strong" : "text-muted hover:text-text"}`;
 
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div role="group" aria-label={bp.filterLabel} className="-mx-1 flex flex-wrap gap-1">
-          <button type="button" aria-pressed={cat === null} onClick={() => setCat(null)} className={chip(cat === null)}>
+        <div role="group" aria-label={bp.filterLabel} className="segmented scroll-fade max-w-full overflow-x-auto [scrollbar-width:none]">
+          <button type="button" aria-pressed={cat === null} onClick={() => setCat(null)} className="press">
             {bp.all}
           </button>
           {bp.categories.map((c) => (
-            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={chip(cat === c)}>
+            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className="press">
               {c}
             </button>
           ))}
