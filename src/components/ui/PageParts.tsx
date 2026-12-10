@@ -31,9 +31,10 @@ export function PageHeader({ crumb, title, lead, art }: { crumb: string; title: 
 }
 
 /** A quieter heading for blocks inside a page. */
-export function BlockTitle({ id, title, lead }: { id?: string; title: string; lead?: string }) {
+export function BlockTitle({ id, title, lead, icon }: { id?: string; title: string; lead?: string; icon?: React.ReactNode }) {
   return (
-    <div className="reveal">
+    <div className={`reveal ${icon ? "flex items-start gap-3" : ""}`}>
+      {icon && <span className="mt-0.5 shrink-0">{icon}</span>}
       <h2 id={id} className="max-w-[40ch] text-[20px] font-semibold leading-[1.35] tracking-[-0.02em] md:text-[22px]">
         {title}
         {lead && <span className="font-normal text-muted"> {lead}</span>}

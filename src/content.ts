@@ -625,6 +625,13 @@ export const praisePage = {
   quotesLead: "From engineers and leaders I've hired, on LinkedIn.",
   publicationLabel: "Publication",
   readAll: "Read them all on LinkedIn",
+  statsLabel: "At a glance",
+  statAwards: "Fireflies.ai awards",
+  statQuotes: "Recommendations",
+  statCerts: "Certifications",
+  statWins: "Earlier wins",
+  shelfRowLabel: "One a year",
+  verified: "Issued by",
 };
 
 export const helloPage = {
@@ -777,7 +784,8 @@ export const moodEmoji: Record<string, string> = {
 /**
  * Official logos, taken from each company's own website or brand assets.
  * `full`: the logo is already an app icon, so it fills the tile edge to edge.
- * Companies without an entry (EdTech, Anzy Careers, Astra HR) show a letter tile.
+ * Anzy Careers uses the "A" mark from anzyglobal.com (the firm now trades as Anzy Global).
+ * Companies without an entry (EdTech, Astra HR) show a letter tile.
  */
 export const companyLogos: Record<string, { src: string; full?: boolean }> = {
   "Fireflies.ai": { src: "/logos/fireflies.png" },
@@ -788,6 +796,7 @@ export const companyLogos: Record<string, { src: string; full?: boolean }> = {
   Uber: { src: "/logos/uber.png", full: true },
   Swiggy: { src: "/logos/swiggy.svg" },
   "Walmart Labs": { src: "/logos/walmart.png" },
+  "Anzy Careers": { src: "/logos/anzy.png" },
   Myntra: { src: "/logos/myntra.png", full: true },
   Visa: { src: "/logos/visa.svg" },
 };

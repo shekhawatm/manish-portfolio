@@ -20,11 +20,13 @@ function Person({ name, role, year, i, big = false }: { name: string; role: stri
       >
         {initials(name)}
       </span>
-      <span className="min-w-0">
-        <span className="block t-small font-medium text-text">{name}</span>
-        <span className="block text-[13px] leading-snug text-muted">
-          {role} · <span className="font-mono tnum">{year}</span>
+      <span className="min-w-0 flex-1">
+        {/* year sits beside the name, so it never wraps onto a line of its own */}
+        <span className="flex items-baseline justify-between gap-3">
+          <span className="t-small font-medium text-text">{name}</span>
+          <span className="shrink-0 font-mono text-[12px] text-muted tnum">{year}</span>
         </span>
+        <span className="block text-[13px] leading-snug text-muted">{role}</span>
       </span>
     </figcaption>
   );
@@ -38,8 +40,8 @@ export function QuoteWall() {
 
   return (
     <>
-      <figure className="reveal card quote-spot mt-6 p-6! md:p-10!">
-        <Quote className="h-8 w-8 text-ember" strokeWidth={1.5} aria-hidden="true" />
+      <figure className="reveal card quote-spot sheen group mt-6 p-6! md:p-10!">
+        <Quote className="quote-mark h-8 w-8 text-ember" strokeWidth={1.5} aria-hidden="true" />
         <blockquote className="mt-4 max-w-[30ch] text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text md:text-[32px]">{lead.short}</blockquote>
         <p className="measure mt-4 t-small text-muted">“{lead.quote}”</p>
         <div className="mt-6">
@@ -49,9 +51,10 @@ export function QuoteWall() {
 
       <ul id="quote-list" className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((q, i) => (
-          <li key={q.name} className="card lift flex h-full min-w-0 flex-col p-5!">
+          <li key={q.name} className="card sheen group flex h-full min-w-0 flex-col p-5!" style={{ "--c": TINTS[(i + 1) % TINTS.length] } as React.CSSProperties}>
             <figure className="flex h-full flex-col">
-              <Quote className="h-4 w-4 text-ember" strokeWidth={1.75} aria-hidden="true" />
+              {/* the quote mark takes the same colour as the person's initials */}
+              <Quote className="quote-mark h-4 w-4 text-(--c)" strokeWidth={1.75} aria-hidden="true" />
               <blockquote className="mt-3 t-small text-text">“{q.quote}”</blockquote>
               <div className="mt-auto pt-5">
                 <Person name={q.name} role={q.role} year={q.year} i={i + 1} />

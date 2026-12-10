@@ -12,7 +12,7 @@ export default function HelloPage() {
       <PageHeader crumb={hp.crumb} title={hp.title} lead={hp.lead} />
 
       <section aria-label={hp.crumb} className="container-x pb-12 md:pb-16">
-        <div className="reveal">
+        <div className="reveal max-w-[720px]">
           <BigEmail />
         </div>
         <h2 className="reveal t-label mt-8">{hp.elsewhere}</h2>
