@@ -16,11 +16,11 @@ export default function ApproachPage() {
       <section aria-label={ap.title} className="container-x pb-12 md:pb-16">
         <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
           {ap.rules.map((r, i) => (
-            <li key={r.title} className={`reveal card lift spotlight flex h-full flex-col ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`} style={{ "--i": i } as React.CSSProperties}>
-              <span className="text-[40px] font-semibold leading-none tracking-[-0.04em] text-muted tnum" aria-hidden="true">
+            <li key={r.title} className={`reveal card flex h-full flex-col ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+              <span className="tnum font-mono text-[13px] font-medium text-ember" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h2 className="t-card mt-8">{r.title}</h2>
+              <h2 className="mt-3 text-[18px] font-semibold leading-snug tracking-[-0.015em] text-text">{r.title}</h2>
               <p className="mt-2 t-small text-muted">{r.text}</p>
             </li>
           ))}
