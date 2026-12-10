@@ -16,22 +16,24 @@ The site is product-like and uncluttered, in the spirit of tools such as Superhu
 - **One type system.** Inter for words, with big, tight, confident headings; a mono face only for keycaps.
 - **A page menu on phones and tablets.** Below 1024px wide the page links move into a menu button at the top right. It opens a small sheet with Journey, Built, Approach, Praise and Say hello, each an easy 48px tap. It closes with Esc, a tap outside, or when you pick a page, and works with a keyboard and screen readers. On laptops and desktops the links sit in the top bar as before.
 - **⌘K / Ctrl K command menu.** Jump to any page, section or action. Type `g` then a letter to go straight there: `g j` Journey, `g b` Built, `g a` Approach, `g p` Praise, `g s` Say hello, `g h` Home.
-- **Lively company logos.** The logos glide past on a slow loop that pauses under your pointer or keyboard focus. Each one lifts, tilts and glows on hover and does a springy bounce when clicked, on the home page and in the Journey company tabs.
+- **Lively company logos.** The logos glide past on a slow loop that pauses under your pointer or keyboard focus. Each one lifts, tilts and glows on hover and does a springy bounce when clicked, on the home page.
 - **Less decoration.** No light fans, streaks, emoji badges or glossy icons. Colour comes from soft background light, plus a soft colour tint on page and card icons.
-- **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. More in [Mascots](#mascots) below.
+- **One mascot: Ollie the owl, only where it helps.** On the hero, in the Ask chat and as the corner companion. The corner owl hides on phones, where it would sit on top of text. More in [Mascots](#mascots) below.
 - **Four product previews.** Candidate board, search-string builder, trial tracker and payroll checks. They're built in HTML with made-up data only.
-- **Motion.** Content fades up once, pages fade in, and logos move as above. All of it switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
+- **A quiet click feel.** Buttons, filter chips, menu rows and link cards press in slightly when clicked, and phones show no grey tap flash. Journey and Built share one filter style: a floating segmented control that scrolls in one row on phones, with a soft edge fade.
+- **Motion.** Content fades up once, pages fade in, and logos move as above. All of it, the click press included, switches off when you turn on "reduce motion", and the logos then sit in one still, wrapped row.
 
 ### Pages
 
 | Page | What's on it |
 |---|---|
 | Home | Hero, a moving row of company logos, three proof numbers, a journey preview with a hiring-reach card (30+ countries), a built preview with two free tools, an Ask chat, kind words, and a closing call to action |
-| `/journey` | Company tabs with logos, a changelog by year with a year filter, off-sites, teams built from scratch, and education |
+| `/journey` | Every company on one list, a changelog by year with a year filter, off-sites with notes, teams built from scratch, and education. More in [Journey page](#journey-page) below |
 | `/built` | Filter chips, four featured tools with product previews, and everything else |
 | `/approach` | Five rules I hire by, and how I work |
 | `/praise` | Award cards, earlier wins in two panels, a spotlight recommendation and a quote wall, and certification tiles. More in [Praise page](#praise-page) below |
 | `/hello` | Email as a big copy button (press C), LinkedIn and GitHub |
+| 404 | A short note, a button home, and links to every page |
 
 `/impact` now redirects to the proof section on the home page. Earlier designs are kept on branches `archive/v1-single-page` and `archive/v2-pages`.
 
@@ -63,10 +65,26 @@ All colours are tokens at the top of `src/app/globals.css`, with one set for dar
 | `--muted` | `#a3a3ad` | `#55555f` | Secondary text (passes AA) |
 | `--ember` | `#ff6a55` | `#d2361f` | The one accent (light mode is deeper so it passes AA) |
 | `--grad-accent` | coral to orange | deeper coral to amber | The hero's gradient line |
-| `--glow-violet`, `--glow-coral`, `--glow-orange` | soft violet, coral and orange light | slightly stronger, so the colour shows on white | Background glows only, never text |
+| `--glow-violet`, `--glow-coral`, `--glow-orange` | soft violet, coral and orange light | a gentle 15–17% tint, so white stays clean | Background glows only, never text |
 | `--ambient` | 0.75 | 1 | Strength of the page-long colour wash |
 
 Home sections carry a `data-mood` attribute that picks their soft background light: `teal` and `violet` give violet, `green` gives orange, `plum` gives coral. The `.mood-wash` pool is drawn at 50% opacity in dark and 70% in light; raise it there if you want more colour. Cards use `backdrop-filter: blur(16px)` with no saturate, so they don't pick up the glow.
+
+## Journey page
+
+Built to be skimmed in seconds, newest first.
+
+- **Where I've worked.** One list with every company, role and date (no tabs to click through). Fireflies.ai shows the climb as a small ladder, with the current role lit.
+- **Changelog.** Roles, wins, tools, hires and ops, grouped by year. Each entry has a small coloured dot for its type (violet role, coral win, blue tool, green hire, amber ops). The company is named only when it isn't Fireflies.ai. Off-sites are left out here because they have their own section.
+- **Year filter.** A floating segmented control that stays under the top bar. Picking a year shows just that year and brings it into view.
+- **Off-sites.** One card per off-site, with the year, the place and a short note.
+- **Teams and countries.** The teams built from scratch as chips, and the countries hired in as one line.
+
+### Change it
+
+- **Companies:** `work` in `src/content.ts`. The ladder uses the Fireflies.ai rows in `journey.roles`; mark the current one with `current: true`.
+- **Changelog entries:** `journeyPage.entries`. `kind` is one of `role`, `win`, `tool`, `hire`, `ops` (`event` rows are hidden). Dot colours are in `src/components/pages/JourneyParts.tsx`.
+- **Off-sites:** `journeyPage.offsites`, each with a `note`.
 
 ## Mascots
 
@@ -95,9 +113,9 @@ Each company is shown as an app-style tile with its official logo. If a company 
 
 | Company | Where it shows | Logo source |
 |---|---|---|
-| Fireflies.ai | Home wall, Journey tabs | fireflies.ai |
-| Pesto Tech | Home wall, Journey tabs | pesto.tech |
-| OYO | Home wall, Journey tabs | oyorooms.com |
+| Fireflies.ai | Home wall, Journey list | fireflies.ai |
+| Pesto Tech | Home wall, Journey list | pesto.tech |
+| OYO | Home wall, Journey list | oyorooms.com |
 | Amazon | Home wall | Wikimedia Commons |
 | Flipkart | Home wall | flipkart.com |
 | Uber | Home wall | uber.com |
@@ -105,7 +123,7 @@ Each company is shown as an app-style tile with its official logo. If a company 
 | Walmart Labs | Home wall | Walmart Global Tech (tech.walmart.com) |
 | Myntra | Home wall | myntra.com |
 | Visa | Home wall | Simple Icons |
-| EdTech (stealth), Anzy Careers, Astra HR Services | Journey tabs | Letter tile (no official logo found) |
+| EdTech (stealth), Anzy Careers, Astra HR Services | Journey list | Letter tile (no official logo found) |
 
 **To add or change a logo:**
 
