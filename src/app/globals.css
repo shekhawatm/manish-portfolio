@@ -323,8 +323,8 @@ p {
   border: 1px solid var(--hairline);
   background: var(--card-bg);
   box-shadow: var(--card-shadow);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%); /* prefixed first, so the minifier keeps both */
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px); /* prefixed first, so the minifier keeps both. No saturate: it turned the glows behind into tinted cards */
   padding: 20px;
 }
 @media (min-width: 768px) {
@@ -518,6 +518,27 @@ li:nth-child(5n + 5) .icon-chip { --c: #7a5cff; }
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(46% 60% at var(--wash-x, 85%) 40%, var(--wash, var(--glow-violet)), transparent 72%);
+  /* kept faint: the glass cards on top pick the colour up, so a strong pool tints them */
+  opacity: 0.5;
+}
+:root.light .mood-wash::before {
+  opacity: 0.7;
+}
+
+/* Small-screen page menu: drops in under the bar. */
+.menu-sheet {
+  animation: menu-in var(--dur-base, 200ms) var(--ease, ease-out) both;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet {
+    animation: none;
+  }
 }
 [data-mood="teal"].mood-wash { --wash: var(--glow-violet); --wash-x: 10%; }
 [data-mood="green"].mood-wash { --wash: var(--glow-orange); --wash-x: 90%; }
