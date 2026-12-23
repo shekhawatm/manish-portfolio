@@ -47,7 +47,7 @@ export function OneHero() {
         {site.name}
       </h1>
       <p className="body mt-3">
-        {o.intro.im} <b>{site.role}</b> {o.intro.at}{" "}
+        <b>{site.role}</b> {o.intro.at}{" "}
         <a href="https://fireflies.ai" target="_blank" rel="noopener noreferrer" className="u-link">
           {site.company}
           <span className="sr-only">{ui.newTab}</span>
@@ -125,7 +125,7 @@ export function OneExperience() {
   );
 }
 
-/** Offer acceptance by year, led by how far it has moved, then three quotes. */
+/** Offer acceptance by year, led by how far it has moved, then two quotes. */
 export function OneProof() {
   return (
     <section id="proof" aria-labelledby="proof-title" className="col sec">

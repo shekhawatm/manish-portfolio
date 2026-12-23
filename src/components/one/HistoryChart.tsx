@@ -55,7 +55,6 @@ export function HistoryChart() {
             {label}
           </span>
         </span>
-        <span className="history-source">{history.source}</span>
       </figcaption>
       <ol
         className={`history-bars ${on === null ? "" : "has-on"}`}
