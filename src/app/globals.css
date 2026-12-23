@@ -4072,7 +4072,7 @@ body::before {
   }
 }
 
-/* kind words: quote cards in the chart's style, the first across the full width and larger */
+/* kind words: two equal quote cards in the chart's style */
 .kind {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4107,17 +4107,6 @@ body::before {
   text-indent: -0.42em; /* the opening mark hangs in the padding, so the words line up with the avatar below */
   text-wrap: pretty;
 }
-.kind-card:first-child {
-  --glow: 280px;
-  grid-column: 1 / -1;
-  padding: 24px;
-}
-.kind-card:first-child blockquote {
-  font-size: 26px;
-  line-height: 36px;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
 .kind-mark {
   color: var(--ember);
 }
@@ -4140,7 +4129,7 @@ body::before {
   color: var(--muted);
 }
 .kind-role > span {
-  display: inline-block; /* a long role breaks before the company, never inside it */
+  display: block; /* role, then company */
 }
 @media (hover: hover) {
   .kind-card:hover::before,
@@ -4152,13 +4141,8 @@ body::before {
   .kind {
     grid-template-columns: minmax(0, 1fr);
   }
-  .kind-card,
-  .kind-card:first-child {
+  .kind-card {
     padding: 16px;
-  }
-  .kind-card:first-child blockquote {
-    font-size: 22px;
-    line-height: 31px;
   }
 }
 
@@ -4197,12 +4181,6 @@ body::before {
   line-height: 1;
   letter-spacing: 0;
   color: var(--ember);
-}
-.history-source {
-  flex-shrink: 0;
-  font-size: 13px;
-  line-height: 40px;
-  color: var(--muted);
 }
 .history-bars {
   position: relative;
@@ -4488,10 +4466,11 @@ body::before {
 }
 
 .beyond-n {
-  width: 48px;
+  width: 36px; /* an icon's width, so the text starts where every other list's does */
+  white-space: nowrap;
   flex-shrink: 0;
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.1;
   color: var(--ember);
 }

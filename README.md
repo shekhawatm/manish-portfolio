@@ -45,7 +45,7 @@ One page template for every page, so the site reads as one place, and each thing
 
 | Page | What lives there |
 |---|---|
-| [Home](#home-page) | Short previews: who I am, 3 tools, the experience list, 3 numbers, 3 quotes, and how to reach me |
+| [Home](#home-page) | Short previews: who I am, 3 tools, the experience list, 3 numbers, 2 quotes, and how to reach me |
 | [`/journey`](#journey-page) | Companies and roles, a short changelog of firsts told nowhere else, off-sites, teams, countries and education |
 | [`/built`](#built-page) | The only place tools are described: one list grouped by category, plus the stack behind them |
 | [`/approach`](#approach-page) | Five rules I hire by and how I work |
@@ -100,7 +100,7 @@ Short previews only; each links to the page that has the full story.
 - **Hero.** My cartoon, my name, what I do, three numbers (94% offer acceptance, 98% candidate rating, 33% faster time-to-hire) on soft cards with only the % in the accent. Pointing at a card lights it under the cursor, counts the number up again and swaps the label for its source (`detail` in `proof.items`); on a phone, a tap does it.
 - **Work.** Three tools as rows: an icon, the name, one line and its category. **See all 22 tools** goes to Built.
 - **Experience.** Company icon, company, role and years, newest first.
-- **Proof.** A chart of offer acceptance by year (66% in 2021 to 94% in 2026) that leads with the change, "+28 points", on a true 0 to 100 scale with only the latest year in the accent. Pointing at a year (or tapping it) moves the accent there, marks the 2021 level and shows that year's change in the headline. Then three recommendations as cards in the same style: the first large and full width, the other two side by side, quotes in the serif with the name and role below.
+- **Proof.** A chart of offer acceptance by year (66% in 2021 to 94% in 2026) that leads with the change, "+28 points", on a true 0 to 100 scale with only the latest year in the accent. Pointing at a year (or tapping it) moves the accent there, marks the 2021 level and shows that year's change in the headline. Then two recommendations as equal cards side by side (stacked on a phone), quotes in the serif with the name, role and company below, one line each.
 - **Teams at.** All ten companies as icon + name chips on a slow loop that pauses on hover.
 - **Where I've hired.** Two rows of country flags moving in opposite directions, with a link to Journey.
 - **Teams I built from scratch.** Fifteen colourful chips that pop in one by one.

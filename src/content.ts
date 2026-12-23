@@ -305,7 +305,6 @@ export const onePage = {
     back: "You found Ollie.",
   },
   intro: {
-    im: "I'm the",
     at: "at",
     since: "since 2020. I build",
     key: "hiring engines",
@@ -449,10 +448,10 @@ export const proof = {
   title: "Measured, not claimed.",
   lead: "Three rates from Fireflies.ai, each with its source.",
   /** Offer acceptance year by year (LinkedIn). The chart leads with the change from the first year to the last, worked out from `points`. */
-  history: { label: "Offer acceptance since", startLabel: "Where it started, in", fromLabel: "From", toLabel: "to", unit: "points", source: "Source: LinkedIn", points: [{ year: "2021", value: 66 }, { year: "2022", value: 83 }, { year: "2024", value: 83 }, { year: "2025", value: 87 }, { year: "2026", value: 94 }] },
+  history: { label: "Offer acceptance since", startLabel: "Where it started, in", fromLabel: "From", toLabel: "to", unit: "points", points: [{ year: "2021", value: 66 }, { year: "2022", value: 83 }, { year: "2024", value: 83 }, { year: "2025", value: 87 }, { year: "2026", value: 94 }] },
   /** `detail` replaces the label while someone points at the card, so keep it as short as the label. */
   items: [
-    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far. Source: LinkedIn.", detail: "LinkedIn, 2026 so far" },
+    { value: 94, suffix: "%", label: "Offer acceptance", note: "2026 so far.", detail: "2026 so far" },
     { value: 98, suffix: "%", label: "Candidate rating", note: "Candidate experience survey, out of 5.", detail: "Rated 4.5+ out of 5" },
     { value: 33, suffix: "%", label: "Faster time-to-hire", note: "After rebuilding the hiring process end to end.", detail: "With a new process" },
   ],
