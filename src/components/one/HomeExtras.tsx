@@ -1,7 +1,8 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Globe2, Plane, Users } from "lucide-react";
 import Link from "next/link";
 import { journey, journeyPage as jp, journeyPreview, onePage as o } from "@/content";
 import { CompanyIcon } from "../ui/CompanyIcon";
+import { ToneTile } from "../ui/ToneTile";
 
 /** A row that scrolls sideways in a loop (two copies make it seamless), pausing under the pointer.
     With reduced motion it is a still, wrapped row and the copy is hidden. */
@@ -46,9 +47,9 @@ export function TeamsAtStrip() {
 export function Beyond() {
   const b = o.beyond;
   const rows = [
-    { n: journeyPreview.reachStat, ...b.countries, sub: journeyPreview.regions.join(" · ") },
-    { n: String(jp.teams.length), ...b.teams, sub: `${jp.teams.slice(0, 3).join(", ")} ${b.andMore.replace("{n}", String(jp.teams.length - 3))}` },
-    { n: String(jp.offsites.length), ...b.offsites, sub: jp.offsites.map((s) => s.place).join(" · ") },
+    { icon: Globe2, n: journeyPreview.reachStat, ...b.countries, sub: journeyPreview.regions.join(" · ") },
+    { icon: Users, n: String(jp.teams.length), ...b.teams, sub: `${jp.teams.slice(0, 3).join(", ")} ${b.andMore.replace("{n}", String(jp.teams.length - 3))}` },
+    { icon: Plane, n: String(jp.offsites.length), ...b.offsites, sub: jp.offsites.map((s) => s.place).join(" · ") },
   ];
   return (
     <section aria-labelledby="beyond-title" className="col sec">
@@ -64,9 +65,11 @@ export function Beyond() {
         {rows.map((r) => (
           <li key={r.href}>
             <Link href={r.href} className="row work-row-link">
-              <span className="beyond-n tnum">{r.n}</span>
+              <ToneTile icon={r.icon} c="" />
               <span className="min-w-0 flex-1">
-                <span className="row-title">{r.label}</span>
+                <span className="row-title">
+                  {r.n} {r.label}
+                </span>
                 <span className="row-sub">{r.sub}</span>
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />

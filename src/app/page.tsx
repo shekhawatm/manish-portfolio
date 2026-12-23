@@ -1,5 +1,5 @@
 import { Beyond, TeamsAtStrip } from "@/components/one/HomeExtras";
-import { OneContact, OneExperience, OneHero, OneProof, OneWork } from "@/components/one/Sections";
+import { OneContact, OneExperience, OneHero, OneKindWords, OneProof, OneWork } from "@/components/one/Sections";
 
 /** Home: short previews only. Who I am with three numbers, the tools, experience, the offer chart and two quotes, the journey in three lines, and how to reach me. */
 export default function Home() {
@@ -9,6 +9,7 @@ export default function Home() {
       <OneWork />
       <OneExperience />
       <OneProof />
+      <OneKindWords />
       <TeamsAtStrip />
       <Beyond />
       <OneContact />

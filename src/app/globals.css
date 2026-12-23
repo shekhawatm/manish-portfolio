@@ -3521,7 +3521,7 @@ main[data-page="built"] #stack .rows > li:nth-child(3n + 1) .tone-icon { --c: #5
 main[data-page="built"] #stack .rows > li:nth-child(3n + 2) .tone-icon { --c: #b0336a !important; }
 main[data-page="built"] #stack .rows > li:nth-child(3n + 3) .tone-icon { --c: #185fa5 !important; }
 main[data-page="journey"] #countries .tone-icon { --c: #534ab7 !important; }
-main[data-page="hello"] .big-email .tone-icon { --c: #185fa5 !important; }
+main[data-page="hello"] .big-email .tone-icon { --c: #d2361f !important; }
 
 /* a gentle bounce when a row is hovered */
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -3951,7 +3951,7 @@ body::before {
 .hero-counts.hero-proof {
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 /* the three numbers: large and in the text colour, with only the % in the accent. The card is a soft tint of the
    page (white in light), lit from the top, so it needs almost no border. */
@@ -4147,11 +4147,11 @@ body::before {
 }
 
 /* offer acceptance by year: the change first, in the number cards' style, then one bar a year on a true 0 to 100 scale.
-   Past years are a warm neutral; only the latest wears the accent. Slim bars, flush with the text at both ends, on one baseline. */
+   Past years are a light tint of the accent; only the latest wears it in full. Slim bars, flush with the text at both ends, on one baseline. */
 .history {
   --glow: 280px;
   --plot: 168px;
-  --tone: color-mix(in srgb, var(--text) 72%, var(--ember));
+  --tone: var(--ember);
   margin-top: 24px;
   border-radius: 16px;
   border: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
@@ -4225,7 +4225,7 @@ body::before {
   display: block;
   height: calc(var(--v) / 100 * var(--plot));
   border-radius: 8px 8px 0 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 24%, transparent), color-mix(in srgb, var(--tone) 9%, transparent));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 34%, transparent), color-mix(in srgb, var(--tone) 12%, transparent));
 }
 .history-year {
   display: block;
@@ -4440,13 +4440,20 @@ body::before {
 .work-row-link {
   width: 100%;
 }
-/* a home section's heading and its link: 32px down to the first row's text (20px here, 12px in the row) */
+/* a home section's heading and its link. One rhythm down the page: 48px above the heading, 24px to the content,
+   48px below it. A row carries 12px of its own padding, so a list is pulled in by that much at both ends. */
 .sec-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+}
+.sec-head + .rows {
+  margin-block: -12px;
+}
+.sec-head + :is(.history, .kind) {
+  margin-top: 0;
 }
 /* the link keeps its 40px tap area without making the heading taller */
 .sec-head .row-link {
@@ -4465,15 +4472,6 @@ body::before {
   color: var(--ember);
 }
 
-.beyond-n {
-  width: 36px; /* an icon's width, so the text starts where every other list's does */
-  white-space: nowrap;
-  flex-shrink: 0;
-  font-family: var(--font-serif);
-  font-size: 22px;
-  line-height: 1.1;
-  color: var(--ember);
-}
 @media (max-width: 639px) {
   .work-row-link .row-meta {
     display: none;
