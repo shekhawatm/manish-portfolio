@@ -151,7 +151,7 @@ export function BuiltBrowser() {
         const Icon = CATS[g];
         return (
           <section key={g} id={slug(g)} aria-labelledby={`${slug(g)}-title`} className="tool-group">
-            <h2 id={`${slug(g)}-title`} className="sec-title flex items-center gap-2">
+            <h2 id={`${slug(g)}-title`} className="sec-title flex items-center gap-3">
               <span className="tone-icon h-9 w-9" style={{ "--c": CAT_C[g] } as React.CSSProperties} aria-hidden="true">
                 <Icon className="h-4 w-4" strokeWidth={1.75} />
               </span>
