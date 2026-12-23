@@ -125,16 +125,21 @@ export function OneExperience() {
   );
 }
 
-/** Offer acceptance by year, led by how far it has moved, then two quotes. */
+/** Offer acceptance by year, led by how far it has moved. */
 export function OneProof() {
   return (
     <section id="proof" aria-labelledby="proof-title" className="col sec">
       <Head id="proof" label={o.proof.idea} />
       <HistoryChart />
+    </section>
+  );
+}
 
-      <div className="mt-12">
-        <Head id="kind" label={o.kind.label} more={o.kind.more} />
-      </div>
+/** Two quotes, side by side. Praise has them all. */
+export function OneKindWords() {
+  return (
+    <section id="kind" aria-labelledby="kind-title" className="col sec">
+      <Head id="kind" label={o.kind.label} more={o.kind.more} />
       <KindWords />
     </section>
   );
