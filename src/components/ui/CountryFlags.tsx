@@ -1,5 +1,6 @@
 import { Earth, Globe2, Landmark, Sun, type LucideIcon } from "lucide-react";
 import { engine, journeyPage as jp } from "@/content";
+import { colorAt } from "@/lib/palette";
 
 /** ISO code and region for each country in engine.countries. A country not listed here falls under the last region. */
 export const COUNTRIES: Record<string, [code: string, region: string]> = {
@@ -11,27 +12,27 @@ export const COUNTRIES: Record<string, [code: string, region: string]> = {
   Mauritius: ["MU", "mea"], Thailand: ["TH", "apac"],
   Nigeria: ["NG", "mea"], "South Africa": ["ZA", "mea"], Egypt: ["EG", "mea"], Turkey: ["TR", "mea"],
 };
-/** One icon and colour per region, in display order. */
-const REGIONS: { key: string; icon: LucideIcon; c: string }[] = [
-  { key: "apac", icon: Sun, c: "#f0642e" },
-  { key: "americas", icon: Earth, c: "#2f6fec" },
-  { key: "europe", icon: Landmark, c: "#8b5cf6" },
-  { key: "mea", icon: Globe2, c: "#e0901a" },
+/** One icon per region, in display order. Colours follow the site palette, like every other list. */
+const REGIONS: { key: string; icon: LucideIcon }[] = [
+  { key: "apac", icon: Sun },
+  { key: "americas", icon: Earth },
+  { key: "europe", icon: Landmark },
+  { key: "mea", icon: Globe2 },
 ];
 export const flag = (code?: string) => (code ? String.fromCodePoint(...[...code].map((ch) => 0x1f1a5 + ch.charCodeAt(0))) : "🌐");
 
-/** The countries hired in, as flag pills in four region groups, each with its own colour and a count. Static and calm. */
+/** The countries hired in, as flag pills in four region groups, each with its own icon and a count. Static and calm. */
 export function CountryFlags() {
   const groups = REGIONS.map((r) => ({
     ...r,
     list: engine.countries.filter((c) => (COUNTRIES[c]?.[1] ?? "mea") === r.key),
   })).filter((g) => g.list.length);
   return (
-    <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-      {groups.map((g) => (
+    <div className="grid gap-6 sm:grid-cols-2">
+      {groups.map((g, i) => (
         <section key={g.key} aria-label={jp.regionLabels[g.key]} className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="tone-icon h-9 w-9" aria-hidden="true">
+          <div className="flex items-center gap-3">
+            <span className="tone-icon h-9 w-9" style={{ "--c": colorAt(i) } as React.CSSProperties} aria-hidden="true">
               <g.icon className="h-4 w-4" strokeWidth={1.75} />
             </span>
             <h3 className="row-title flex-1">{jp.regionLabels[g.key]}</h3>

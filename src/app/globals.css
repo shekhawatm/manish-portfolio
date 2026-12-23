@@ -3387,7 +3387,6 @@ main[data-page="journey"] .rows > li:nth-child(5n + 2) .tone-icon { --c: #0891b2
 main[data-page="journey"] .rows > li:nth-child(5n + 3) .tone-icon { --c: #0d9488 !important; }
 main[data-page="journey"] .rows > li:nth-child(5n + 4) .tone-icon { --c: #6366f1 !important; }
 main[data-page="journey"] .rows > li:nth-child(5n + 5) .tone-icon { --c: #0284c7 !important; }
-main[data-page="journey"] #countries .tone-icon { --c: #0d9488 !important; }
 
 main[data-page="approach"] .rows > li:nth-child(5n + 1) .tone-icon { --c: #7c3aed !important; }
 main[data-page="approach"] .rows > li:nth-child(5n + 2) .tone-icon { --c: #db2777 !important; }
@@ -3520,7 +3519,6 @@ main:not([data-page="built"]) .rows > li:nth-child(6n + 6) :is(.tone-icon, .prai
 main[data-page="built"] #stack .rows > li:nth-child(3n + 1) .tone-icon { --c: #534ab7 !important; }
 main[data-page="built"] #stack .rows > li:nth-child(3n + 2) .tone-icon { --c: #b0336a !important; }
 main[data-page="built"] #stack .rows > li:nth-child(3n + 3) .tone-icon { --c: #185fa5 !important; }
-main[data-page="journey"] #countries .tone-icon { --c: #534ab7 !important; }
 main[data-page="hello"] .big-email .tone-icon { --c: #d2361f !important; }
 
 /* a gentle bounce when a row is hovered */
@@ -4491,5 +4489,64 @@ body::before {
   .marquee2 {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent);
     mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+  }
+}
+
+/* inner pages keep Home's rhythm: 24px from a heading (or its grey line) to the content, 48px below it. A row carries
+   12px of its own padding (a quote 16px), so each list is pulled in by that much where it meets the section's edge. */
+.page-sec > .rows,
+.page-sec .grid > .rows {
+  margin-block: -12px;
+}
+.page-sec > div > .rows:first-child {
+  margin-top: -12px;
+}
+.page-sec > div > .rows:last-child,
+.page-sec .grid > div > .rows {
+  margin-bottom: -12px;
+}
+.page-sec > div > #quote-list {
+  margin-block: -16px;
+}
+/* two quotes side by side share their rows, so theme, words and name each start level */
+.quote-row-item,
+.quote-row-item > figure {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+.filter-row + .rows,
+.tool-group > .rows {
+  margin-block: 12px -12px;
+}
+
+/* the chosen filter wears the accent on every page, like the current page in the dock */
+.filter-chip[aria-pressed="true"],
+.segmented > button[aria-pressed="true"] {
+  border-color: var(--ember);
+  background: var(--ember);
+  color: #fff;
+  box-shadow: none;
+}
+.filter-chip[aria-pressed="true"] .n {
+  color: inherit;
+}
+.dark .filter-chip[aria-pressed="true"],
+.dark .segmented > button[aria-pressed="true"] {
+  color: #0b0b0c;
+}
+@media (min-width: 640px) {
+  /* all five chips fit on one line */
+  .filter-bar {
+    gap: 6px;
+  }
+  .filter-bar .filter-chip {
+    gap: 6px;
+    padding-inline: 13px;
+  }
+  /* everything fits here, so there is nothing to fade out */
+  .filter-row {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
