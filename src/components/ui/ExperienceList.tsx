@@ -16,6 +16,8 @@ export function ExperienceList() {
     <ul className="rows">
       {work.map((w) => {
         const roles = rolesFor(w.org);
+        // one role over the same years: the row already gives its title and dates, so only the line is shown
+        const same = roles.length === 1 && roles[0].years === w.years;
         const head = (
           <>
             <CompanyIcon org={w.org} />
@@ -39,9 +41,13 @@ export function ExperienceList() {
                   <ol className="space-y-4">
                     {roles.map((r) => (
                       <li key={r.title + r.years}>
-                        <p className="row-title">{r.title}</p>
-                        <p className="row-sub tnum">{r.years.replace(/now$/i, "Now")}</p>
-                        <p className="mt-1 text-[14px] text-muted">{r.text}</p>
+                        {!same && (
+                          <>
+                            <p className="row-title">{r.title}</p>
+                            <p className="row-sub tnum">{r.years.replace(/now$/i, "Now")}</p>
+                          </>
+                        )}
+                        <p className={`text-[14px] text-muted ${same ? "" : "mt-1"}`}>{r.text}</p>
                       </li>
                     ))}
                   </ol>
