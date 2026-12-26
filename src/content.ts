@@ -177,37 +177,37 @@ export const recommendations = {
   items: [
     {
       theme: "trust", name: "Rakshit Garg", role: "Analytics Leader, Blinkit", year: "2019",
-      quote: "Rest assured, if your profile is being handled by Manish you know that you're in good hands.",
+      quote: "…you're in good hands.",
       short: "If your profile is being handled by Manish, you know you're in good hands.",
     },
     {
       theme: "leadership", name: "Nagendra Prasad K S", role: "VP of Engineering, American Express", year: "2018",
-      quote: "Manish has a matured head on young shoulders and that is needed when dealing with senior leadership hiring.",
+      quote: "…a matured head on young shoulders…",
       short: "A matured head on young shoulders: exactly what senior leadership hiring needs.",
     },
     {
       theme: "beyond", name: "Disha Venkataraman", role: "Hiring for creative roles, Country Delight", year: "2019",
-      quote: "Manish is one of those rare HR professionals who go beyond the basics to make your employment shift a comfortable and informed one.",
+      quote: "…one of those rare HR professionals who go beyond the basics…",
       short: "One of those rare HR professionals who go beyond the basics.",
     },
     {
       theme: "prep", name: "Harsh Gandhi", role: "Full-Stack Engineer, ex-Hashnode, Gameskraft", year: "2018",
-      quote: "He is a true professional and an extremely talented recruiter.",
+      quote: "…an extremely talented recruiter.",
       short: "A true professional and an extremely talented recruiter.",
     },
     {
       theme: "empathy", name: "Raunak Kumar Agarwal", role: "Senior Engineering Manager, Microsoft", year: "2018",
-      quote: "He took extra effort to understand what an individual needs and that is what makes the difference.",
+      quote: "He took extra effort to understand what an individual needs…",
       short: "He took extra effort to understand what an individual needs.",
     },
     {
       theme: "fit", name: "Yaswanth Tavva", role: "Principal Software Engineer, Microsoft", year: "2018",
-      quote: "Very much concerned to get the candidate the right job he/she deserves.",
+      quote: "…the right job he/she deserves.",
       short: "Very much concerned to get the candidate the right job they deserve.",
     },
     {
       theme: "communication", name: "Ekul Chugh", role: "Project Lead, QA, Metacube", year: "2019",
-      quote: "Throughout my recruitment process there was never any communication gap.",
+      quote: "…never any communication gap.",
       short: "There was never any communication gap.",
     },
     {
@@ -217,22 +217,22 @@ export const recommendations = {
     },
     {
       theme: "followThrough", name: "Abhay Kumar", role: "Staff Engineer, Walmart", year: "2018",
-      quote: "He is the kind of person who will not rest till the task at hand is finished…",
+      quote: "…will not rest till the task at hand is finished…",
       short: "He will not rest till the task at hand is finished.",
     },
     {
       theme: "humble", name: "Ankit Jaiswal", role: "Lead Platform Engineer, Lowe's", year: "2018",
-      quote: "He is a very humble and friendly person to coordinate with.",
+      quote: "…a very humble and friendly person…",
       short: "A very humble and friendly person to coordinate with.",
     },
     {
       theme: "easy", name: "Baidyanath Prasad", role: "Senior Engineering Manager", year: "2018",
-      quote: "If you're looking for such opportunity then please send him your resume and sit back at home and start preparing for the interview.",
+      quote: "…send him your resume and sit back at home…",
       short: "Send him your resume, sit back and start preparing for the interview.",
     },
     {
       theme: "care", name: "Jeevan Jyoti Sahoo", role: "Senior Software Engineer", year: "2018",
-      quote: "I really liked the way he interacts with the candidate and does follow-ups.",
+      quote: "I really liked the way he interacts with the candidate…",
       short: "I really liked the way he interacts with candidates.",
     },
   ],
@@ -580,7 +580,7 @@ export const upNext = {
   map: {
     "/journey": { href: "/built", title: "Built", text: "Tools my team runs on, with product previews." },
     "/built": { href: "/approach", title: "Approach", text: "Five rules I hire by, and how I work." },
-    "/approach": { href: "/praise", title: "Praise", text: "Awards, certifications and recommendations." },
+    "/approach": { href: "/praise", title: "Praise", text: "Awards and kind words." },
     "/praise": { href: "/hello", title: "Say hello", text: "Email, LinkedIn and GitHub." },
     "/hello": { href: "/journey", title: "Journey", text: "2016 to now, newest first." },
   } as Record<string, { href: string; title: string; text: string }>,
@@ -798,7 +798,7 @@ export const approachPage = {
 export const praisePage = {
   crumb: "Praise",
   title: "Recognition.",
-  lead: "Awards, and kind words from people I've hired.",
+  lead: "Awards and kind words.",
   awardsTitle: "Awards",
   awardsLead: "Five Fireflies.ai awards in five years.",
   shelfStat: "5",
@@ -807,21 +807,17 @@ export const praisePage = {
   awardsWorkTitle: "More wins at work",
   awardsSchoolTitle: "School and college",
   schoolOrgs: ["College", "Visvesvaraya Technological University", "Kendriya Vidyalaya"],
-  showAll: "Show all {n} recommendations",
+  showAll: "Show all {n}",
   showFewer: "Show fewer",
-  certsTitle: "Certifications",
-  /** Awards and certifications open short; this shows the rest. */
+  /** Awards open short; this shows the rest. */
   showRest: "Show all {n}",
-  quotesTitle: "Recommendations",
-  publicationLabel: "Publication",
+  quotesTitle: "Kind words",
   readAll: "Read them all on LinkedIn",
   statsLabel: "At a glance",
   statAwards: "Fireflies.ai awards",
   statQuotes: "Recommendations",
-  statCerts: "Certifications",
   statWins: "Earlier wins",
   shelfRowLabel: "One a year",
-  verified: "Issued by",
 };
 
 export const helloPage = {

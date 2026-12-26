@@ -49,7 +49,7 @@ One page template for every page, so the site reads as one place, and each thing
 | [`/journey`](#journey-page) | Companies and roles, a short changelog of firsts told nowhere else, off-sites, teams, countries and education |
 | [`/built`](#built-page) | The only place tools are described: one list grouped by category, plus the stack behind them |
 | [`/approach`](#approach-page) | Five rules I hire by and how I work |
-| [`/praise`](#praise-page) | Awards, recommendations (one quote each) and certifications |
+| [`/praise`](#praise-page) | Awards and kind words |
 | `/hello` | Email, LinkedIn, GitHub, and Off the clock with Ollie |
 | 404 | A short note, a button home and links to every page |
 
@@ -152,10 +152,9 @@ Short previews only; each links to the page that has the full story.
 ## Praise page
 
 - **Awards.** The five Fireflies.ai awards. **Show all 12** opens **More wins at work** and **School and college**.
-- **Recommendations.** Each one once, as one exact line from the full text, with the person, role and year. Four show at first; **Show all 12 recommendations** opens the rest.
-- **Certifications.** Four at first, in two columns: course, issuer and year. **Show all 8** opens the rest and the publication.
+- **Kind words.** Each one once, as a few exact words from the full text, with the person, role and year. Four show at first; **Show all 12** opens the rest.
 
-**To change it** (all in `src/content.ts`): `recognition.awards`, `recommendations.items` and `recognition.certifications`.
+**To change it** (all in `src/content.ts`): `recognition.awards` and `recommendations.items`. `recognition.certifications` is kept there but not shown.
 
 ## Change the words
 

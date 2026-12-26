@@ -4509,3 +4509,12 @@ main[data-page] .num-n {
   --surface: #241a18;
   --sunk: #1d1311;
 }
+/* a quote on Praise: Home's serif, a few words only */
+.quote-serif {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: pretty;
+}
