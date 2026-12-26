@@ -5,6 +5,7 @@ import { BigEmail } from "@/components/pages/HelloParts";
 import { PageHeader, Section } from "@/components/ui/PageParts";
 import { ToneTile } from "@/components/ui/ToneTile";
 import { closing, helloPage as hp, life, ui } from "@/content";
+import github from "@/data/github.json";
 
 export const metadata: Metadata = { title: hp.crumb, description: hp.lead, alternates: { canonical: "/hello" } };
 
@@ -30,7 +31,7 @@ export default function HelloPage() {
                   <ToneTile icon={Icon} c="" />
                   <span className="min-w-0 flex-1">
                     <span className="row-title">{l.label}</span>
-                    <span className="row-sub">{hp.linkNotes[l.id]}</span>
+                    <span className="row-sub tnum">{hp.linkNotes[l.id].replace("{n}", github.count.toLocaleString("en-US"))}</span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                   <span className="sr-only">{ui.newTab}</span>

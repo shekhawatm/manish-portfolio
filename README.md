@@ -50,7 +50,7 @@ One page template for every page, so the site reads as one place, and each thing
 | [`/built`](#built-page) | The only place tools are described: one list grouped by category, plus the stack behind them |
 | [`/approach`](#approach-page) | Five rules I hire by and how I work |
 | [`/praise`](#praise-page) | Awards and kind words |
-| `/hello` | Email, LinkedIn, GitHub, and Off the clock with Ollie |
+| `/hello` | Email, LinkedIn, GitHub with my contribution count (read by `scripts/github-count.mjs` on every build; if GitHub can't be reached, the last saved count in `src/data/github.json` stays), and Off the clock with Ollie |
 | 404 | A short note, a button home and links to every page |
 
 `/impact` redirects to the proof section on the home page. Earlier designs are kept on branches `archive/v1-single-page` and `archive/v2-pages`.
