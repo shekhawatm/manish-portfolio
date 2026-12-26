@@ -117,10 +117,15 @@ function ToolRow({ t }: { t: Tool }) {
   );
 }
 
-/** The only place tools are described: one filter bar, an optional board, then one list grouped by category. */
+/** Tools shown per group before "Show all". */
+const FIRST = 3;
+
+/** Every tool, once: one filter bar, an optional board, then one list grouped by category. Each group opens with three
+    tools; "Show all" or the filter brings the rest. */
 export function BuiltBrowser() {
   const [cat, setCat] = useState<BuiltCategory | null>(null);
   const [board, setBoard] = useState(false);
+  const [open, setOpen] = useState<BuiltCategory[]>([]);
   const count = (c: BuiltCategory | null) => TOOLS.filter((t) => !c || t.category === c).length;
   const groups = bp.categories.filter((c) => !cat || c === cat);
 
@@ -135,12 +140,6 @@ export function BuiltBrowser() {
         ))}
       </div>
 
-      <p className="mt-4 flex flex-wrap items-center gap-2 text-[14px] text-muted">
-        <span className="tag">{bp.freeBadge}</span>
-        <span className="tag">{bp.noSignIn}</span>
-        {bp.liveLead}
-      </p>
-
       <button type="button" onClick={() => setBoard((b) => !b)} aria-expanded={board} aria-controls="board" className="btn-ghost press mt-4 h-11 px-4 text-[15px]">
         <Shapes className="h-4 w-4" aria-hidden="true" />
         {board ? bp.board.hide : bp.board.play}
@@ -149,6 +148,8 @@ export function BuiltBrowser() {
 
       {groups.map((g) => {
         const Icon = CATS[g];
+        const tools = TOOLS.filter((t) => t.category === g);
+        const full = cat === g || open.includes(g) || tools.length <= FIRST;
         return (
           <section key={g} id={slug(g)} aria-labelledby={`${slug(g)}-title`} className="tool-group">
             <h2 id={`${slug(g)}-title`} className="sec-title flex items-center gap-3">
@@ -157,12 +158,18 @@ export function BuiltBrowser() {
               </span>
               {g}
             </h2>
-            <p className="sec-lead">{bp.categoryNotes[g]}</p>
-            <ul className="rows mt-4">
-              {TOOLS.filter((t) => t.category === g).map((t) => (
+            <ul className="rows">
+              {(full ? tools : tools.slice(0, FIRST)).map((t) => (
                 <ToolRow key={t.title} t={t} />
               ))}
             </ul>
+            {!full && (
+              <button type="button" onClick={() => setOpen((o) => [...o, g])} className="row-link show-all">
+                {bp.showGroup.replace("{n}", String(tools.length))}
+                <span className="sr-only"> {g}</span>
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
           </section>
         );
       })}

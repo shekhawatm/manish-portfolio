@@ -41,7 +41,7 @@ export default function HelloPage() {
         </ul>
       </Section>
 
-      <Section id="off" title={hp.offTitle} lead={life.lead}>
+      <Section id="off" title={hp.offTitle}>
         <div className="grid gap-6 sm:grid-cols-2">
           <ul className="rows">
             {life.items.map((i) => (

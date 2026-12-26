@@ -10,11 +10,14 @@ const initials = (name: string) => {
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 };
 
-/** Every recommendation once, as one full quote with the person, role and year. Six at first, all twelve on request. */
+/** How many show at first. */
+const FIRST = 4;
+
+/** Every recommendation once, as one exact line with the person, role and year. Four at first, all twelve on request. */
 export function QuoteWall() {
   const [all, setAll] = useState(false);
   const items = recommendations.items;
-  const shown = all ? items : items.slice(0, 6);
+  const shown = all ? items : items.slice(0, FIRST);
 
   return (
     <>
@@ -38,7 +41,7 @@ export function QuoteWall() {
           </li>
         ))}
       </ul>
-      {items.length > 6 && (
+      {items.length > FIRST && (
         <button type="button" aria-expanded={all} aria-controls="quote-list" onClick={() => setAll((v) => !v)} className="btn-ghost group mt-6 h-11 px-4 text-[15px]">
           {all ? pp.showFewer : pp.showAll.replace("{n}", String(items.length))}
           <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${all ? "rotate-180" : ""}`} strokeWidth={1.5} aria-hidden="true" />

@@ -112,8 +112,8 @@ Short previews only; each links to the page that has the full story.
 ## Journey page
 
 - **Where I've worked.** Every company as a row with its icon, role and years. Open a row to see each role, its years and what I did there, plus a link to the company's site.
-- **Changelog.** Firsts told nowhere else (first-day onboarding, the first hiring team, the first hiring workflow and guide), with one filter row for the year and a key.
-- **Off-sites, teams, countries and education.** Simple rows in two columns; countries as flag pills in four regions.
+- **Changelog.** Firsts told nowhere else (first-day onboarding, the first hiring team, the first hiring workflow and guide), one line each.
+- **Off-sites, teams, countries and education.** Simple rows in two columns; six teams at first, **Show all 15** opens the rest; countries as flag pills in four regions.
 
 ### Change it
 
@@ -126,7 +126,7 @@ Short previews only; each links to the page that has the full story.
 
 - **The rules.** Five rules as a numbered list, straight under the page title.
 - **Automation in practice.** One line and a link to the automations on Built.
-- **How I work.** Nine habits in the same numbered style.
+- **How I work.** Nine habits in the same numbered style, in two columns.
 
 **To change it:** `approachPage` in `src/content.ts`; icons are `RULES` and `HOW` in `src/app/approach/page.tsx`.
 
@@ -143,7 +143,7 @@ Short previews only; each links to the page that has the full story.
 ## Built page
 
 - **One filter bar.** All tools plus Recruiting, Sourcing, People Ops and Automation, with counts.
-- **One list.** Every tool once, grouped by category, with its icon and what it does. Free tools carry a **Free** tag and Try it and Code links; tools with a product preview open it with **Preview**.
+- **One list.** Every tool once, grouped by category, with its icon and one short line. Each group opens with three tools; **Show all** or the filter brings the rest. Free tools carry a **Free** tag and Try it and Code links; tools with a product preview open it with **Preview**.
 - **Play with the board.** An optional drag-around board of all 22 tools, behind a toggle.
 - **Built with.** The stack in three groups (Build, Ship, Run), each tool with what I use it for.
 
@@ -152,8 +152,8 @@ Short previews only; each links to the page that has the full story.
 ## Praise page
 
 - **Awards.** The five Fireflies.ai awards, then **More wins at work** and **School and college**, as rows in two columns.
-- **Recommendations.** Each one once, as its full quote with its theme, the person, role and year. Six show at first; **Show all 12 recommendations** opens the rest.
-- **Certifications.** Compact rows: course, issuer and year, then the publication.
+- **Recommendations.** Each one once, as one exact line from the full text, with its theme, the person, role and year. Four show at first; **Show all 12 recommendations** opens the rest.
+- **Certifications.** Compact rows in two columns: course, issuer and year, then the publication.
 
 **To change it** (all in `src/content.ts`): `recognition.awards`, `recommendations.items` and `recognition.certifications`.
 

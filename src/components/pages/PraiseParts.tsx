@@ -161,11 +161,11 @@ export function Awards() {
   );
 }
 
-/** Certifications as compact rows: course, issuer and year. Then the publication. */
+/** Certifications in two columns: course, issuer and year. Then the publication. */
 export function Certifications() {
   return (
     <>
-      <ul className="rows">
+      <ul className="rows rows-2">
         {recognition.certifications.map((c) => (
           <li key={c.title} className="row">
             <IconTile name={c.icon} />
