@@ -1,7 +1,7 @@
 import { ArrowUpRight, LayoutDashboard, ScanSearch, Search, TextSearch, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { builtPage as bp, onePage as o, site, ui, work } from "@/content";
+import { onePage as o, site, ui, work } from "@/content";
 import { CompanyIcon } from "../ui/CompanyIcon";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { ToneTile } from "../ui/ToneTile";
@@ -52,18 +52,17 @@ export function OneHero() {
           {site.company}
           <span className="sr-only">{ui.newTab}</span>
         </a>
-        , {o.intro.since} <b>{o.intro.key}</b>
-        {o.intro.rest} <b>{o.intro.key2}</b>
-        {o.intro.end}
+        .{" "}
+        <span className="block">
+          {o.intro.line} <b>{o.intro.key}</b>.
+        </span>
       </p>
       <StatCards />
     </section>
   );
 }
 
-const categoryOf = (title: string) => [...bp.live, ...bp.featured, ...bp.more].find((t) => t.title === title)?.category;
-
-/** Three tools as plain rows: icon, name, one line and category. Built describes them all. */
+/** Three tools as plain rows: icon, name and one line. Built describes them all. */
 export function OneWork() {
   return (
     <section id="work" aria-labelledby="work-title" className="col sec">
@@ -77,7 +76,6 @@ export function OneWork() {
                 <span className="row-title">{w.title}</span>
                 <span className="row-sub">{w.outcome}</span>
               </span>
-              <span className="row-meta">{categoryOf(w.title)}</span>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
             </WorkLink>
           </li>
@@ -104,13 +102,13 @@ function WorkLink({ href, className, children }: { href: string; className: stri
   );
 }
 
-/** Every company on one line each: icon, company, role and years. Journey has the detail. */
+/** The latest three companies: icon, company, role and years. Journey has them all. */
 export function OneExperience() {
   return (
     <section id="about" aria-labelledby="about-title" className="col sec">
       <Head id="about" label={o.experience.label} more={o.experience.more} />
       <ul className="rows">
-        {work.map((w, i) => (
+        {work.slice(0, 3).map((w, i) => (
           <li key={w.org} className="row row-mid stagger" style={{ "--i": i } as React.CSSProperties}>
             <CompanyIcon org={w.org} />
             <span className="min-w-0 flex-1">
