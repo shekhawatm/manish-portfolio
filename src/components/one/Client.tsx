@@ -15,11 +15,11 @@ export function OllieCard() {
       </span>
       <span className="min-w-0">
         <span className="corner-label">{o.corner.ollie.label}</span>
-        <span className="block text-[14px] font-medium text-text">{o.corner.ollie.title}</span>
-        <span className="block text-[13px] text-muted">
+        <span className="block text-[15px] font-medium text-text">{o.corner.ollie.title}</span>
+        <span className="block text-[14px] text-muted">
           {o.corner.ollie.moods} · <span className="capitalize">{m}</span>
         </span>
-        <span className="mt-1 block text-[12px] text-muted">{o.corner.ollie.hint} →</span>
+        <span className="mt-1 block text-[14px] text-muted">{o.corner.ollie.hint} →</span>
       </span>
     </button>
   );

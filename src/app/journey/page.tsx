@@ -1,6 +1,6 @@
-import { Box, BriefcaseBusiness, Scale, ShieldCheck, Smartphone, Workflow, Code2, GraduationCap, Handshake, HeartHandshake, LifeBuoy, Megaphone, Palette, Rocket, School, Users, Wallet, type LucideIcon } from "lucide-react";
+import { GraduationCap, School } from "lucide-react";
 import type { Metadata } from "next";
-import { Changelog } from "@/components/pages/JourneyParts";
+import { Changelog, TeamList } from "@/components/pages/JourneyParts";
 import { CountryFlags, FlagTile } from "@/components/ui/CountryFlags";
 import { ExperienceList } from "@/components/ui/ExperienceList";
 import { PageHeader, Section } from "@/components/ui/PageParts";
@@ -9,24 +9,6 @@ import { journey, journeyPage as jp } from "@/content";
 
 export const metadata: Metadata = { title: jp.crumb, description: jp.lead, alternates: { canonical: "/journey" } };
 
-/** Each team built from scratch, with its own icon. Unknown names fall back to a neutral people icon. */
-const TEAM_ICONS: Record<string, LucideIcon> = {
-  Engineering: Code2,
-  "Partnerships & GTM": Handshake,
-  Finance: Wallet,
-  "Customer Success": HeartHandshake,
-  "Customer Onboarding": Rocket,
-  Product: Box,
-  Design: Palette,
-  Marketing: Megaphone,
-  Support: LifeBuoy,
-  "Business Ops": BriefcaseBusiness,
-  "People & TA": Users,
-  Legal: Scale,
-  Security: ShieldCheck,
-  Automation: Workflow,
-  Mobile: Smartphone,
-};
 const EDU = [GraduationCap, School];
 
 export default function JourneyPage() {
@@ -34,11 +16,11 @@ export default function JourneyPage() {
     <main id="main" tabIndex={-1} data-page="journey" className="outline-none">
       <PageHeader title={jp.title} lead={jp.lead} />
 
-      <Section id="companies" title={jp.companiesTitle} lead={jp.companiesLead}>
+      <Section id="companies" title={jp.companiesTitle}>
         <ExperienceList />
       </Section>
 
-      <Section id="changelog" title={jp.timelineTitle} lead={jp.timelineLead}>
+      <Section id="changelog" title={jp.timelineTitle}>
         <Changelog />
       </Section>
 
@@ -60,15 +42,8 @@ export default function JourneyPage() {
         </ul>
       </Section>
 
-      <Section id="teams" title={jp.teamsTitle} lead={jp.teamsLead}>
-        <ul className="rows rows-2">
-          {jp.teams.map((t) => (
-            <li key={t} className="row">
-              <ToneTile icon={TEAM_ICONS[t] ?? Users} c="" />
-              <span className="row-title">{t}</span>
-            </li>
-          ))}
-        </ul>
+      <Section id="teams" title={jp.teamsTitle}>
+        <TeamList />
       </Section>
 
       <Section id="countries" title={jp.countriesTitle}>

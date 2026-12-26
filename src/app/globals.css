@@ -909,35 +909,6 @@ a.card:active,
 
 /* ---------- Segmented control (Journey years) ----------
    One floating pill that holds its options; the chosen one sits on a raised tile. */
-.segmented {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 12px;
-  border: 1px solid var(--hairline);
-  background: var(--canvas); /* solid, so text scrolling underneath never shows through */
-  box-shadow: var(--shadow-panel);
-}
-.segmented > button {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  min-width: 44px;
-  padding: 0 12px;
-  border-radius: 9px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.segmented > button:hover {
-  color: var(--text);
-}
-.segmented > button[aria-pressed="true"] {
-  color: var(--text);
-  background: var(--sunk);
-  box-shadow: 0 0 0 1px var(--hairline-strong), 0 1px 2px rgb(0 0 0 / 0.2);
-}
 
 /* ---------- Role ladder (Journey, Fireflies.ai) ----------
    A thin rail with one dot per role; the current role's dot is lit. */
@@ -2306,36 +2277,6 @@ body {
 }
 
 /* ---- Journey: one compact filter row on a solid background ---- */
-.filter-row {
-  position: sticky;
-  top: 12px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-radius: 12px;
-  border: 1px solid var(--hairline);
-  background: var(--canvas);
-  padding: 4px;
-}
-.filter-row::-webkit-scrollbar {
-  display: none;
-}
-.filter-row .segmented {
-  flex-shrink: 0;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-}
-.filter-sep {
-  width: 1px;
-  height: 20px;
-  flex-shrink: 0;
-  background: var(--hairline-strong);
-}
 .year-head {
   font-family: var(--font-serif);
   font-size: 20px;
@@ -2721,10 +2662,6 @@ main > section.container-x .life-chip {
 }
 
 /* scrolling rows show a soft fade on the right, so it is clear there is more */
-.filter-row {
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
-}
 @media (max-width: 639px) {
   .filter-bar {
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
@@ -3894,29 +3831,6 @@ body::before {
   }
 }
 /* the changelog's kind filters: small buttons in the same row as the years */
-.kind-btn {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-  border-radius: 10px;
-  padding: 0 10px;
-  font-size: 13px;
-  color: var(--muted);
-  transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
-}
-.kind-btn:hover {
-  color: var(--text);
-  background: var(--sunk);
-}
-.kind-btn[aria-pressed="true"] {
-  background: var(--ember);
-  color: #fff;
-}
-.dark .kind-btn[aria-pressed="true"] {
-  color: #0b0b0c;
-}
 /* the board's sticky note can be dragged too */
 .drag-sticky {
   z-index: 5;
@@ -4515,14 +4429,12 @@ body::before {
   grid-row: span 3;
   grid-template-rows: subgrid;
 }
-.filter-row + .rows,
 .tool-group > .rows {
   margin-block: 12px -12px;
 }
 
 /* the chosen filter wears the accent on every page, like the current page in the dock */
-.filter-chip[aria-pressed="true"],
-.segmented > button[aria-pressed="true"] {
+.filter-chip[aria-pressed="true"] {
   border-color: var(--ember);
   background: var(--ember);
   color: #fff;
@@ -4531,8 +4443,7 @@ body::before {
 .filter-chip[aria-pressed="true"] .n {
   color: inherit;
 }
-.dark .filter-chip[aria-pressed="true"],
-.dark .segmented > button[aria-pressed="true"] {
+.dark .filter-chip[aria-pressed="true"] {
   color: #0b0b0c;
 }
 @media (min-width: 640px) {
@@ -4544,9 +4455,25 @@ body::before {
     gap: 6px;
     padding-inline: 13px;
   }
-  /* everything fits here, so there is nothing to fade out */
-  .filter-row {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
+}
+
+/* "Show all" under a short list: 12px below the last row, lined up with the titles */
+.page-sec .show-all {
+  margin: 12px 0 0 48px;
+}
+.page-sec .rows:has(+ .show-all) {
+  margin-bottom: -12px;
+}
+
+/* inner pages use four sizes: 34 and 20 serif, 15 for titles, 14 for everything grey */
+main[data-page] :is(.tone-label, .num-n, .tag, .flag-pill, .corner-label) {
+  font-size: 14px;
+}
+main[data-page] :is(.tone-label, .corner-label) {
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+main[data-page] .num-n {
+  padding-top: 7px;
 }

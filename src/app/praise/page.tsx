@@ -16,7 +16,7 @@ export default function PraisePage() {
         <Awards />
       </Section>
 
-      <Section id="quotes" title={pp.quotesTitle} lead={pp.quotesLead}>
+      <Section id="quotes" title={pp.quotesTitle}>
         <QuoteWall />
         <a href={recommendations.linkedin} target="_blank" rel="noopener noreferrer" className="row-link mt-4 sm:ml-4">
           {pp.readAll}
@@ -25,7 +25,7 @@ export default function PraisePage() {
         </a>
       </Section>
 
-      <Section id="certs" title={pp.certsTitle} lead={pp.certsLead}>
+      <Section id="certs" title={pp.certsTitle}>
         <Certifications />
       </Section>
     </main>
