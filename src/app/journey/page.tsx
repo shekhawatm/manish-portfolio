@@ -27,14 +27,13 @@ export default function JourneyPage() {
       <Section id="offsites" title={jp.offsitesTitle}>
         <ul className="rows rows-2">
           {jp.offsites.map((o) => (
-            <li key={o.place} className="row">
+            <li key={o.place} className="row row-mid">
               <FlagTile country={o.country} />
               <span className="min-w-0 flex-1">
                 <span className="row-title">
                   {o.place}
                   {o.country.toLowerCase() !== o.place.toLowerCase() && `, ${o.country}`}
                 </span>
-                <span className="row-sub">{o.note}</span>
               </span>
               <span className="row-meta tnum">{o.year}</span>
             </li>

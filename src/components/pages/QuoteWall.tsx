@@ -25,7 +25,6 @@ export function QuoteWall() {
         {shown.map((q, i) => (
           <li key={q.name} className="quote-row-item">
             <figure>
-              <p className="tone-label mb-2">{pp.quoteThemes[q.theme]}</p>
               <blockquote className="text-[15px] leading-relaxed text-text">“{q.quote}”</blockquote>
               <figcaption className="mt-3 flex items-start gap-3">
                 <span className="initials avatar-c" style={{ "--c": colorAt(i) } as React.CSSProperties} aria-hidden="true">

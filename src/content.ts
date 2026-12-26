@@ -352,9 +352,9 @@ export const onePage = {
   stack: {
     label: "Stack",
     groups: [
-      { title: "Build", items: [{ name: "Claude", note: "Tools, dashboards, playbooks" }, { name: "Devin", note: "People Ops bot" }] },
-      { title: "Ship", items: [{ name: "Vercel", note: "Hosting and deploys" }, { name: "GitHub", note: "Code" }, { name: "Next.js", note: "This site" }, { name: "React", note: "Free tools" }, { name: "TypeScript", note: "Everything typed" }] },
-      { title: "Run", items: [{ name: "Slack", note: "Bots and time off" }, { name: "Gem", note: "Screening agent" }, { name: "Wellfound", note: "Applicants" }, { name: "Calamari", note: "Leave" }] },
+      { title: "Build", items: [{ name: "Claude" }, { name: "Devin" }] },
+      { title: "Ship", items: [{ name: "Vercel" }, { name: "GitHub" }, { name: "Next.js" }, { name: "React" }, { name: "TypeScript" }] },
+      { title: "Run", items: [{ name: "Slack" }, { name: "Gem" }, { name: "Wellfound" }, { name: "Calamari" }] },
     ],
   },
   /** Handwritten notes around the page. */
@@ -625,10 +625,10 @@ export const journeyPage = {
   ] as { year: string; kind: JourneyKind; title: string; org: string; text: string }[],
   offsitesTitle: "Off-sites, run in-house",
   offsites: [
-    { place: "Kuala Lumpur", country: "Malaysia", year: "2023", note: "The first company-wide retreat." },
-    { place: "Dalat", country: "Vietnam", year: "2024", note: "Visas sorted across continents." },
-    { place: "Mauritius", country: "Mauritius", year: "2025", note: "With a hackathon." },
-    { place: "Chiang Mai", country: "Thailand", year: "2026", note: "With a design hackathon." },
+    { place: "Kuala Lumpur", country: "Malaysia", year: "2023" },
+    { place: "Dalat", country: "Vietnam", year: "2024" },
+    { place: "Mauritius", country: "Mauritius", year: "2025" },
+    { place: "Chiang Mai", country: "Thailand", year: "2026" },
   ],
   teamsTitle: "Teams I built from scratch",
   showTeams: "Show all {n}",
@@ -783,15 +783,15 @@ export const approachPage = {
   ] as { title: string; category: BuiltCategory; text: string }[],
   howTitle: "How I work",
   how: [
-    { title: "Over-communicate", text: "Never hesitate to clarify." },
-    { title: "Clear, honest, disciplined", text: "Transparent in every task." },
-    { title: "Grounded and empathetic", text: "Towards yourself and others." },
-    { title: "Results and numbers", text: "Clear goals, KPIs and timelines." },
-    { title: "Ownership", text: "I guide; you own the outcome." },
-    { title: "No micromanagement", text: "Trust goes both ways." },
-    { title: "No task is small", text: "Make it seamless next time." },
-    { title: "Flag early", text: "Can't make a deadline? Say so." },
-    { title: "Open door", text: "Ping me any time." },
+    { title: "Over-communicate" },
+    { title: "Clear, honest, disciplined" },
+    { title: "Grounded and empathetic" },
+    { title: "Results and numbers" },
+    { title: "Ownership" },
+    { title: "No micromanagement" },
+    { title: "No task is small" },
+    { title: "Flag early" },
+    { title: "Open door" },
   ],
 };
 
@@ -810,6 +810,8 @@ export const praisePage = {
   showAll: "Show all {n} recommendations",
   showFewer: "Show fewer",
   certsTitle: "Certifications",
+  /** Awards and certifications open short; this shows the rest. */
+  showRest: "Show all {n}",
   quotesTitle: "Recommendations",
   publicationLabel: "Publication",
   readAll: "Read them all on LinkedIn",
@@ -820,21 +822,6 @@ export const praisePage = {
   statWins: "Earlier wins",
   shelfRowLabel: "One a year",
   verified: "Issued by",
-  /** The one quality each recommendation is about, shown as a coloured tag on its card. */
-  quoteThemes: {
-    trust: "Trust",
-    leadership: "Leadership hiring",
-    beyond: "Beyond the basics",
-    prep: "Interview prep",
-    empathy: "Empathy",
-    fit: "Right fit",
-    communication: "Communication",
-    grit: "Grit",
-    followThrough: "Follow-through",
-    humble: "Humble",
-    easy: "Easy process",
-    care: "Candidate care",
-  } as Record<string, string>,
 };
 
 export const helloPage = {

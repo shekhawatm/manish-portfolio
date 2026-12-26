@@ -68,7 +68,7 @@ function ToolRow({ t }: { t: Tool }) {
   const Panel = t.panel ? panelFor[t.panel] : null;
   return (
     <li className="tool-row">
-      <div className="row row-top">
+      <div className="row row-top tool-line">
         <span className="tone-icon h-9 w-9" style={{ "--c": CAT_C[t.category] } as React.CSSProperties} aria-hidden="true">
           <t.icon className="h-4 w-4" strokeWidth={1.75} />
         </span>
@@ -78,8 +78,9 @@ function ToolRow({ t }: { t: Tool }) {
             {t.href && <span className="tag">{bp.freeBadge}</span>}
           </span>
           <span className="mt-1 block text-[14px] text-muted">{t.text}</span>
-          {(t.href || Panel) && (
-            <span className="mt-2 flex flex-wrap gap-x-4">
+        </span>
+        {(t.href || Panel) && (
+            <span className="tool-links">
               {t.href && (
                 <a href={t.href} target="_blank" rel="noopener noreferrer" className="row-link">
                   {bp.tryIt}
@@ -105,8 +106,7 @@ function ToolRow({ t }: { t: Tool }) {
                 </button>
               )}
             </span>
-          )}
-        </span>
+        )}
       </div>
       {Panel && open && (
         <div className="tool-preview">

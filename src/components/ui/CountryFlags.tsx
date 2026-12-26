@@ -21,7 +21,7 @@ const REGIONS: { key: string; icon: LucideIcon }[] = [
 ];
 export const flag = (code?: string) => (code ? String.fromCodePoint(...[...code].map((ch) => 0x1f1a5 + ch.charCodeAt(0))) : "🌐");
 
-/** The countries hired in, as flag pills in four region groups, each with its own icon and a count. Static and calm. */
+/** The countries hired in, as flags in four region groups, each with its own icon and a count. Static and calm. */
 export function CountryFlags() {
   const groups = REGIONS.map((r) => ({
     ...r,
@@ -38,13 +38,13 @@ export function CountryFlags() {
             <h3 className="row-title flex-1">{jp.regionLabels[g.key]}</h3>
             <span className="row-meta tnum">{g.list.length}</span>
           </div>
-          <ul className="mt-3 flex flex-wrap gap-1.5">
+          <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-1 pl-12">
             {g.list.map((c) => (
-              <li key={c} className="flag-pill">
+              <li key={c} className="flag-only" title={c}>
                 <span className="flag-emoji" aria-hidden="true">
                   {flag(COUNTRIES[c]?.[0])}
                 </span>
-                {c}
+                <span className="sr-only">{c}</span>
               </li>
             ))}
           </ul>
