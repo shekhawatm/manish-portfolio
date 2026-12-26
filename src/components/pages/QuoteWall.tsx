@@ -13,7 +13,7 @@ const initials = (name: string) => {
 /** How many show at first. */
 const FIRST = 4;
 
-/** Every recommendation once, as one exact line with the person, role and year. Four at first, all twelve on request. */
+/** Every recommendation once, as a few exact words with the person, role and year. Four at first, all twelve on request. */
 export function QuoteWall() {
   const [all, setAll] = useState(false);
   const items = recommendations.items;
@@ -25,8 +25,7 @@ export function QuoteWall() {
         {shown.map((q, i) => (
           <li key={q.name} className="quote-row-item">
             <figure>
-              <p className="tone-label mb-2">{pp.quoteThemes[q.theme]}</p>
-              <blockquote className="text-[15px] leading-relaxed text-text">“{q.quote}”</blockquote>
+              <blockquote className="quote-serif">“{q.quote}”</blockquote>
               <figcaption className="mt-3 flex items-start gap-3">
                 <span className="initials avatar-c" style={{ "--c": colorAt(i) } as React.CSSProperties} aria-hidden="true">
                   {initials(q.name)}

@@ -12,9 +12,9 @@ const RULES: LucideIcon[] = [Search, Handshake, Bot, MessageSquareHeart, Target]
 /** One icon per working habit. */
 const HOW: LucideIcon[] = [MessagesSquare, ShieldCheck, HeartHandshake, BarChart3, KeyRound, Unlock, Sparkles, AlarmClock, DoorOpen];
 
-function NumberedRows({ items, icons, twoUp }: { items: { title: string; text: string }[]; icons: LucideIcon[]; twoUp?: boolean }) {
+function NumberedRows({ items, icons }: { items: { title: string; text: string }[]; icons: LucideIcon[] }) {
   return (
-    <ol className={twoUp ? "rows rows-2" : "rows"}>
+    <ol className="rows">
       {items.map((r, i) => (
         <li key={r.title} className="row row-top">
           <span className="num-n tnum" aria-hidden="true">
@@ -50,7 +50,14 @@ export default function ApproachPage() {
       </Section>
 
       <Section id="how" title={ap.howTitle}>
-        <NumberedRows items={ap.how} icons={HOW} twoUp />
+        <ul className="rows rows-2">
+          {ap.how.map((h, i) => (
+            <li key={h.title} className="row">
+              <ToneTile icon={HOW[i] ?? Sparkles} c="" />
+              <span className="row-title">{h.title}</span>
+            </li>
+          ))}
+        </ul>
       </Section>
     </main>
   );

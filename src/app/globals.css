@@ -2537,7 +2537,7 @@ body {
 }
 .stat {
   display: grid;
-  grid-row: span 3;
+  grid-row: span 2;
   grid-template-rows: subgrid;
   row-gap: 6px;
   align-content: start;
@@ -4422,11 +4422,11 @@ body::before {
 .page-sec > div > #quote-list {
   margin-block: -16px;
 }
-/* two quotes side by side share their rows, so theme, words and name each start level */
+/* two quotes side by side share their rows, so words and name each start level */
 .quote-row-item,
 .quote-row-item > figure {
   display: grid;
-  grid-row: span 3;
+  grid-row: span 2;
   grid-template-rows: subgrid;
 }
 .tool-group > .rows {
@@ -4476,4 +4476,45 @@ main[data-page] :is(.tone-label, .corner-label) {
 }
 main[data-page] .num-n {
   padding-top: 7px;
+}
+
+/* a tool's links sit on the right of its row; on a phone they drop under the text */
+.tool-links {
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  margin-block: 2px -4px;
+}
+@media (max-width: 639px) {
+  .tool-line {
+    flex-wrap: wrap;
+  }
+  .tool-links {
+    width: 100%;
+    margin-block: -8px;
+    padding-left: 48px;
+  }
+}
+/* a country as its flag alone; the name shows on hover and is read out */
+.flag-only {
+  font-size: 22px;
+  line-height: 32px;
+}
+.flag-only .flag-emoji {
+  font-size: inherit;
+}
+
+/* dark mode: cards, chips and buttons are a lighter step of the page's warm brown, never a cold black */
+:root.dark {
+  --surface: #241a18;
+  --sunk: #1d1311;
+}
+/* a quote on Praise: Home's serif, a few words only */
+.quote-serif {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: pretty;
 }

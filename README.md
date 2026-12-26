@@ -49,7 +49,7 @@ One page template for every page, so the site reads as one place, and each thing
 | [`/journey`](#journey-page) | Companies and roles, a short changelog of firsts told nowhere else, off-sites, teams, countries and education |
 | [`/built`](#built-page) | The only place tools are described: one list grouped by category, plus the stack behind them |
 | [`/approach`](#approach-page) | Five rules I hire by and how I work |
-| [`/praise`](#praise-page) | Awards, recommendations (one quote each) and certifications |
+| [`/praise`](#praise-page) | Awards and kind words |
 | `/hello` | Email, LinkedIn, GitHub, and Off the clock with Ollie |
 | 404 | A short note, a button home and links to every page |
 
@@ -113,7 +113,7 @@ Short previews only; each links to the page that has the full story.
 
 - **Where I've worked.** Every company as a row with its icon, role and years. Open a row to see each role, its years and what I did there, plus a link to the company's site.
 - **Changelog.** Firsts told nowhere else (first-day onboarding, the first hiring team, the first hiring workflow and guide), one line each.
-- **Off-sites, teams, countries and education.** Simple rows in two columns; six teams at first, **Show all 15** opens the rest; countries as flag pills in four regions.
+- **Off-sites, teams, countries and education.** Simple rows in two columns; six teams at first, **Show all 15** opens the rest; countries as flags in four regions.
 
 ### Change it
 
@@ -126,7 +126,7 @@ Short previews only; each links to the page that has the full story.
 
 - **The rules.** Five rules as a numbered list, straight under the page title.
 - **Automation in practice.** One line and a link to the automations on Built.
-- **How I work.** Nine habits in the same numbered style, in two columns.
+- **How I work.** Nine habits, titles only, in two columns.
 
 **To change it:** `approachPage` in `src/content.ts`; icons are `RULES` and `HOW` in `src/app/approach/page.tsx`.
 
@@ -145,17 +145,16 @@ Short previews only; each links to the page that has the full story.
 - **One filter bar.** All tools plus Recruiting, Sourcing, People Ops and Automation, with counts.
 - **One list.** Every tool once, grouped by category, with its icon and one short line. Each group opens with three tools; **Show all** or the filter brings the rest. Free tools carry a **Free** tag and Try it and Code links; tools with a product preview open it with **Preview**.
 - **Play with the board.** An optional drag-around board of all 22 tools, behind a toggle.
-- **Built with.** The stack in three groups (Build, Ship, Run), each tool with what I use it for.
+- **Built with.** The stack in three groups (Build, Ship, Run), names only.
 
 **To change it:** tools are `builtPage.live`, `builtPage.featured` and `builtPage.more` in `src/content.ts`; the stack is `onePage.stack`.
 
 ## Praise page
 
-- **Awards.** The five Fireflies.ai awards, then **More wins at work** and **School and college**, as rows in two columns.
-- **Recommendations.** Each one once, as one exact line from the full text, with its theme, the person, role and year. Four show at first; **Show all 12 recommendations** opens the rest.
-- **Certifications.** Compact rows in two columns: course, issuer and year, then the publication.
+- **Awards.** The five Fireflies.ai awards. **Show all 12** opens **More wins at work** and **School and college**.
+- **Kind words.** Each one once, as a few exact words from the full text, with the person, role and year. Four show at first; **Show all 12** opens the rest.
 
-**To change it** (all in `src/content.ts`): `recognition.awards`, `recommendations.items` and `recognition.certifications`.
+**To change it** (all in `src/content.ts`): `recognition.awards` and `recommendations.items`. `recognition.certifications` is kept there but not shown.
 
 ## Change the words
 

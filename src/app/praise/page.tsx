@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import { Awards, Certifications } from "@/components/pages/PraiseParts";
+import { Awards } from "@/components/pages/PraiseParts";
 import { QuoteWall } from "@/components/pages/QuoteWall";
 import { PageHeader, Section } from "@/components/ui/PageParts";
 import { praisePage as pp, recommendations, ui } from "@/content";
@@ -23,10 +23,6 @@ export default function PraisePage() {
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           <span className="sr-only">{ui.newTab}</span>
         </a>
-      </Section>
-
-      <Section id="certs" title={pp.certsTitle}>
-        <Certifications />
       </Section>
     </main>
   );
