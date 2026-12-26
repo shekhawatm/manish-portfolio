@@ -824,7 +824,8 @@ export const helloPage = {
   copied: "Copied to your clipboard",
   elsewhere: "Elsewhere",
   emailLabel: "Email",
-  linkNotes: { linkedin: "Updates", github: "Free sourcing tools" } as Record<string, string>,
+  /** {n} is my public GitHub contribution count for the last 12 months, read from GitHub on every build. */
+  linkNotes: { linkedin: "Updates", github: "{n} contributions in a year" } as Record<string, string>,
   offTitle: "Off the clock",
   languagesLabel: "Languages",
 };
