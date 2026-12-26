@@ -305,11 +305,8 @@ export const onePage = {
   },
   intro: {
     at: "at",
-    since: "since 2020. I build",
-    key: "hiring engines",
-    rest: ": lean, global teams from the",
-    key2: "first hire",
-    end: ", with AI agents doing the busywork.",
+    line: "I build global teams from the",
+    key: "first hire",
     reach: "Want to work together? Reach me by",
     email: "email",
     or: "or on",
@@ -323,7 +320,7 @@ export const onePage = {
   closing: {
     title: "Let’s build your team.",
     cta: "Email me",
-    note: "Building a lean, global team, or rethinking how you hire? I’m always up for a conversation.",
+    note: "I’m always up for a conversation.",
   },
   /** One line per Journey topic on Home, each linking to its section there. */
   beyond: {
@@ -332,7 +329,6 @@ export const onePage = {
     countries: { label: "countries hired in", href: "/journey#countries" },
     teams: { label: "teams built from scratch", href: "/journey#teams" },
     offsites: { label: "international off-sites, run in-house", href: "/journey#offsites" },
-    andMore: "and {n} more",
   },
   dock: { home: "Home", menu: "Menu" },
   /** The dock's settings menu, below 1280px. Sound and Snow start off. */
@@ -506,11 +502,11 @@ export const kindWords = {
   label: "Kind words",
   title: "From people I've hired.",
   lead: "Recommendations on LinkedIn, in their words.",
-  /** Text exactly as on the current site. */
+  /** A few exact words from each recommendation; "…" marks a trim. Home shows the first two. */
   items: [
-    { text: "If your profile is being handled by Manish, you know you're in good hands.", name: "Rakshit Garg", role: "Analytics Leader, Blinkit" },
-    { text: "A matured head on young shoulders: exactly what senior leadership hiring needs.", name: "Nagendra Prasad K S", role: "VP of Engineering, American Express" },
-    { text: "One of those rare HR professionals who go beyond the basics.", name: "Disha Venkataraman", role: "Hiring for creative roles, Country Delight" },
+    { text: "…you're in good hands.", name: "Rakshit Garg", role: "Analytics Leader, Blinkit" },
+    { text: "…a matured head on young shoulders…", name: "Nagendra Prasad K S", role: "VP of Engineering, American Express" },
+    { text: "…one of those rare HR professionals who go beyond the basics…", name: "Disha Venkataraman", role: "Hiring for creative roles, Country Delight" },
   ],
   link: { label: "More on the praise page", href: "/praise" },
 };
